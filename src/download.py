@@ -13,7 +13,7 @@ from pathlib import Path
 import certifi
 import pandas as pd
 
-from src.config import ENEDIS_YEARS, RAW
+from src.config import ENEDIS_YEAR, RAW
 
 DPE_API = "https://data.ademe.fr/data-fair/api/v1/datasets/dpe03existant"
 # python.org macOS builds ship without CA certificates: verify against certifi's bundle instead
@@ -107,33 +107,13 @@ def get_arrondissements() -> Path:
     return out
 
 
-METEO_BASE = "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/QUOT/"
-METEO_FILES = ["Q_75_previous-1950-2024_RR-T-Vent.csv.gz", "Q_75_latest-2025-2026_RR-T-Vent.csv.gz"]
-
-
-def get_meteo() -> list[Path]:
-    """Météo-France daily climatological data, department 75 (meteo.data.gouv.fr), raw gzip CSVs."""
-    out = []
-    for name in METEO_FILES:
-        f = RAW / name
-        if f.exists():
-            print(f"  {name} cached")
-        else:
-            f.write_bytes(urllib.request.urlopen(METEO_BASE + name, timeout=300, context=SSL_CTX).read())
-            print(f"  {name} downloaded")
-        out.append(f)
-    return out
-
-
 def main() -> None:
     RAW.mkdir(parents=True, exist_ok=True)
-    for year in ENEDIS_YEARS:
-        get(f"enedis75_{year}", ENEDIS_API, f"annee:{year} AND code_departement:75", ENEDIS_COLS,
-            dtype={"code_iris": str, "numero_de_voie": str, "code_commune": str, "annee": str})
+    get(f"enedis75_{ENEDIS_YEAR}", ENEDIS_API, f"annee:{ENEDIS_YEAR} AND code_departement:75", ENEDIS_COLS,
+        dtype={"code_iris": str, "numero_de_voie": str, "code_commune": str, "annee": str})
     get("dpe75_flats", DPE_API, "code_departement_ban:75 AND type_batiment:appartement", DPE_COLS,
         dtype={"code_insee_ban": str, "numero_voie_ban": str, "numero_dpe": str, "numero_dpe_remplace": str})
     get_arrondissements()
-    get_meteo()
 
 
 if __name__ == "__main__":

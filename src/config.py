@@ -9,5 +9,4 @@ RESULTS = ROOT / "results"
 FIGURES = ROOT / "figures"
 RESULTS_JSON = RESULTS / "results.json"
 
-ENEDIS_YEAR = 2024  # main cross-section
-ENEDIS_YEARS = list(range(2018, 2026))  # panel (v2)
+ENEDIS_YEAR = 2024

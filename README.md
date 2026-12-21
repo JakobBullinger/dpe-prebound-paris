@@ -38,6 +38,8 @@ cd report && tectonic -X compile main.tex   # or pdflatex main.tex
 | Path | Content |
 |---|---|
 | `src/` | pipeline modules (`download`, `join`, `descriptive`, `features`, `robust`, `mixture`, `boosting`, `maps`, `report_numbers`, `run_all`) |
+| `src/v2/` | Paris v2 modules (multi-year panel, weather, ...); v0 modules in `src/` are frozen at tag `v0-paris-baseline` |
+| `report/v0/`, `figures/v0/` | frozen v0 report and figures (tag `v0-paris-baseline`) |
 | `feasibility/` | original feasibility scripts and report (kept unchanged) |
 | `data/raw`, `data/processed` | downloaded and derived data (git-ignored) |
 | `results/` | `results.json` (every number in the report) and small CSVs |

@@ -1,7 +1,7 @@
 """V0: multi-year Enedis panel (2018-2025) for the 2024 main-sample buildings.
 
 The 2024 join key (arrondissement + house number + normalised street) is rebuilt for every year with the same code
-(join.load_enedis). Per year we report the share of main-sample buildings found and the share with a stable number of
+(src.v2.panel.load_enedis, the same steps as src.join.load_enedis). Per year we report the share of main-sample buildings found and the share with a stable number of
 homes (within +-10 % of 2024). A building-year is valid if its number of homes is within +-10 % of the building's
 median over the years it appears; a building enters the panel if it has >= MIN_VALID_YEARS valid years.
 
@@ -12,14 +12,31 @@ import numpy as np
 import pandas as pd
 
 from src import results_io
-from src.config import ENEDIS_YEARS, PROCESSED, RESULTS
-from src.join import load_enedis
+from src.config import PROCESSED, RAW, RESULTS
+from src.join import house_number, norm
+from src.v2.config import ENEDIS_YEARS
+
+def load_enedis(year: int) -> pd.DataFrame:
+    """Enedis addresses of one year with the v0 join key (same steps as src.join.load_enedis, for any year)."""
+    e = pd.read_parquet(RAW / f"enedis75_{year}.parquet")
+    e = e[e.segment_de_client.fillna("RESIDENTIEL").str.upper().str.startswith("RESIDENTIEL")].copy()
+    e["insee"] = e.code_iris.astype(str).str[:5]
+    rep = e.indice_de_repetition.fillna("").astype(str).str.upper().str.strip()
+    num = house_number(e.numero_de_voie.astype(str).str.strip() + rep)
+    e["key"] = (e.insee + "|" + num + "|"
+                + (e.type_de_voie.fillna("") + " " + e.libelle_de_voie.fillna("")).map(norm))
+    return e.rename(columns={"nombre_de_logements": "n_homes",
+                             "consommation_annuelle_totale_de_ladresse_mwh": "mwh_total",
+                             "consommation_annuelle_moyenne_par_site_de_ladresse_mwh": "mwh_per_home"})
+
 
 HOMES_TOL = 0.10
 MIN_VALID_YEARS = 6
 
 
 def main() -> None:
+    from src.join import load_enedis as load_enedis_v0  # guard: v2 keys must equal v0 keys for the v0 year
+    assert load_enedis(2024).key.equals(load_enedis_v0().key), "v2 join key differs from v0"
     b = pd.read_parquet(PROCESSED / "buildings.parquet")[["key", "n_homes", "code_iris"]]
     rows, by_year = [], []
     for y in ENEDIS_YEARS:

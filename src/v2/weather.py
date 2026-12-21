@@ -11,8 +11,9 @@ Outputs: results/dju_paris.csv, section "weather" of results/results.json.
 import pandas as pd
 
 from src import results_io
-from src.config import ENEDIS_YEARS, RAW, RESULTS
-from src.download import METEO_FILES
+from src.config import RAW, RESULTS
+from src.v2.config import ENEDIS_YEARS
+from src.v2.download import METEO_FILES
 
 STATION, STATION_NAME = "75114001", "PARIS-MONTSOURIS"
 CHECK_STATION = "75106001"  # Luxembourg

@@ -44,8 +44,8 @@ def house_number(s: pd.Series) -> pd.Series:
     return s.str.replace(r"(\d+)(BIS|TER|QUATER)$", lambda m: m.group(1) + m.group(2)[0], regex=True)
 
 
-def load_enedis(year: int = ENEDIS_YEAR) -> pd.DataFrame:
-    e = pd.read_parquet(RAW / f"enedis75_{year}.parquet")
+def load_enedis() -> pd.DataFrame:
+    e = pd.read_parquet(RAW / f"enedis75_{ENEDIS_YEAR}.parquet")
     e = e[e.segment_de_client.fillna("RESIDENTIEL").str.upper().str.startswith("RESIDENTIEL")].copy()
     e["insee"] = e.code_iris.astype(str).str[:5]
     rep = e.indice_de_repetition.fillna("").astype(str).str.upper().str.strip()
