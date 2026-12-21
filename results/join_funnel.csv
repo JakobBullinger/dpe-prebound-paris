@@ -1,0 +1,10 @@
+step,n,unit
+Enedis 2024 Paris addresses (residential),49827,addresses
+…with a unique join key,49799,addresses
+Paris flat DPEs (after dropping replaced DPEs),851631,DPEs
+…electrically heated,363042,DPEs
+…matched to an Enedis address,292110,DPEs
+Enedis addresses with >=1 electric flat DPE,35900,addresses
+>=3 electric DPEs,27304,addresses
+…and >=80% individual heating and electric hot water,23196,addresses
+…and >=90% of flat DPEs electric (main sample),10571,addresses

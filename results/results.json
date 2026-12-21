@@ -1,0 +1,148 @@
+{
+  "join": {
+    "addresses_with_elec_dpe": 35900,
+    "coverage_median": 0.52381,
+    "coverage_ok_range": [
+      0.3,
+      1.5
+    ],
+    "dpe_elec_flats": 363042,
+    "dpe_elec_flats_matched": 292110,
+    "dpe_flats": 851631,
+    "dpe_flats_after_dropping_replaced": 851631,
+    "dpe_flats_downloaded": 851636,
+    "dpe_flats_without_ban_number_or_street": 21928,
+    "enedis_addresses": 49827,
+    "enedis_addresses_with_ambiguous_key_dropped": 28,
+    "enedis_year": 2024,
+    "filters": {
+      "min_elec_dpe": 3,
+      "min_elec_share": 0.9,
+      "min_share_indiv_and_ecs_elec": 0.8
+    },
+    "funnel": {
+      ">=3 electric DPEs": 27304,
+      "Enedis 2024 Paris addresses (residential)": 49827,
+      "Enedis addresses with >=1 electric flat DPE": 35900,
+      "Paris flat DPEs (after dropping replaced DPEs)": 851631,
+      "…and >=80% individual heating and electric hot water": 23196,
+      "…and >=90% of flat DPEs electric (main sample)": 10571,
+      "…electrically heated": 363042,
+      "…matched to an Enedis address": 292110,
+      "…with a unique join key": 49799
+    },
+    "homes_per_building_median": 19.0,
+    "match_rate_elec_dpe": 0.804618,
+    "n_buildings": 10571,
+    "n_buildings_coverage_ge_30pct": 9039,
+    "n_buildings_coverage_gt_1": 1060,
+    "n_buildings_coverage_ok": 8626,
+    "n_flat_dpes_in_sample": 143201,
+    "ratio_by_label_coverage_ok": {
+      "A": 1.332391,
+      "B": 1.423116,
+      "C": 0.955577,
+      "D": 0.719529,
+      "E": 0.621404,
+      "F": 0.5592,
+      "G": 0.536104
+    },
+    "ratio_by_label_first_look": {
+      "A": {
+        "meas_kwh_median": 3815.5,
+        "n": 6,
+        "pred_kwh_median": 2132.225,
+        "ratio_median": 1.332391
+      },
+      "B": {
+        "meas_kwh_median": 5180.0,
+        "n": 57,
+        "pred_kwh_median": 3861.2,
+        "ratio_median": 1.38051
+      },
+      "C": {
+        "meas_kwh_median": 4331.5,
+        "n": 2526,
+        "pred_kwh_median": 4162.4,
+        "ratio_median": 0.98766
+      },
+      "D": {
+        "meas_kwh_median": 3002.0,
+        "n": 3678,
+        "pred_kwh_median": 4239.25,
+        "ratio_median": 0.725904
+      },
+      "E": {
+        "meas_kwh_median": 2989.0,
+        "n": 3193,
+        "pred_kwh_median": 4888.25,
+        "ratio_median": 0.621252
+      },
+      "F": {
+        "meas_kwh_median": 3036.0,
+        "n": 626,
+        "pred_kwh_median": 5634.6,
+        "ratio_median": 0.558378
+      },
+      "G": {
+        "meas_kwh_median": 2988.0,
+        "n": 485,
+        "pred_kwh_median": 5650.5,
+        "ratio_median": 0.528126
+      }
+    },
+    "ratio_median": 0.704544,
+    "selection_bias": {
+      "all_electric_paris_flats": {
+        "n_dpe": 363042.0,
+        "pred_kwh_m2_median": 142.4,
+        "pred_kwh_median": 4980.6,
+        "share_built_before_1948": 0.737262,
+        "share_elec_hot_water": 0.929366,
+        "share_individual_heating": 0.941098,
+        "share_label_A": 0.002077,
+        "share_label_B": 0.015208,
+        "share_label_C": 0.216914,
+        "share_label_D": 0.273274,
+        "share_label_E": 0.255844,
+        "share_label_F": 0.12644,
+        "share_label_G": 0.110243,
+        "surface_m2_median": 33.8
+      },
+      "main_sample": {
+        "n_dpe": 143201.0,
+        "pred_kwh_m2_median": 135.0,
+        "pred_kwh_median": 4635.0,
+        "share_built_before_1948": 0.678801,
+        "share_elec_hot_water": 0.975712,
+        "share_individual_heating": 0.98889,
+        "share_label_A": 0.001348,
+        "share_label_B": 0.01854,
+        "share_label_C": 0.268881,
+        "share_label_D": 0.284677,
+        "share_label_E": 0.230257,
+        "share_label_F": 0.107499,
+        "share_label_G": 0.088798,
+        "surface_m2_median": 32.4
+      },
+      "matched_any_enedis": {
+        "n_dpe": 292110.0,
+        "pred_kwh_m2_median": 145.7,
+        "pred_kwh_median": 4956.7,
+        "share_built_before_1948": 0.764113,
+        "share_elec_hot_water": 0.929886,
+        "share_individual_heating": 0.945014,
+        "share_label_A": 0.001294,
+        "share_label_B": 0.013413,
+        "share_label_C": 0.201975,
+        "share_label_D": 0.270521,
+        "share_label_E": 0.26643,
+        "share_label_F": 0.132751,
+        "share_label_G": 0.113615,
+        "surface_m2_median": 33.1
+      }
+    },
+    "share_enedis_addresses_with_elec_dpe": 0.720898,
+    "spearman_meas_pred": 0.497278
+  }
+}

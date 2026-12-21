@@ -1,7 +1,8 @@
 """Run the whole pipeline in order: python -m src.run_all"""
 import importlib
 
-STEPS = ["download", "join", "features", "robust", "mixture", "boosting", "maps"]
+# Steps are added here as their task is implemented (TASKS.md).
+STEPS = ["download", "join"]
 
 
 def main() -> None:
