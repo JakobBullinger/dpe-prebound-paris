@@ -487,6 +487,211 @@
     "spearman_meas_pred_per_home": 0.497278,
     "spearman_meas_pred_per_m2": 0.269776
   },
+  "enduse": {
+    "beta_heat_eiv_2024": 0.056354,
+    "beta_heat_eiv_2024_ci_normal_weather": [
+      0.027206,
+      0.094027
+    ],
+    "beta_heat_eiv_2024_normal_weather": 0.063621,
+    "beta_heat_normal_weather_mean_over_years": 0.047353,
+    "beta_heat_normal_weather_range_over_years": [
+      0.029132,
+      0.060629
+    ],
+    "beta_heat_ols_2024": -0.006931,
+    "beta_heat_spec_ii_eiv_normal_weather": 0.064136,
+    "beta_hot_water_eiv": 0.135114,
+    "by_year": {
+      "2018": {
+        "beta_heat": 0.030651,
+        "beta_heat_normal_weather": 0.033184,
+        "beta_hot_water": 0.091074,
+        "dju_rel": 0.923675,
+        "n": 9473
+      },
+      "2019": {
+        "beta_heat": 0.02672,
+        "beta_heat_normal_weather": 0.029132,
+        "beta_hot_water": 0.101532,
+        "dju_rel": 0.917197,
+        "n": 9587
+      },
+      "2020": {
+        "beta_heat": 0.049915,
+        "beta_heat_normal_weather": 0.060629,
+        "beta_hot_water": -0.044441,
+        "dju_rel": 0.823275,
+        "n": 9625
+      },
+      "2021": {
+        "beta_heat": 0.055902,
+        "beta_heat_normal_weather": 0.056104,
+        "beta_hot_water": 0.121044,
+        "dju_rel": 0.996407,
+        "n": 9618
+      },
+      "2022": {
+        "beta_heat": 0.032988,
+        "beta_heat_normal_weather": 0.039081,
+        "beta_hot_water": 0.141444,
+        "dju_rel": 0.844096,
+        "n": 8078
+      },
+      "2023": {
+        "beta_heat": 0.042042,
+        "beta_heat_normal_weather": 0.049745,
+        "beta_hot_water": 0.079406,
+        "dju_rel": 0.84516,
+        "n": 8062
+      },
+      "2024": {
+        "beta_heat": 0.044642,
+        "beta_heat_normal_weather": 0.050398,
+        "beta_hot_water": -0.017364,
+        "dju_rel": 0.885782,
+        "n": 9544
+      },
+      "2025": {
+        "beta_heat": 0.054105,
+        "beta_heat_normal_weather": 0.06055,
+        "beta_hot_water": 0.016802,
+        "dju_rel": 0.893555,
+        "n": 9398
+      }
+    },
+    "coefficients": {
+      "i_end_uses_aux": {
+        "eiv": 2.34133,
+        "eiv_ci_hi": 2.843749,
+        "eiv_ci_lo": 1.854111,
+        "huber": 2.775295,
+        "ols": 2.581185,
+        "ols_se": 0.151816
+      },
+      "i_end_uses_const": {
+        "eiv": 765.014974,
+        "eiv_ci_hi": 1008.512745,
+        "eiv_ci_lo": 553.71515,
+        "huber": 1070.65336,
+        "ols": 1055.78666,
+        "ols_se": 82.158311
+      },
+      "i_end_uses_heat": {
+        "eiv": 0.056354,
+        "eiv_ci_hi": 0.083287,
+        "eiv_ci_lo": 0.024099,
+        "huber": 0.003275,
+        "ols": -0.006931,
+        "ols_se": 0.009498
+      },
+      "i_end_uses_hot_water": {
+        "eiv": 0.135114,
+        "eiv_ci_hi": 0.374544,
+        "eiv_ci_lo": -0.130783,
+        "huber": 0.29866,
+        "ols": 0.368242,
+        "ols_se": 0.0895
+      },
+      "i_end_uses_lighting": {
+        "eiv": 30.644131,
+        "eiv_ci_hi": 33.802486,
+        "eiv_ci_lo": 27.284559,
+        "huber": 24.433445,
+        "ols": 24.507844,
+        "ols_se": 1.079874
+      },
+      "ii_heat_aux_surface_aux": {
+        "eiv": 2.370533,
+        "eiv_ci_hi": 2.845151,
+        "eiv_ci_lo": 1.925994,
+        "huber": 2.813733,
+        "ols": 2.646813,
+        "ols_se": 0.152069
+      },
+      "ii_heat_aux_surface_const": {
+        "eiv": 883.252715,
+        "eiv_ci_hi": 975.671133,
+        "eiv_ci_lo": 797.585138,
+        "huber": 1328.889785,
+        "ols": 1379.723034,
+        "ols_se": 33.655218
+      },
+      "ii_heat_aux_surface_heat": {
+        "eiv": 0.056811,
+        "eiv_ci_hi": 0.088451,
+        "eiv_ci_lo": 0.026482,
+        "huber": 0.004069,
+        "ols": -0.00604,
+        "ols_se": 0.009554
+      },
+      "ii_heat_aux_surface_surface": {
+        "eiv": 59.960017,
+        "eiv_ci_hi": 63.866782,
+        "eiv_ci_lo": 55.309235,
+        "huber": 50.863207,
+        "ols": 51.911336,
+        "ols_se": 1.409869
+      }
+    },
+    "corr_heat_surface": 0.481378,
+    "corr_hot_water_surface": 0.916791,
+    "corr_lighting_surface": 0.999931,
+    "dju_2024_rel_normal": 0.885782,
+    "heat_by_label_huber": {
+      "C": {
+        "beta_heat_huber": 0.014602,
+        "beta_heat_huber_normal_weather": 0.016485,
+        "label": "C"
+      },
+      "D": {
+        "beta_heat_huber": 0.010184,
+        "beta_heat_huber_normal_weather": 0.011497,
+        "label": "D"
+      },
+      "E": {
+        "beta_heat_huber": -0.025348,
+        "beta_heat_huber_normal_weather": -0.028616,
+        "label": "E"
+      },
+      "F": {
+        "beta_heat_huber": 0.023725,
+        "beta_heat_huber_normal_weather": 0.026784,
+        "label": "F"
+      },
+      "G": {
+        "beta_heat_huber": -0.033428,
+        "beta_heat_huber_normal_weather": -0.037738,
+        "label": "G"
+      }
+    },
+    "mean_pred_by_use_kwh": {
+      "aux": 93.057683,
+      "heat": 3545.920999,
+      "hot_water": 1469.573309,
+      "lighting": 70.284491
+    },
+    "n_boot": 300,
+    "n_buildings": 10571,
+    "specs": {
+      "i_end_uses": [
+        "heat",
+        "hot_water",
+        "lighting",
+        "aux"
+      ],
+      "ii_heat_aux_surface": [
+        "heat",
+        "aux",
+        "surface"
+      ]
+    },
+    "theta_v2": 0.10306,
+    "winsorise": [
+      0.01,
+      0.99
+    ]
+  },
   "join": {
     "addresses_with_elec_dpe": 35900,
     "coverage_median": 0.52381,
@@ -1611,18 +1816,34 @@
     }
   },
   "thermo": {
-    "baseload": {
-      "baseload_at_30m2_kwh": 2395.97919,
-      "baseload_intercept_kwh": 1247.022971,
-      "baseload_median_by_label": {
-        "C": 2980.010077,
-        "D": 2165.810257,
-        "E": 2482.846128,
-        "F": 2265.533642,
-        "G": 2458.040954
+    "alternatives": {
+      "naive_building_fe_all_years": {
+        "coef": 0.24529,
+        "se": 0.023804
       },
-      "baseload_median_kwh": 2401.48169,
-      "baseload_per_m2_kwh": 38.298541,
+      "post_x_pre_level_control": {
+        "coef": 0.033031,
+        "post_x_pre_level": -0.171421,
+        "se": 0.021765
+      },
+      "pre_crisis_2018_2021": {
+        "coef": 0.104072,
+        "n": 38303,
+        "se": 0.028956
+      }
+    },
+    "baseload": {
+      "baseload_at_30m2_kwh": 2976.332274,
+      "baseload_intercept_kwh": 1332.570113,
+      "baseload_median_by_label": {
+        "C": 4062.978916,
+        "D": 2750.993405,
+        "E": 2935.658023,
+        "F": 2803.034848,
+        "G": 2923.471918
+      },
+      "baseload_median_kwh": 2965.088703,
+      "baseload_per_m2_kwh": 54.792072,
       "pred_ecs_median_kwh": 1395.925
     },
     "crisis": {
@@ -1634,9 +1855,21 @@
         "coef": -0.103437,
         "se": 0.001496
       },
-      "elasticity_dju": {
+      "elasticity_dju_all_years_crisis_terms": {
         "coef": 0.245222,
         "se": 0.007925
+      },
+      "elasticity_dju_pre_crisis": {
+        "coef": 0.248886,
+        "se": 0.007899
+      },
+      "elasticity_dju_pre_crisis_trend": {
+        "coef": 0.243,
+        "se": 0.008448
+      },
+      "elasticity_dju_pre_crisis_without_2020": {
+        "coef": 0.38785,
+        "se": 0.017106
       },
       "post_log_ref_C": {
         "coef": -0.119237,
@@ -1667,168 +1900,163 @@
     },
     "dju_ref": 2161.366667,
     "dpe_heating_share_of_5_uses_median": 0.659443,
-    "implied_heating_share_of_metered": 0.245222,
+    "implied_heating_share_of_metered": 0.248886,
+    "main_spec": "building x period (before/since 2022) FE + year FE, SE clustered by building",
     "n_building_years": 73385,
     "n_buildings": 9742,
     "per_building": {
       "beta_median": 0.507694,
-      "mean_shrinkage_weight": 0.606381,
+      "mean_shrinkage_weight": 0.599934,
       "n": 9692,
       "realization_eb_median_by_label": {
-        "C": 0.667412,
-        "D": 0.402683,
-        "E": 0.258756,
-        "F": 0.270693,
-        "G": 0.202614
+        "C": 0.444689,
+        "D": 0.282657,
+        "E": 0.188737,
+        "F": 0.206805,
+        "G": 0.12833
       },
       "realization_eb_q25_q75": [
-        0.131627,
-        0.662167
+        0.04789,
+        0.538036
       ],
       "se_median": 0.828739,
-      "tau_kwh_per_dju": 1.10186
+      "tau_kwh_per_dju": 1.083103
     },
     "sensitivity": {
       "dju_base16": {
         "ref": 1648.666667,
-        "theta": 0.21019,
+        "theta": 0.081425,
         "theta_by_label": {
-          "C": 0.68382,
-          "D": 0.375377,
-          "E": 0.207833,
-          "F": 0.232586,
-          "G": 0.163227
+          "C": 0.255013,
+          "D": 0.15723,
+          "E": 0.073162,
+          "F": 0.103309,
+          "G": 0.053307
         }
       },
       "dju_ref_panel_mean": {
         "ref": 1926.0875,
-        "theta": 0.218588
+        "theta": 0.091841
       },
       "incl_flagged_years": {
         "n_building_years": 77014,
-        "theta": 0.249039,
+        "theta": 0.100605,
         "theta_by_label": {
-          "C": 0.806208,
-          "D": 0.429029,
-          "E": 0.240598,
-          "F": 0.287031,
-          "G": 0.197763
+          "C": 0.320019,
+          "D": 0.181118,
+          "E": 0.086528,
+          "F": 0.139475,
+          "G": 0.071359
         }
       }
     },
     "theta": {
-      "coef": 0.24529,
-      "se": 0.023804
+      "coef": 0.10306,
+      "se": 0.026881
     },
     "theta_by_label": {
       "C": {
-        "ci_hi": 0.878552,
-        "ci_lo": 0.707438,
+        "ci_hi": 0.401067,
+        "ci_lo": 0.221322,
         "n_buildings": 2331,
         "pred_heat_median_kwh": 2324.8,
         "pred_heat_share_median": 0.551368,
         "pred_total_median_kwh": 4220.3,
-        "realized_heat_median_kwh": 1843.554613,
-        "se": 0.043652,
-        "theta": 0.792995,
-        "theta_huber": 0.862278,
-        "theta_no_year_fe": 0.634932
+        "realized_marginal_heat_median_kwh": 723.464979,
+        "se": 0.045853,
+        "theta": 0.311195,
+        "theta_huber": 0.307437
       },
       "D": {
-        "ci_hi": 0.498729,
-        "ci_lo": 0.366028,
+        "ci_hi": 0.262123,
+        "ci_lo": 0.114745,
         "n_buildings": 3400,
         "pred_heat_median_kwh": 2731.775,
         "pred_heat_share_median": 0.644899,
         "pred_total_median_kwh": 4241.225,
-        "realized_heat_median_kwh": 1181.161397,
-        "se": 0.033852,
-        "theta": 0.432379,
-        "theta_huber": 0.44663,
-        "theta_no_year_fe": 0.298084
+        "realized_marginal_heat_median_kwh": 514.759822,
+        "se": 0.037596,
+        "theta": 0.188434,
+        "theta_huber": 0.158014
       },
       "E": {
-        "ci_hi": 0.297161,
-        "ci_lo": 0.184688,
+        "ci_hi": 0.156383,
+        "ci_lo": 0.027445,
         "n_buildings": 2958,
         "pred_heat_median_kwh": 3403.875,
         "pred_heat_share_median": 0.69932,
         "pred_total_median_kwh": 4881.975,
-        "realized_heat_median_kwh": 820.077652,
-        "se": 0.028692,
-        "theta": 0.240925,
-        "theta_huber": 0.269117,
-        "theta_no_year_fe": 0.127333
+        "realized_marginal_heat_median_kwh": 312.864136,
+        "se": 0.032892,
+        "theta": 0.091914,
+        "theta_huber": 0.081506
       },
       "F": {
-        "ci_hi": 0.342596,
-        "ci_lo": 0.207211,
+        "ci_hi": 0.205231,
+        "ci_lo": 0.061125,
         "n_buildings": 574,
         "pred_heat_median_kwh": 4118.0,
         "pred_heat_share_median": 0.738851,
         "pred_total_median_kwh": 5632.2,
-        "realized_heat_median_kwh": 1132.053914,
-        "se": 0.034537,
-        "theta": 0.274904,
-        "theta_huber": 0.279489,
-        "theta_no_year_fe": 0.181572
+        "realized_marginal_heat_median_kwh": 548.428706,
+        "se": 0.036762,
+        "theta": 0.133178,
+        "theta_huber": 0.110131
       },
       "G": {
-        "ci_hi": 0.261626,
-        "ci_lo": 0.128695,
+        "ci_hi": 0.152208,
+        "ci_lo": -0.00448,
         "n_buildings": 429,
         "pred_heat_median_kwh": 4294.3,
         "pred_heat_share_median": 0.755122,
         "pred_total_median_kwh": 5650.5,
-        "realized_heat_median_kwh": 838.078075,
-        "se": 0.033911,
-        "theta": 0.195161,
-        "theta_huber": 0.201615,
-        "theta_no_year_fe": 0.106364
+        "realized_marginal_heat_median_kwh": 317.193687,
+        "se": 0.039971,
+        "theta": 0.073864,
+        "theta_huber": 0.06532
       }
     },
-    "theta_huber": 0.244333,
-    "theta_no_year_fe_post": 0.254941,
+    "theta_huber": 0.083493,
     "weather_normalised_by_year": {
       "2018": {
         "dju": 1996.4,
         "median_kwh": 3617.0,
-        "median_kwh_weather_normalised": 3688.111077
+        "median_kwh_weather_normalised": 3689.184058
       },
       "2019": {
         "dju": 1982.4,
         "median_kwh": 3540.0,
-        "median_kwh_weather_normalised": 3615.831733
+        "median_kwh_weather_normalised": 3616.976943
       },
       "2020": {
         "dju": 1779.4,
         "median_kwh": 3513.0,
-        "median_kwh_weather_normalised": 3684.583203
+        "median_kwh_weather_normalised": 3687.209322
       },
       "2021": {
         "dju": 2153.6,
         "median_kwh": 3691.5,
-        "median_kwh_weather_normalised": 3694.760185
+        "median_kwh_weather_normalised": 3694.808917
       },
       "2022": {
         "dju": 1824.4,
         "median_kwh": 3239.5,
-        "median_kwh_weather_normalised": 3376.979343
+        "median_kwh_weather_normalised": 3379.077013
       },
       "2023": {
         "dju": 1826.7,
         "median_kwh": 3168.0,
-        "median_kwh_weather_normalised": 3301.424847
+        "median_kwh_weather_normalised": 3303.460337
       },
       "2024": {
         "dju": 1914.5,
         "median_kwh": 3125.5,
-        "median_kwh_weather_normalised": 3219.853545
+        "median_kwh_weather_normalised": 3221.284638
       },
       "2025": {
         "dju": 1931.3,
         "median_kwh": 3115.0,
-        "median_kwh_weather_normalised": 3202.168653
+        "median_kwh_weather_normalised": 3203.489341
       }
     }
   },
