@@ -53,6 +53,34 @@ def by_label(b: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
     return pd.DataFrame(rows).set_index("label")
 
 
+def cae_comparison(b: pd.DataFrame, rng: np.random.Generator) -> dict:
+    """CAE Focus 103 headline: % increase in consumption per m2 from A/B to G, predicted vs observed.
+    CAE: +560% predicted vs ~+86% observed (collective +110%, individual +27%), from bank spending in euros
+    converted to primary kWh (electricity coefficient 2.3). Ours: metered final kWh per m2 (Enedis per home /
+    median DPE surface) vs the DPE's final (and, for reference, primary) kWh per m2. A and B are pooled (few buildings)."""
+    b = b.assign(meas_m2=b.meas_kwh / b.surface_m2)
+    groups = {"AB": b[b.label.isin(["A", "B"])], "C": b[b.label == "C"], "G": b[b.label == "G"]}
+    out = {f"n_{k}": len(v) for k, v in groups.items()}
+    for ref in ["AB", "C"]:
+        lo_g, hi_g = groups[ref], groups["G"]
+        for col, name in [("pred_kwh_m2", "pred_final"), ("pred_ep_m2", "pred_primary"), ("meas_m2", "meas")]:
+            for stat in ["median", "mean"]:
+                out[f"{ref}_to_G_{name}_{stat}_change"] = getattr(hi_g[col], stat)() / getattr(lo_g[col], stat)() - 1
+                out[f"{ref}_{name}_{stat}_kwh_m2"] = getattr(lo_g[col], stat)()
+                out[f"G_{name}_{stat}_kwh_m2"] = getattr(hi_g[col], stat)()
+        # bootstrap CI of the change in medians (resample buildings within each group)
+        x, y = lo_g.meas_m2.to_numpy(), hi_g.meas_m2.to_numpy()
+        bx = np.median(x[rng.integers(0, len(x), (N_BOOT, len(x)))], axis=1)
+        by = np.median(y[rng.integers(0, len(y), (N_BOOT, len(y)))], axis=1)
+        out[f"{ref}_to_G_meas_median_change_ci"] = list(np.percentile(by / bx - 1, [2.5, 97.5]))
+    out["AB_to_G_observed_share_of_predicted_increase"] = (out["AB_to_G_meas_median_change"]
+                                                           / out["AB_to_G_pred_final_median_change"])
+    out["cae_observed_share_of_predicted_increase"] = 0.86 / 5.60
+    out["cae_reference"] = {"pred_change": 5.60, "obs_change": 0.86, "obs_change_collective": 1.10,
+                            "obs_change_individual": 0.27, "source": "CAE Focus 103 (Jan 2024)"}
+    return out
+
+
 def by_epr_bin(b: pd.DataFrame) -> pd.DataFrame:
     b = b.assign(bin=pd.qcut(b.pred_kwh_m2, N_EPR_BINS))
     t = b.groupby("bin", observed=True).agg(n=("ratio", "size"), epr_median=("pred_kwh_m2", "median"),
@@ -106,6 +134,7 @@ def main() -> None:
     rng = np.random.default_rng(SEED)
     b = pd.read_parquet(PROCESSED / "buildings.parquet")
     t = by_label(b, rng)
+    cae = cae_comparison(b, rng)
     tb = by_epr_bin(b)
     t.to_csv(RESULTS / "prebound_by_label.csv")
     tb.to_csv(RESULTS / "ratio_by_epr_bin.csv", index=False)
@@ -143,12 +172,15 @@ def main() -> None:
         "gap_paris_minus_german_low_epr_bin": gap_to_german.iloc[0],
         "gap_paris_minus_german_high_epr_bin": gap_to_german.iloc[-1],
         "ratio_median_by_label_coverage_ok": ok.groupby("label").ratio.median().to_dict(),
+        "cae_comparison": cae,
     })
     pd.set_option("display.width", 200)
     print(t.round(2).to_string())
     print(tb.round(2).to_string())
     print(f"{first}->{last}: predicted {pred_change:+.0%}, measured {meas_change:+.0%} per home; "
           f"per m2 predicted {pred_change_m2:+.0%}, measured {meas_change_m2:+.0%}")
+    for k, v in cae.items():
+        print(k, np.round(v, 3) if not isinstance(v, dict) else v)
 
 
 if __name__ == "__main__":

@@ -114,6 +114,58 @@
         "surface_m2_median": 25.9
       }
     },
+    "cae_comparison": {
+      "AB_meas_mean_kwh_m2": 84.232432,
+      "AB_meas_median_kwh_m2": 82.5,
+      "AB_pred_final_mean_kwh_m2": 64.769048,
+      "AB_pred_final_median_kwh_m2": 55.0,
+      "AB_pred_primary_mean_kwh_m2": 122.766667,
+      "AB_pred_primary_median_kwh_m2": 106.0,
+      "AB_to_G_meas_mean_change": 0.463367,
+      "AB_to_G_meas_median_change": 0.374186,
+      "AB_to_G_meas_median_change_ci": [
+        0.285422,
+        0.54041
+      ],
+      "AB_to_G_observed_share_of_predicted_increase": 0.126259,
+      "AB_to_G_pred_final_mean_change": 2.455297,
+      "AB_to_G_pred_final_median_change": 2.963636,
+      "AB_to_G_pred_primary_mean_change": 2.46026,
+      "AB_to_G_pred_primary_median_change": 2.90566,
+      "C_meas_mean_kwh_m2": 107.718484,
+      "C_meas_median_kwh_m2": 99.512207,
+      "C_pred_final_mean_kwh_m2": 107.301247,
+      "C_pred_final_median_kwh_m2": 96.175,
+      "C_pred_primary_mean_kwh_m2": 204.407561,
+      "C_pred_primary_median_kwh_m2": 183.8,
+      "C_to_G_meas_mean_change": 0.144307,
+      "C_to_G_meas_median_change": 0.139261,
+      "C_to_G_meas_median_change_ci": [
+        0.105959,
+        0.185475
+      ],
+      "C_to_G_pred_final_mean_change": 1.085682,
+      "C_to_G_pred_final_median_change": 1.266701,
+      "C_to_G_pred_primary_mean_change": 1.078224,
+      "C_to_G_pred_primary_median_change": 1.252448,
+      "G_meas_mean_kwh_m2": 123.262984,
+      "G_meas_median_kwh_m2": 113.37037,
+      "G_pred_final_mean_kwh_m2": 223.796289,
+      "G_pred_final_median_kwh_m2": 218.0,
+      "G_pred_primary_mean_kwh_m2": 424.804639,
+      "G_pred_primary_median_kwh_m2": 414.0,
+      "cae_observed_share_of_predicted_increase": 0.153571,
+      "cae_reference": {
+        "obs_change": 0.86,
+        "obs_change_collective": 1.1,
+        "obs_change_individual": 0.27,
+        "pred_change": 5.6,
+        "source": "CAE Focus 103 (Jan 2024)"
+      },
+      "n_AB": 63,
+      "n_C": 2526,
+      "n_G": 485
+    },
     "epr_bins": {
       "epr_median": [
         76.0,
@@ -422,5 +474,516 @@
     },
     "share_enedis_addresses_with_elec_dpe": 0.720898,
     "spearman_meas_pred": 0.497278
+  },
+  "robust": {
+    "baseline_sensitivity": {
+      "0.0_C": {
+        "ratio_median": 0.98766,
+        "share_meas_below_baseline": 0.0,
+        "share_ratio_lt_1": 0.521378
+      },
+      "0.0_D": {
+        "ratio_median": 0.725904,
+        "share_meas_below_baseline": 0.0,
+        "share_ratio_lt_1": 0.89043
+      },
+      "0.0_E": {
+        "ratio_median": 0.621252,
+        "share_meas_below_baseline": 0.0,
+        "share_ratio_lt_1": 0.964923
+      },
+      "0.0_F": {
+        "ratio_median": 0.558378,
+        "share_meas_below_baseline": 0.0,
+        "share_ratio_lt_1": 0.974441
+      },
+      "0.0_G": {
+        "ratio_median": 0.528126,
+        "share_meas_below_baseline": 0.0,
+        "share_ratio_lt_1": 0.981443
+      },
+      "0.0_all": {
+        "ratio_median": 0.704544,
+        "share_meas_below_baseline": 0.0,
+        "share_ratio_lt_1": 0.829723
+      },
+      "1.5_C": {
+        "ratio_median": 0.62548,
+        "share_meas_below_baseline": 0.004355,
+        "share_ratio_lt_1": 0.884006
+      },
+      "1.5_D": {
+        "ratio_median": 0.352731,
+        "share_meas_below_baseline": 0.004078,
+        "share_ratio_lt_1": 0.98994
+      },
+      "1.5_E": {
+        "ratio_median": 0.303341,
+        "share_meas_below_baseline": 0.001879,
+        "share_ratio_lt_1": 0.996868
+      },
+      "1.5_F": {
+        "ratio_median": 0.279427,
+        "share_meas_below_baseline": 0.003195,
+        "share_ratio_lt_1": 0.995208
+      },
+      "1.5_G": {
+        "ratio_median": 0.262409,
+        "share_meas_below_baseline": 0.002062,
+        "share_ratio_lt_1": 0.993814
+      },
+      "1.5_all": {
+        "ratio_median": 0.349749,
+        "share_meas_below_baseline": 0.0035,
+        "share_ratio_lt_1": 0.964809
+      },
+      "2.5_C": {
+        "ratio_median": 0.403267,
+        "share_meas_below_baseline": 0.158749,
+        "share_ratio_lt_1": 0.970309
+      },
+      "2.5_D": {
+        "ratio_median": 0.115949,
+        "share_meas_below_baseline": 0.243611,
+        "share_ratio_lt_1": 0.997825
+      },
+      "2.5_E": {
+        "ratio_median": 0.096999,
+        "share_meas_below_baseline": 0.204823,
+        "share_ratio_lt_1": 0.998747
+      },
+      "2.5_F": {
+        "ratio_median": 0.096059,
+        "share_meas_below_baseline": 0.183706,
+        "share_ratio_lt_1": 1.0
+      },
+      "2.5_G": {
+        "ratio_median": 0.084428,
+        "share_meas_below_baseline": 0.179381,
+        "share_ratio_lt_1": 0.997938
+      },
+      "2.5_all": {
+        "ratio_median": 0.130359,
+        "share_meas_below_baseline": 0.204049,
+        "share_ratio_lt_1": 0.990729
+      }
+    },
+    "baselines_mwh": [
+      0.0,
+      1.5,
+      2.5
+    ],
+    "central_arrondissements": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      16
+    ],
+    "coefficients": {
+      "meas ~ intensity/100kWh_m2": {
+        "Huber_Intercept": {
+          "ci_hi": 5.801531,
+          "ci_lo": 5.64845,
+          "coef": 5.724991,
+          "se": 0.039052
+        },
+        "Huber_int100": {
+          "ci_hi": -1.513684,
+          "ci_lo": -1.613798,
+          "coef": -1.563741,
+          "se": 0.02554
+        },
+        "Median_Intercept": {
+          "ci_hi": 5.503181,
+          "ci_lo": 5.327625,
+          "coef": 5.415403,
+          "se": 0.04478
+        },
+        "Median_int100": {
+          "ci_hi": -1.369539,
+          "ci_lo": -1.484352,
+          "coef": -1.426946,
+          "se": 0.029286
+        },
+        "OLS_Intercept": {
+          "ci_hi": 6.136177,
+          "ci_lo": 5.783054,
+          "coef": 5.959615,
+          "se": 0.090084
+        },
+        "OLS_int100": {
+          "ci_hi": -1.539836,
+          "ci_lo": -1.751419,
+          "coef": -1.645627,
+          "se": 0.053976
+        }
+      },
+      "meas ~ pred": {
+        "Huber_Intercept": {
+          "ci_hi": 1.73909,
+          "ci_lo": 1.627191,
+          "coef": 1.683141,
+          "se": 0.028546
+        },
+        "Huber_pred": {
+          "ci_hi": 0.356504,
+          "ci_lo": 0.334904,
+          "coef": 0.345704,
+          "se": 0.00551
+        },
+        "Median_Intercept": {
+          "ci_hi": 1.563498,
+          "ci_lo": 1.454134,
+          "coef": 1.508816,
+          "se": 0.027896
+        },
+        "Median_pred": {
+          "ci_hi": 0.358196,
+          "ci_lo": 0.337085,
+          "coef": 0.347641,
+          "se": 0.005385
+        },
+        "OLS_Intercept": {
+          "ci_hi": 1.886678,
+          "ci_lo": 1.683063,
+          "coef": 1.78487,
+          "se": 0.051943
+        },
+        "OLS_pred": {
+          "ci_hi": 0.381937,
+          "ci_lo": 0.337115,
+          "coef": 0.359526,
+          "se": 0.011435
+        }
+      },
+      "meas ~ pred + surface/10m2": {
+        "Huber_Intercept": {
+          "ci_hi": 1.487918,
+          "ci_lo": 1.405103,
+          "coef": 1.446511,
+          "se": 0.021127
+        },
+        "Huber_pred": {
+          "ci_hi": -0.037719,
+          "ci_lo": -0.059465,
+          "coef": -0.048592,
+          "se": 0.005547
+        },
+        "Huber_surface10": {
+          "ci_hi": 0.646373,
+          "ci_lo": 0.624816,
+          "coef": 0.635594,
+          "se": 0.005499
+        },
+        "Median_Intercept": {
+          "ci_hi": 1.368185,
+          "ci_lo": 1.278108,
+          "coef": 1.323147,
+          "se": 0.022977
+        },
+        "Median_pred": {
+          "ci_hi": -0.021217,
+          "ci_lo": -0.04487,
+          "coef": -0.033044,
+          "se": 0.006033
+        },
+        "Median_surface10": {
+          "ci_hi": 0.649858,
+          "ci_lo": 0.626411,
+          "coef": 0.638134,
+          "se": 0.005981
+        },
+        "OLS_Intercept": {
+          "ci_hi": 1.750472,
+          "ci_lo": 1.531401,
+          "coef": 1.640936,
+          "se": 0.055886
+        },
+        "OLS_pred": {
+          "ci_hi": -0.03753,
+          "ci_lo": -0.081802,
+          "coef": -0.059666,
+          "se": 0.011294
+        },
+        "OLS_surface10": {
+          "ci_hi": 0.644999,
+          "ci_lo": 0.578257,
+          "coef": 0.611628,
+          "se": 0.017026
+        }
+      },
+      "meas ~ pred [coverage_ok]": {
+        "Huber_Intercept": {
+          "ci_hi": 1.650808,
+          "ci_lo": 1.546032,
+          "coef": 1.59842,
+          "se": 0.026729
+        },
+        "Huber_pred": {
+          "ci_hi": 0.348381,
+          "ci_lo": 0.327796,
+          "coef": 0.338088,
+          "se": 0.005252
+        },
+        "Median_Intercept": {
+          "ci_hi": 1.529407,
+          "ci_lo": 1.423352,
+          "coef": 1.47638,
+          "se": 0.027052
+        },
+        "Median_pred": {
+          "ci_hi": 0.351248,
+          "ci_lo": 0.330411,
+          "coef": 0.340829,
+          "se": 0.005315
+        },
+        "OLS_Intercept": {
+          "ci_hi": 1.754955,
+          "ci_lo": 1.532984,
+          "coef": 1.64397,
+          "se": 0.056626
+        },
+        "OLS_pred": {
+          "ci_hi": 0.387619,
+          "ci_lo": 0.33829,
+          "coef": 0.362954,
+          "se": 0.012584
+        }
+      },
+      "meas ~ surface/10m2": {
+        "Huber_Intercept": {
+          "ci_hi": 1.354764,
+          "ci_lo": 1.291564,
+          "coef": 1.323164,
+          "se": 0.016123
+        },
+        "Huber_surface10": {
+          "ci_hi": 0.611905,
+          "ci_lo": 0.596081,
+          "coef": 0.603993,
+          "se": 0.004037
+        },
+        "Median_Intercept": {
+          "ci_hi": 1.282958,
+          "ci_lo": 1.21426,
+          "coef": 1.248609,
+          "se": 0.017523
+        },
+        "Median_surface10": {
+          "ci_hi": 0.622467,
+          "ci_lo": 0.605267,
+          "coef": 0.613867,
+          "se": 0.004387
+        },
+        "OLS_Intercept": {
+          "ci_hi": 1.592211,
+          "ci_lo": 1.395811,
+          "coef": 1.494011,
+          "se": 0.050103
+        },
+        "OLS_surface10": {
+          "ci_hi": 0.600469,
+          "ci_lo": 0.542414,
+          "coef": 0.571441,
+          "se": 0.01481
+        }
+      },
+      "meas ~ surface/10m2 + intensity/100kWh_m2": {
+        "Huber_Intercept": {
+          "ci_hi": 1.94171,
+          "ci_lo": 1.770693,
+          "coef": 1.856201,
+          "se": 0.043627
+        },
+        "Huber_int100": {
+          "ci_hi": -0.229062,
+          "ci_lo": -0.311776,
+          "coef": -0.270419,
+          "se": 0.021101
+        },
+        "Huber_surface10": {
+          "ci_hi": 0.575993,
+          "ci_lo": 0.557058,
+          "coef": 0.566526,
+          "se": 0.004831
+        },
+        "Median_Intercept": {
+          "ci_hi": 1.696184,
+          "ci_lo": 1.509294,
+          "coef": 1.602739,
+          "se": 0.047672
+        },
+        "Median_int100": {
+          "ci_hi": -0.132855,
+          "ci_lo": -0.223247,
+          "coef": -0.178051,
+          "se": 0.023057
+        },
+        "Median_surface10": {
+          "ci_hi": 0.598988,
+          "ci_lo": 0.578295,
+          "coef": 0.588642,
+          "se": 0.005278
+        },
+        "OLS_Intercept": {
+          "ci_hi": 2.517221,
+          "ci_lo": 2.005167,
+          "coef": 2.261194,
+          "se": 0.130629
+        },
+        "OLS_int100": {
+          "ci_hi": -0.300776,
+          "ci_lo": -0.498081,
+          "coef": -0.399428,
+          "se": 0.050334
+        },
+        "OLS_surface10": {
+          "ci_hi": 0.556949,
+          "ci_lo": 0.485873,
+          "coef": 0.521411,
+          "se": 0.018132
+        }
+      }
+    },
+    "corr_intensity_surface": -0.547144,
+    "corr_pred_surface": 0.679419,
+    "downweighted_high_median_meas_mwh": 5.749,
+    "downweighted_low_median_meas_mwh": 2.421,
+    "huber_scale_mwh": 0.926808,
+    "huber_t": 1.345,
+    "intensity_per_100kwh_m2_alone_mwh": {
+      "Huber": -1.563741,
+      "Median": -1.426946,
+      "OLS": -1.645627
+    },
+    "intensity_per_100kwh_m2_given_surface_mwh": {
+      "Huber": -0.270419,
+      "Median": -0.178051,
+      "OLS": -0.399428
+    },
+    "intercept_mwh": {
+      "Huber": 1.683141,
+      "Median": 1.508816,
+      "OLS": 1.78487
+    },
+    "intercept_with_surface_mwh": {
+      "Huber": 1.446511,
+      "Median": 1.323147,
+      "OLS": 1.640936
+    },
+    "label_mix_downweighted_high": {
+      "A": 0.001692,
+      "B": 0.023125,
+      "C": 0.650874,
+      "D": 0.243091,
+      "E": 0.06317,
+      "F": 0.013536,
+      "G": 0.004512
+    },
+    "label_mix_downweighted_low": {
+      "B": 0.002058,
+      "C": 0.065844,
+      "D": 0.211934,
+      "E": 0.382716,
+      "F": 0.150206,
+      "G": 0.187243
+    },
+    "n_buildings": 10571,
+    "n_buildings_coverage_ok": 8626,
+    "not_downweighted_median_meas_mwh": 2.965,
+    "ols_r2": 0.215564,
+    "ols_r2_intensity_only": 0.240848,
+    "ols_r2_surface_and_intensity": 0.564102,
+    "ols_r2_surface_only": 0.554161,
+    "ols_r2_with_surface": 0.557357,
+    "share_central_all": 0.238388,
+    "share_central_among_downweighted_high": 0.167513,
+    "share_central_among_downweighted_low": 0.283951,
+    "share_central_among_not_downweighted": 0.250842,
+    "share_downweighted": 0.213698,
+    "share_downweighted_high": 0.167723,
+    "share_downweighted_low": 0.045975,
+    "slope": {
+      "Huber": 0.345704,
+      "Median": 0.347641,
+      "OLS": 0.359526
+    },
+    "slope_coverage_ok": {
+      "Huber": 0.338088,
+      "Median": 0.340829,
+      "OLS": 0.362954
+    },
+    "slope_with_surface": {
+      "Huber": -0.048592,
+      "Median": -0.033044,
+      "OLS": -0.059666
+    },
+    "surface_median_downweighted_high": 56.1,
+    "surface_median_not_downweighted": 28.4,
+    "surface_per_10m2_given_intensity_mwh": {
+      "Huber": 0.566526,
+      "Median": 0.588642,
+      "OLS": 0.521411
+    },
+    "surface_per_10m2_mwh": {
+      "Huber": 0.635594,
+      "Median": 0.638134,
+      "OLS": 0.611628
+    },
+    "trim_sensitivity": {
+      "intercept_Huber": [
+        1.683141,
+        1.820257,
+        1.955524,
+        2.140644
+      ],
+      "intercept_Median": [
+        1.508816,
+        1.600583,
+        1.737645,
+        1.925784
+      ],
+      "intercept_OLS": [
+        1.78487,
+        1.974952,
+        2.12599,
+        2.316818
+      ],
+      "n": [
+        10571,
+        10359,
+        10043,
+        9514
+      ],
+      "slope_Huber": [
+        0.345704,
+        0.314602,
+        0.282784,
+        0.239426
+      ],
+      "slope_Median": [
+        0.347641,
+        0.327485,
+        0.296181,
+        0.254617
+      ],
+      "slope_OLS": [
+        0.359526,
+        0.314416,
+        0.276665,
+        0.227856
+      ],
+      "trim_each_tail": [
+        0.0,
+        0.01,
+        0.025,
+        0.05
+      ]
+    }
   }
 }

@@ -20,5 +20,7 @@ plt.rcParams.update({
 def save(fig, name: str) -> None:
     FIGURES.mkdir(parents=True, exist_ok=True)
     for ext in ("png", "pdf"):
-        fig.savefig(FIGURES / f"{name}.{ext}")
+        # no timestamps in the files, so reruns give identical figures
+        meta = {"CreationDate": None} if ext == "pdf" else {"Software": None}
+        fig.savefig(FIGURES / f"{name}.{ext}", metadata=meta)
     plt.close(fig)
