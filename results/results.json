@@ -1610,6 +1610,228 @@
       ]
     }
   },
+  "thermo": {
+    "baseload": {
+      "baseload_at_30m2_kwh": 2395.97919,
+      "baseload_intercept_kwh": 1247.022971,
+      "baseload_median_by_label": {
+        "C": 2980.010077,
+        "D": 2165.810257,
+        "E": 2482.846128,
+        "F": 2265.533642,
+        "G": 2458.040954
+      },
+      "baseload_median_kwh": 2401.48169,
+      "baseload_per_m2_kwh": 38.298541,
+      "pred_ecs_median_kwh": 1395.925
+    },
+    "crisis": {
+      "after_2024_25_log": {
+        "coef": -0.12915,
+        "se": 0.001373
+      },
+      "crisis_2022_23_log": {
+        "coef": -0.103437,
+        "se": 0.001496
+      },
+      "elasticity_dju": {
+        "coef": 0.245222,
+        "se": 0.007925
+      },
+      "post_log_ref_C": {
+        "coef": -0.119237,
+        "se": 0.002125
+      },
+      "post_x_label_log": {
+        "D": {
+          "coef": -0.002287,
+          "se": 0.002773
+        },
+        "E": {
+          "coef": -0.000438,
+          "se": 0.002923
+        },
+        "F": {
+          "coef": -0.004429,
+          "se": 0.005327
+        },
+        "G": {
+          "coef": -0.00199,
+          "se": 0.007676
+        }
+      },
+      "post_x_pred_heat_share_log": {
+        "coef": -0.004394,
+        "se": 0.011363
+      }
+    },
+    "dju_ref": 2161.366667,
+    "dpe_heating_share_of_5_uses_median": 0.659443,
+    "implied_heating_share_of_metered": 0.245222,
+    "n_building_years": 73385,
+    "n_buildings": 9742,
+    "per_building": {
+      "beta_median": 0.507694,
+      "mean_shrinkage_weight": 0.606381,
+      "n": 9692,
+      "realization_eb_median_by_label": {
+        "C": 0.667412,
+        "D": 0.402683,
+        "E": 0.258756,
+        "F": 0.270693,
+        "G": 0.202614
+      },
+      "realization_eb_q25_q75": [
+        0.131627,
+        0.662167
+      ],
+      "se_median": 0.828739,
+      "tau_kwh_per_dju": 1.10186
+    },
+    "sensitivity": {
+      "dju_base16": {
+        "ref": 1648.666667,
+        "theta": 0.21019,
+        "theta_by_label": {
+          "C": 0.68382,
+          "D": 0.375377,
+          "E": 0.207833,
+          "F": 0.232586,
+          "G": 0.163227
+        }
+      },
+      "dju_ref_panel_mean": {
+        "ref": 1926.0875,
+        "theta": 0.218588
+      },
+      "incl_flagged_years": {
+        "n_building_years": 77014,
+        "theta": 0.249039,
+        "theta_by_label": {
+          "C": 0.806208,
+          "D": 0.429029,
+          "E": 0.240598,
+          "F": 0.287031,
+          "G": 0.197763
+        }
+      }
+    },
+    "theta": {
+      "coef": 0.24529,
+      "se": 0.023804
+    },
+    "theta_by_label": {
+      "C": {
+        "ci_hi": 0.878552,
+        "ci_lo": 0.707438,
+        "n_buildings": 2331,
+        "pred_heat_median_kwh": 2324.8,
+        "pred_heat_share_median": 0.551368,
+        "pred_total_median_kwh": 4220.3,
+        "realized_heat_median_kwh": 1843.554613,
+        "se": 0.043652,
+        "theta": 0.792995,
+        "theta_huber": 0.862278,
+        "theta_no_year_fe": 0.634932
+      },
+      "D": {
+        "ci_hi": 0.498729,
+        "ci_lo": 0.366028,
+        "n_buildings": 3400,
+        "pred_heat_median_kwh": 2731.775,
+        "pred_heat_share_median": 0.644899,
+        "pred_total_median_kwh": 4241.225,
+        "realized_heat_median_kwh": 1181.161397,
+        "se": 0.033852,
+        "theta": 0.432379,
+        "theta_huber": 0.44663,
+        "theta_no_year_fe": 0.298084
+      },
+      "E": {
+        "ci_hi": 0.297161,
+        "ci_lo": 0.184688,
+        "n_buildings": 2958,
+        "pred_heat_median_kwh": 3403.875,
+        "pred_heat_share_median": 0.69932,
+        "pred_total_median_kwh": 4881.975,
+        "realized_heat_median_kwh": 820.077652,
+        "se": 0.028692,
+        "theta": 0.240925,
+        "theta_huber": 0.269117,
+        "theta_no_year_fe": 0.127333
+      },
+      "F": {
+        "ci_hi": 0.342596,
+        "ci_lo": 0.207211,
+        "n_buildings": 574,
+        "pred_heat_median_kwh": 4118.0,
+        "pred_heat_share_median": 0.738851,
+        "pred_total_median_kwh": 5632.2,
+        "realized_heat_median_kwh": 1132.053914,
+        "se": 0.034537,
+        "theta": 0.274904,
+        "theta_huber": 0.279489,
+        "theta_no_year_fe": 0.181572
+      },
+      "G": {
+        "ci_hi": 0.261626,
+        "ci_lo": 0.128695,
+        "n_buildings": 429,
+        "pred_heat_median_kwh": 4294.3,
+        "pred_heat_share_median": 0.755122,
+        "pred_total_median_kwh": 5650.5,
+        "realized_heat_median_kwh": 838.078075,
+        "se": 0.033911,
+        "theta": 0.195161,
+        "theta_huber": 0.201615,
+        "theta_no_year_fe": 0.106364
+      }
+    },
+    "theta_huber": 0.244333,
+    "theta_no_year_fe_post": 0.254941,
+    "weather_normalised_by_year": {
+      "2018": {
+        "dju": 1996.4,
+        "median_kwh": 3617.0,
+        "median_kwh_weather_normalised": 3688.111077
+      },
+      "2019": {
+        "dju": 1982.4,
+        "median_kwh": 3540.0,
+        "median_kwh_weather_normalised": 3615.831733
+      },
+      "2020": {
+        "dju": 1779.4,
+        "median_kwh": 3513.0,
+        "median_kwh_weather_normalised": 3684.583203
+      },
+      "2021": {
+        "dju": 2153.6,
+        "median_kwh": 3691.5,
+        "median_kwh_weather_normalised": 3694.760185
+      },
+      "2022": {
+        "dju": 1824.4,
+        "median_kwh": 3239.5,
+        "median_kwh_weather_normalised": 3376.979343
+      },
+      "2023": {
+        "dju": 1826.7,
+        "median_kwh": 3168.0,
+        "median_kwh_weather_normalised": 3301.424847
+      },
+      "2024": {
+        "dju": 1914.5,
+        "median_kwh": 3125.5,
+        "median_kwh_weather_normalised": 3219.853545
+      },
+      "2025": {
+        "dju": 1931.3,
+        "median_kwh": 3115.0,
+        "median_kwh_weather_normalised": 3202.168653
+      }
+    }
+  },
   "weather": {
     "base_temperature_c": 18.0,
     "coldest_panel_year": 2021,

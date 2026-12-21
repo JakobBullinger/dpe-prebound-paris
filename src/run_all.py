@@ -3,7 +3,7 @@ import importlib
 
 # Steps are added here as their task is implemented (TASKS.md).
 V0_STEPS = ["download", "join", "descriptive", "robust", "mixture", "features", "boosting", "maps"]
-V2_STEPS = ["v2.download", "v2.panel", "v2.weather"]
+V2_STEPS = ["v2.download", "v2.panel", "v2.weather", "v2.thermo"]
 STEPS = V0_STEPS + V2_STEPS + ["report_numbers"]
 
 
