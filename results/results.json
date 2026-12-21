@@ -838,6 +838,971 @@
     "share_enedis_addresses_with_elec_dpe": 0.720898,
     "spearman_meas_pred": 0.497278
   },
+  "measerr": {
+    "coverage_check": [
+      {
+        "ci_hi": -0.058188,
+        "ci_hi_normal_weather": -0.065691,
+        "ci_lo": -0.125292,
+        "ci_lo_normal_weather": -0.141448,
+        "coverage": "low",
+        "coverage_median": 0.294118,
+        "estimator": "OLS (naive)",
+        "heat": -0.094616,
+        "heat_normal_weather": -0.106817,
+        "n": 3202,
+        "subset": "all"
+      },
+      {
+        "ci_hi": 0.149538,
+        "ci_hi_normal_weather": 0.168821,
+        "ci_lo": -0.107612,
+        "ci_lo_normal_weather": -0.121488,
+        "coverage": "low",
+        "coverage_median": 0.294118,
+        "estimator": "MoM, no FPC",
+        "heat": 0.008367,
+        "heat_normal_weather": 0.009446,
+        "n": 3202,
+        "subset": "all"
+      },
+      {
+        "ci_hi": 0.038741,
+        "ci_hi_normal_weather": 0.043736,
+        "ci_lo": -0.11806,
+        "ci_lo_normal_weather": -0.133283,
+        "coverage": "low",
+        "coverage_median": 0.294118,
+        "estimator": "MoM (FPC)",
+        "heat": -0.037221,
+        "heat_normal_weather": -0.042021,
+        "n": 3202,
+        "subset": "all"
+      },
+      {
+        "ci_hi": 0.06123,
+        "ci_hi_normal_weather": 0.069125,
+        "ci_lo": -0.01205,
+        "ci_lo_normal_weather": -0.013604,
+        "coverage": "mid",
+        "coverage_median": 0.473684,
+        "estimator": "OLS (naive)",
+        "heat": 0.023433,
+        "heat_normal_weather": 0.026455,
+        "n": 3202,
+        "subset": "all"
+      },
+      {
+        "ci_hi": 0.225788,
+        "ci_hi_normal_weather": 0.254902,
+        "ci_lo": 0.062913,
+        "ci_lo_normal_weather": 0.071026,
+        "coverage": "mid",
+        "coverage_median": 0.473684,
+        "estimator": "MoM, no FPC",
+        "heat": 0.140453,
+        "heat_normal_weather": 0.158563,
+        "n": 3202,
+        "subset": "all"
+      },
+      {
+        "ci_hi": 0.116392,
+        "ci_hi_normal_weather": 0.1314,
+        "ci_lo": 0.012237,
+        "ci_lo_normal_weather": 0.013815,
+        "coverage": "mid",
+        "coverage_median": 0.473684,
+        "estimator": "MoM (FPC)",
+        "heat": 0.065095,
+        "heat_normal_weather": 0.073489,
+        "n": 3202,
+        "subset": "all"
+      },
+      {
+        "ci_hi": 0.10671,
+        "ci_hi_normal_weather": 0.12047,
+        "ci_lo": 0.039649,
+        "ci_lo_normal_weather": 0.044761,
+        "coverage": "high",
+        "coverage_median": 0.703704,
+        "estimator": "OLS (naive)",
+        "heat": 0.071745,
+        "heat_normal_weather": 0.080997,
+        "n": 3202,
+        "subset": "all"
+      },
+      {
+        "ci_hi": 0.173693,
+        "ci_hi_normal_weather": 0.19609,
+        "ci_lo": 0.071835,
+        "ci_lo_normal_weather": 0.081098,
+        "coverage": "high",
+        "coverage_median": 0.703704,
+        "estimator": "MoM, no FPC",
+        "heat": 0.120717,
+        "heat_normal_weather": 0.136283,
+        "n": 3202,
+        "subset": "all"
+      },
+      {
+        "ci_hi": 0.116101,
+        "ci_hi_normal_weather": 0.131072,
+        "ci_lo": 0.046996,
+        "ci_lo_normal_weather": 0.053056,
+        "coverage": "high",
+        "coverage_median": 0.703704,
+        "estimator": "MoM (FPC)",
+        "heat": 0.082366,
+        "heat_normal_weather": 0.092987,
+        "n": 3202,
+        "subset": "all"
+      },
+      {
+        "ci_hi": 0.041629,
+        "ci_hi_normal_weather": 0.046997,
+        "ci_lo": -0.028747,
+        "ci_lo_normal_weather": -0.032454,
+        "coverage": "low",
+        "coverage_median": 0.294118,
+        "estimator": "OLS (naive)",
+        "heat": 0.008296,
+        "heat_normal_weather": 0.009365,
+        "n": 3202,
+        "subset": "all, period controls"
+      },
+      {
+        "ci_hi": 0.227367,
+        "ci_hi_normal_weather": 0.256685,
+        "ci_lo": -0.058698,
+        "ci_lo_normal_weather": -0.066266,
+        "coverage": "low",
+        "coverage_median": 0.294118,
+        "estimator": "MoM, no FPC",
+        "heat": 0.046251,
+        "heat_normal_weather": 0.052215,
+        "n": 3202,
+        "subset": "all, period controls"
+      },
+      {
+        "ci_hi": 0.095993,
+        "ci_hi_normal_weather": 0.10837,
+        "ci_lo": -0.045047,
+        "ci_lo_normal_weather": -0.050856,
+        "coverage": "low",
+        "coverage_median": 0.294118,
+        "estimator": "MoM (FPC)",
+        "heat": 0.021465,
+        "heat_normal_weather": 0.024233,
+        "n": 3202,
+        "subset": "all, period controls"
+      },
+      {
+        "ci_hi": 0.111517,
+        "ci_hi_normal_weather": 0.125897,
+        "ci_lo": 0.046591,
+        "ci_lo_normal_weather": 0.052598,
+        "coverage": "mid",
+        "coverage_median": 0.473684,
+        "estimator": "OLS (naive)",
+        "heat": 0.080676,
+        "heat_normal_weather": 0.091079,
+        "n": 3202,
+        "subset": "all, period controls"
+      },
+      {
+        "ci_hi": 0.275928,
+        "ci_hi_normal_weather": 0.311508,
+        "ci_lo": 0.107191,
+        "ci_lo_normal_weather": 0.121013,
+        "coverage": "mid",
+        "coverage_median": 0.473684,
+        "estimator": "MoM, no FPC",
+        "heat": 0.184221,
+        "heat_normal_weather": 0.207975,
+        "n": 3202,
+        "subset": "all, period controls"
+      },
+      {
+        "ci_hi": 0.163698,
+        "ci_hi_normal_weather": 0.184806,
+        "ci_lo": 0.066195,
+        "ci_lo_normal_weather": 0.074731,
+        "coverage": "mid",
+        "coverage_median": 0.473684,
+        "estimator": "MoM (FPC)",
+        "heat": 0.115187,
+        "heat_normal_weather": 0.13004,
+        "n": 3202,
+        "subset": "all, period controls"
+      },
+      {
+        "ci_hi": 0.13177,
+        "ci_hi_normal_weather": 0.148761,
+        "ci_lo": 0.059257,
+        "ci_lo_normal_weather": 0.066898,
+        "coverage": "high",
+        "coverage_median": 0.703704,
+        "estimator": "OLS (naive)",
+        "heat": 0.090874,
+        "heat_normal_weather": 0.102591,
+        "n": 3202,
+        "subset": "all, period controls"
+      },
+      {
+        "ci_hi": 0.184132,
+        "ci_hi_normal_weather": 0.207875,
+        "ci_lo": 0.081204,
+        "ci_lo_normal_weather": 0.091675,
+        "coverage": "high",
+        "coverage_median": 0.703704,
+        "estimator": "MoM, no FPC",
+        "heat": 0.130561,
+        "heat_normal_weather": 0.147397,
+        "n": 3202,
+        "subset": "all, period controls"
+      },
+      {
+        "ci_hi": 0.137909,
+        "ci_hi_normal_weather": 0.155692,
+        "ci_lo": 0.061624,
+        "ci_lo_normal_weather": 0.06957,
+        "coverage": "high",
+        "coverage_median": 0.703704,
+        "estimator": "MoM (FPC)",
+        "heat": 0.099546,
+        "heat_normal_weather": 0.112382,
+        "n": 3202,
+        "subset": "all, period controls"
+      },
+      {
+        "ci_hi": 0.059217,
+        "ci_hi_normal_weather": 0.066852,
+        "ci_lo": 0.000509,
+        "ci_lo_normal_weather": 0.000574,
+        "coverage": "low",
+        "coverage_median": 0.333333,
+        "estimator": "OLS (naive)",
+        "heat": 0.028099,
+        "heat_normal_weather": 0.031722,
+        "n": 2662,
+        "subset": "pre-1948"
+      },
+      {
+        "ci_hi": 0.263756,
+        "ci_hi_normal_weather": 0.297766,
+        "ci_lo": 0.025864,
+        "ci_lo_normal_weather": 0.029199,
+        "coverage": "low",
+        "coverage_median": 0.333333,
+        "estimator": "MoM, no FPC",
+        "heat": 0.128225,
+        "heat_normal_weather": 0.144759,
+        "n": 2662,
+        "subset": "pre-1948"
+      },
+      {
+        "ci_hi": 0.13261,
+        "ci_hi_normal_weather": 0.14971,
+        "ci_lo": -7.6e-05,
+        "ci_lo_normal_weather": -8.6e-05,
+        "coverage": "low",
+        "coverage_median": 0.333333,
+        "estimator": "MoM (FPC)",
+        "heat": 0.064086,
+        "heat_normal_weather": 0.07235,
+        "n": 2662,
+        "subset": "pre-1948"
+      },
+      {
+        "ci_hi": 0.135528,
+        "ci_hi_normal_weather": 0.153004,
+        "ci_lo": 0.065275,
+        "ci_lo_normal_weather": 0.073692,
+        "coverage": "mid",
+        "coverage_median": 0.5,
+        "estimator": "OLS (naive)",
+        "heat": 0.097282,
+        "heat_normal_weather": 0.109826,
+        "n": 2648,
+        "subset": "pre-1948"
+      },
+      {
+        "ci_hi": 0.341331,
+        "ci_hi_normal_weather": 0.385344,
+        "ci_lo": 0.158046,
+        "ci_lo_normal_weather": 0.178426,
+        "coverage": "mid",
+        "coverage_median": 0.5,
+        "estimator": "MoM, no FPC",
+        "heat": 0.235206,
+        "heat_normal_weather": 0.265535,
+        "n": 2648,
+        "subset": "pre-1948"
+      },
+      {
+        "ci_hi": 0.19107,
+        "ci_hi_normal_weather": 0.215707,
+        "ci_lo": 0.089196,
+        "ci_lo_normal_weather": 0.100698,
+        "coverage": "mid",
+        "coverage_median": 0.5,
+        "estimator": "MoM (FPC)",
+        "heat": 0.137579,
+        "heat_normal_weather": 0.155319,
+        "n": 2648,
+        "subset": "pre-1948"
+      },
+      {
+        "ci_hi": 0.141366,
+        "ci_hi_normal_weather": 0.159595,
+        "ci_lo": 0.063906,
+        "ci_lo_normal_weather": 0.072146,
+        "coverage": "high",
+        "coverage_median": 0.714286,
+        "estimator": "OLS (naive)",
+        "heat": 0.098868,
+        "heat_normal_weather": 0.111617,
+        "n": 2642,
+        "subset": "pre-1948"
+      },
+      {
+        "ci_hi": 0.211047,
+        "ci_hi_normal_weather": 0.23826,
+        "ci_lo": 0.097454,
+        "ci_lo_normal_weather": 0.11002,
+        "coverage": "high",
+        "coverage_median": 0.714286,
+        "estimator": "MoM, no FPC",
+        "heat": 0.150594,
+        "heat_normal_weather": 0.170012,
+        "n": 2642,
+        "subset": "pre-1948"
+      },
+      {
+        "ci_hi": 0.15194,
+        "ci_hi_normal_weather": 0.171532,
+        "ci_lo": 0.068007,
+        "ci_lo_normal_weather": 0.076776,
+        "coverage": "high",
+        "coverage_median": 0.714286,
+        "estimator": "MoM (FPC)",
+        "heat": 0.108475,
+        "heat_normal_weather": 0.122463,
+        "n": 2642,
+        "subset": "pre-1948"
+      }
+    ],
+    "coverage_median": 0.5,
+    "dju_2024_rel_normal": 0.885782,
+    "enduse_v3_normal_weather": 0.063621,
+    "estimator_extras": {
+      "i_end_uses": {
+        "iv_half_corr_heat": 0.546552,
+        "iv_n_buildings": 10569,
+        "ml_converged": true,
+        "ml_n_iter": 9,
+        "ml_sigma": 707.460892,
+        "simex_heat_path": [
+          -0.004728,
+          -0.014919,
+          -0.024009,
+          -0.031643,
+          -0.038032
+        ],
+        "simex_lambdas": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ]
+      },
+      "ii_heat_aux_surface": {
+        "iv_half_corr_heat": 0.542874,
+        "iv_n_buildings": 10569,
+        "ml_converged": true,
+        "ml_n_iter": 9,
+        "ml_sigma": 705.591329,
+        "simex_heat_path": [
+          -0.003897,
+          -0.014405,
+          -0.023263,
+          -0.030501,
+          -0.035774
+        ],
+        "simex_lambdas": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ]
+      },
+      "iii_end_uses_period": {
+        "iv_half_corr_heat": 0.541848,
+        "iv_n_buildings": 10569,
+        "ml_converged": true,
+        "ml_n_iter": 9,
+        "ml_sigma": 699.077227,
+        "simex_heat_path": [
+          0.065818,
+          0.059914,
+          0.053823,
+          0.050086,
+          0.04576
+        ],
+        "simex_lambdas": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ]
+      },
+      "iv_heat_aux_surface_period": {
+        "iv_half_corr_heat": 0.541765,
+        "iv_n_buildings": 10569,
+        "ml_converged": true,
+        "ml_n_iter": 9,
+        "ml_sigma": 697.174726,
+        "simex_heat_path": [
+          0.067661,
+          0.06162,
+          0.055542,
+          0.051584,
+          0.049426
+        ],
+        "simex_lambdas": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ]
+      }
+    },
+    "flats": {
+      "n_flats_no_surface": 28,
+      "n_flats_raw": 143201,
+      "n_flats_used": 139440,
+      "n_reissued_dropped": 3733,
+      "share_generated_from_building_dpe": 0.206146
+    },
+    "flats_no_dedup": {
+      "n_flats_no_surface": 28,
+      "n_flats_raw": 143201,
+      "n_flats_used": 143173,
+      "share_generated_from_building_dpe": 0.209229
+    },
+    "fpc_median": 0.5,
+    "heat_by_label_period": {
+      "C": {
+        "ci": [
+          0.117183,
+          0.304152
+        ],
+        "heat_mom_period": 0.211156,
+        "heat_ols_no_period": -0.014143,
+        "n": 2526,
+        "reliability_heat": 0.750279,
+        "theta_v2": 0.311195
+      },
+      "D": {
+        "ci": [
+          0.02198,
+          0.179725
+        ],
+        "heat_mom_period": 0.106481,
+        "heat_ols_no_period": -0.006515,
+        "n": 3678,
+        "reliability_heat": 0.809175,
+        "theta_v2": 0.188434
+      },
+      "E": {
+        "ci": [
+          0.002384,
+          0.162062
+        ],
+        "heat_mom_period": 0.078168,
+        "heat_ols_no_period": 0.051904,
+        "n": 3193,
+        "reliability_heat": 0.822214,
+        "theta_v2": 0.091914
+      },
+      "F": {
+        "ci": [
+          -0.31757,
+          0.492695
+        ],
+        "heat_mom_period": 0.145598,
+        "heat_ols_no_period": 0.134061,
+        "n": 626,
+        "reliability_heat": 0.828266,
+        "theta_v2": 0.133178
+      },
+      "G": {
+        "ci": [
+          -1.251781,
+          0.928099
+        ],
+        "heat_mom_period": 0.083768,
+        "heat_ols_no_period": 0.103654,
+        "n": 485,
+        "reliability_heat": 0.808025,
+        "theta_v2": 0.073864
+      }
+    },
+    "heat_by_year_normal_weather": {
+      "2018": {
+        "heat": 0.003122,
+        "heat_period": 0.059681,
+        "n": 9473
+      },
+      "2019": {
+        "heat": 0.001009,
+        "heat_period": 0.06775,
+        "n": 9587
+      },
+      "2020": {
+        "heat": 0.023867,
+        "heat_period": 0.099116,
+        "n": 9625
+      },
+      "2021": {
+        "heat": 0.023295,
+        "heat_period": 0.090371,
+        "n": 9618
+      },
+      "2022": {
+        "heat": 0.007625,
+        "heat_period": 0.07087,
+        "n": 8078
+      },
+      "2023": {
+        "heat": 0.016416,
+        "heat_period": 0.079029,
+        "n": 8062
+      },
+      "2024": {
+        "heat": 0.019913,
+        "heat_period": 0.086675,
+        "n": 9544
+      },
+      "2025": {
+        "heat": 0.029108,
+        "heat_period": 0.091896,
+        "n": 9398
+      }
+    },
+    "heat_by_year_period_range": [
+      0.059681,
+      0.099116
+    ],
+    "heat_by_year_range": [
+      0.001009,
+      0.029108
+    ],
+    "heat_normal_weather": {
+      "i_end_uses": {
+        "ML (EM)": {
+          "ci": [
+            0.01711,
+            0.070371
+          ],
+          "coef": 0.04136
+        },
+        "MoM": {
+          "ci": [
+            0.006666,
+            0.061848
+          ],
+          "coef": 0.032403
+        },
+        "MoM, no FPC (V3 + dedup)": {
+          "ci": [
+            0.036238,
+            0.109626
+          ],
+          "coef": 0.071429
+        },
+        "OLS (naive)": {
+          "ci": [
+            -0.027026,
+            0.014813
+          ],
+          "coef": -0.005338
+        },
+        "SIMEX": {
+          "ci": [
+            0.008808,
+            0.045937
+          ],
+          "coef": 0.022271
+        },
+        "Split-half IV": {
+          "ci": [
+            0.031146,
+            0.11046
+          ],
+          "coef": 0.069432
+        },
+        "Split-half IV, FPC-adjusted": {
+          "ci": [
+            0.0011,
+            0.058139
+          ],
+          "coef": 0.029957
+        }
+      },
+      "ii_heat_aux_surface": {
+        "ML (EM)": {
+          "ci": [
+            0.018859,
+            0.070769
+          ],
+          "coef": 0.0427
+        },
+        "MoM": {
+          "ci": [
+            0.002331,
+            0.062958
+          ],
+          "coef": 0.033066
+        },
+        "MoM, no FPC (V3 + dedup)": {
+          "ci": [
+            0.032264,
+            0.103315
+          ],
+          "coef": 0.07177
+        },
+        "OLS (naive)": {
+          "ci": [
+            -0.025605,
+            0.019295
+          ],
+          "coef": -0.004399
+        },
+        "SIMEX": {
+          "ci": [
+            0.004049,
+            0.0488
+          ],
+          "coef": 0.025358
+        },
+        "Split-half IV": {
+          "ci": [
+            0.03648,
+            0.114621
+          ],
+          "coef": 0.072892
+        },
+        "Split-half IV, FPC-adjusted": {
+          "ci": [
+            -0.000809,
+            0.063412
+          ],
+          "coef": 0.033041
+        }
+      },
+      "iii_end_uses_period": {
+        "ML (EM)": {
+          "ci": [
+            0.082728,
+            0.126634
+          ],
+          "coef": 0.099492
+        },
+        "MoM": {
+          "ci": [
+            0.06399,
+            0.123281
+          ],
+          "coef": 0.095447
+        },
+        "MoM, no FPC (V3 + dedup)": {
+          "ci": [
+            0.086466,
+            0.165498
+          ],
+          "coef": 0.127413
+        },
+        "OLS (naive)": {
+          "ci": [
+            0.050779,
+            0.094012
+          ],
+          "coef": 0.074305
+        },
+        "SIMEX": {
+          "ci": [
+            0.063567,
+            0.119403
+          ],
+          "coef": 0.090956
+        },
+        "Split-half IV": {
+          "ci": [
+            0.089592,
+            0.172658
+          ],
+          "coef": 0.127962
+        },
+        "Split-half IV, FPC-adjusted": {
+          "ci": [
+            0.064943,
+            0.128764
+          ],
+          "coef": 0.095652
+        }
+      },
+      "iv_heat_aux_surface_period": {
+        "ML (EM)": {
+          "ci": [
+            0.070769,
+            0.125329
+          ],
+          "coef": 0.100751
+        },
+        "MoM": {
+          "ci": [
+            0.067202,
+            0.128148
+          ],
+          "coef": 0.096754
+        },
+        "MoM, no FPC (V3 + dedup)": {
+          "ci": [
+            0.091573,
+            0.167374
+          ],
+          "coef": 0.127739
+        },
+        "OLS (naive)": {
+          "ci": [
+            0.054335,
+            0.101739
+          ],
+          "coef": 0.076386
+        },
+        "SIMEX": {
+          "ci": [
+            0.073333,
+            0.119882
+          ],
+          "coef": 0.096699
+        },
+        "Split-half IV": {
+          "ci": [
+            0.089705,
+            0.177091
+          ],
+          "coef": 0.13031
+        },
+        "Split-half IV, FPC-adjusted": {
+          "ci": [
+            0.071765,
+            0.129866
+          ],
+          "coef": 0.09834
+        }
+      }
+    },
+    "main_spec": "i_end_uses",
+    "n_buildings": 10571,
+    "nu_shrinkage": 5,
+    "period_groups_n": {
+      "1948-1974": 202,
+      "1975-1988": 529,
+      "1989-2000": 1130,
+      "2001+": 269,
+      "pre-1948": 8441
+    },
+    "period_spec": "iii_end_uses_period",
+    "reliability_spec_i_fpc": {
+      "aux": 0.941242,
+      "heat": 0.833738,
+      "hot_water": 0.916086,
+      "lighting": 0.921122
+    },
+    "reliability_spec_i_no_fpc": {
+      "aux": 0.906622,
+      "heat": 0.709596,
+      "hot_water": 0.859406,
+      "lighting": 0.870865
+    },
+    "share_coverage_gt_1": 0.091287,
+    "steps": [
+      {
+        "mom": 0.056354,
+        "mom_normal_weather": 0.063621,
+        "n": 10571,
+        "ols": null,
+        "spec": "i_end_uses",
+        "step": "V3 as published"
+      },
+      {
+        "mom": 0.056853,
+        "mom_normal_weather": 0.064184,
+        "n": 10571,
+        "ols": -0.006526,
+        "spec": "i_end_uses",
+        "step": "own table, no dedup, no FPC"
+      },
+      {
+        "mom": 0.063271,
+        "mom_normal_weather": 0.071429,
+        "n": 10571,
+        "ols": -0.004728,
+        "spec": "i_end_uses",
+        "step": "+ drop re-issued DPEs"
+      },
+      {
+        "mom": 0.028702,
+        "mom_normal_weather": 0.032403,
+        "n": 10571,
+        "ols": -0.004728,
+        "spec": "i_end_uses",
+        "step": "+ FPC"
+      },
+      {
+        "mom": 0.0341,
+        "mom_normal_weather": 0.038497,
+        "n": 9606,
+        "ols": -0.007287,
+        "spec": "i_end_uses",
+        "step": "+ FPC, coverage <= 1 only"
+      },
+      {
+        "mom": 0.084545,
+        "mom_normal_weather": 0.095447,
+        "n": 10571,
+        "ols": 0.065818,
+        "spec": "i_end_uses",
+        "step": "+ FPC + period controls"
+      },
+      {
+        "mom": 0.103214,
+        "mom_normal_weather": 0.116524,
+        "n": 8441,
+        "ols": 0.078504,
+        "spec": "i_end_uses",
+        "step": "+ FPC, pre-1948 buildings only"
+      },
+      {
+        "mom": 0.057151,
+        "mom_normal_weather": 0.06452,
+        "n": 10571,
+        "ols": -0.005749,
+        "spec": "ii_heat_aux_surface",
+        "step": "own table, no dedup, no FPC"
+      },
+      {
+        "mom": 0.063573,
+        "mom_normal_weather": 0.07177,
+        "n": 10571,
+        "ols": -0.003897,
+        "spec": "ii_heat_aux_surface",
+        "step": "+ drop re-issued DPEs"
+      },
+      {
+        "mom": 0.029289,
+        "mom_normal_weather": 0.033066,
+        "n": 10571,
+        "ols": -0.003897,
+        "spec": "ii_heat_aux_surface",
+        "step": "+ FPC"
+      },
+      {
+        "mom": 0.034127,
+        "mom_normal_weather": 0.038527,
+        "n": 9606,
+        "ols": -0.007001,
+        "spec": "ii_heat_aux_surface",
+        "step": "+ FPC, coverage <= 1 only"
+      },
+      {
+        "mom": 0.085703,
+        "mom_normal_weather": 0.096754,
+        "n": 10571,
+        "ols": 0.067661,
+        "spec": "ii_heat_aux_surface",
+        "step": "+ FPC + period controls"
+      },
+      {
+        "mom": 0.106755,
+        "mom_normal_weather": 0.120521,
+        "n": 8441,
+        "ols": 0.082333,
+        "spec": "ii_heat_aux_surface",
+        "step": "+ FPC, pre-1948 buildings only"
+      }
+    ],
+    "theta_v2": 0.10306,
+    "theta_v2_ci": [
+      0.050373,
+      0.155747
+    ],
+    "total_slope": {
+      "by_n_dpe": {
+        "12+": {
+          "mom_fpc": 0.558557,
+          "n": 4099,
+          "ols": 0.537964
+        },
+        "6-11": {
+          "mom_fpc": 0.468326,
+          "n": 4349,
+          "ols": 0.398344
+        },
+        "<=5": {
+          "mom_fpc": 0.416716,
+          "n": 2123,
+          "ols": 0.284242
+        }
+      },
+      "ml_fpc": 0.51504,
+      "mom_fpc": 0.494203,
+      "mom_fpc_ci": [
+        0.471181,
+        0.520053
+      ],
+      "mom_fpc_period": 0.437043,
+      "mom_no_fpc": 0.572292,
+      "ols_means": 0.416405,
+      "reliability_fpc": 0.842593,
+      "reliability_no_fpc": 0.727635,
+      "v1_ols_medians": 0.359526,
+      "v1_reliability_spearman_brown": 0.730274,
+      "v1_spearman_brown": 0.492316
+    },
+    "validation": {
+      "em_beta_mean": [
+        0.08148,
+        0.898184
+      ],
+      "em_beta_sd": [
+        0.00696,
+        0.012859
+      ],
+      "em_iterations_max": 11,
+      "em_zero_error_vs_ols_max_abs_diff": 0.0,
+      "mom_beta_mean": [
+        0.081162,
+        0.897459
+      ],
+      "n_per_sim": 40000,
+      "n_sims": 5,
+      "ols_beta_mean": [
+        0.039926,
+        0.55702
+      ],
+      "true_beta": [
+        0.08,
+        0.9
+      ]
+    }
+  },
   "mixreg": {
     "ari_min": 0.9,
     "k_chosen": 4,

@@ -146,6 +146,38 @@ def build() -> dict[str, str]:
     last = f"R{mr['k_chosen']}"
     vals = [row[last] for row in sh.values()]
     m["mrMapLo"], m["mrMapHi"] = pct(min(vals)), pct(max(vals))
+    # V6 measurement-error model
+    me = r["measerr"]
+    m["meReissued"] = n(me["flats"]["n_reissued_dropped"])
+    m["meCoverage"], m["meFpc"] = pct(me["coverage_median"]), pct(me["fpc_median"])
+    m["meRelHeat"], m["meRelHeatNoFpc"] = f2(me["reliability_spec_i_fpc"]["heat"]), f2(
+        me["reliability_spec_i_no_fpc"]["heat"])
+    hw = me["heat_normal_weather"]
+    names = {"OLS (naive)": "Ols", "MoM, no FPC (V3 + dedup)": "NoFpc", "MoM": "Mom", "ML (EM)": "Ml",
+             "SIMEX": "Simex", "Split-half IV": "Iv", "Split-half IV, FPC-adjusted": "IvFpc"}
+    for spec, tag in (("i_end_uses", "Pool"), ("iii_end_uses_period", "Per")):
+        for est, nm in names.items():
+            v = hw[spec][est]
+            m[f"me{nm}{tag}"] = f2(v["coef"])
+            m[f"me{nm}{tag}lo"], m[f"me{nm}{tag}hi"] = f2(v["ci"][0]), f2(v["ci"][1])
+    st = {s["step"]: s for s in me["steps"] if s["spec"] == "i_end_uses"}
+    m["meStepVthree"] = f2(st["V3 as published"]["mom_normal_weather"])
+    m["meStepDedup"] = f2(st["+ drop re-issued DPEs"]["mom_normal_weather"])
+    m["meStepFpc"] = f2(st["+ FPC"]["mom_normal_weather"])
+    m["meStepPeriod"] = f2(st["+ FPC + period controls"]["mom_normal_weather"])
+    m["meStepOld"] = f2(st["+ FPC, pre-1948 buildings only"]["mom_normal_weather"])
+    tot = me["total_slope"]
+    m["meTotFpc"], m["meTotNoFpc"] = f2(tot["mom_fpc"]), f2(tot["mom_no_fpc"])
+    m["meTotLo"], m["meTotHi"] = f2(tot["mom_fpc_ci"][0]), f2(tot["mom_fpc_ci"][1])
+    m["meTotSb"] = f2(tot["v1_spearman_brown"])
+    for lab in "CDE":  # F and G: CIs too wide to report a point estimate
+        bl = me["heat_by_label_period"][lab]
+        m[f"meLab{lab}"] = f2(bl["heat_mom_period"])
+        m[f"meLab{lab}lo"], m[f"meLab{lab}hi"] = f2(bl["ci"][0]), f2(bl["ci"][1])
+    m["meYearLo"], m["meYearHi"] = f2(me["heat_by_year_period_range"][0]), f2(me["heat_by_year_period_range"][1])
+    cc = [c for c in me["coverage_check"] if c["subset"] == "all, period controls" and c["estimator"] == "MoM (FPC)"]
+    for c in cc:
+        m[f"meCov{c['coverage'].capitalize()}"] = f2(c["heat_normal_weather"])
     return m
 
 
