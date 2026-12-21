@@ -19,7 +19,7 @@ import statsmodels.api as sm
 import statsmodels.formula.api as smf
 
 from src import results_io
-from src.config import PROCESSED, RESULTS
+from src.config import PROCESSED, RESULTS, SEED
 from src.plotstyle import HALF_WIDTH, OKABE_ITO, plt, save
 
 LABELS = list("CDEFG")  # labels with n >= 100 (see T2)
@@ -57,6 +57,32 @@ def ols_trim_sensitivity(b: pd.DataFrame) -> pd.DataFrame:
         rows.append({"trim_each_tail": q, "n": len(s), **{f"slope_{k}": v.params["pred"] for k, v in f.items()},
                      **{f"intercept_{k}": v.params["Intercept"] for k, v in f.items()}})
     return pd.DataFrame(rows)
+
+
+def attenuation_check(b: pd.DataFrame) -> dict:
+    """Errors-in-variables check. The building's predicted kWh is the median over the flats that have a DPE, a noisy
+    measure of the building's true predicted use, which attenuates the slope towards 0.
+    (1) Split-half reliability: split each building's DPEs at random into two halves (buildings with >= 6 DPEs),
+        correlate the half-medians across buildings, Spearman-Brown -> reliability lambda of the full-building value;
+        corrected OLS slope = slope / lambda (single-regressor errors-in-variables correction).
+    (2) Huber slope by number of electric DPEs per building: if noise drove the low slope, it would rise with n."""
+    rng = np.random.default_rng(SEED)
+    d = pd.read_parquet(PROCESSED / "dpe_elec_matched.parquet", columns=["key", "conso_5_usages_ef"])
+    d = d[d.key.isin(b.key[b.n_dpe_elec >= 6])].copy()
+    d["half"] = rng.integers(0, 2, len(d))
+    h = d.pivot_table(index="key", columns="half", values="conso_5_usages_ef", aggfunc="median").dropna()
+    r_half = np.corrcoef(np.log(h[0]), np.log(h[1]))[0, 1]
+    r_half_lin = np.corrcoef(h[0], h[1])[0, 1]
+    lam = 2 * r_half_lin / (1 + r_half_lin)
+    ols_slope = smf.ols("meas ~ pred", b).fit().params["pred"]
+    groups = pd.cut(b.n_dpe_elec, [2, 5, 11, 10_000], labels=["3-5", "6-11", "12+"])
+    by_n = {}
+    for g, s in b.groupby(groups, observed=True):
+        f = smf.rlm("meas ~ pred", s, M=sm.robust.norms.HuberT(t=HUBER_T)).fit()
+        by_n[str(g)] = {"n": len(s), "huber_slope": f.params["pred"], "huber_slope_se": f.bse["pred"]}
+    return {"n_buildings_split_half": len(h), "split_half_corr": r_half_lin, "split_half_corr_log": r_half,
+            "reliability_spearman_brown": lam, "ols_slope": ols_slope, "ols_slope_corrected": ols_slope / lam,
+            "huber_slope_by_n_dpe": by_n}
 
 
 def baseline_sensitivity(b: pd.DataFrame) -> pd.DataFrame:
@@ -139,6 +165,7 @@ def main() -> None:
     central = b.arrondissement.isin(CENTRAL)
     b.to_parquet(PROCESSED / "buildings_robust.parquet", index=False)
 
+    atten = attenuation_check(b)
     trim = ols_trim_sensitivity(b)
     trim.to_csv(RESULTS / "robust_trim_sensitivity.csv", index=False)
     sens = baseline_sensitivity(b)
@@ -196,7 +223,9 @@ def main() -> None:
                                  for r in sens.itertuples()},
         "baselines_mwh": BASELINES,
     }
+    out["attenuation"] = atten
     results_io.update("robust", out)
+    print(atten)
     pd.set_option("display.width", 200)
     print(coefs.round(3).to_string(index=False))
     print(trim.round(3).to_string(index=False))

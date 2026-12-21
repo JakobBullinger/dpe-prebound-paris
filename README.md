@@ -9,7 +9,16 @@ electrically heated Paris apartment buildings' DPEs with Enedis metered electric
 a Gaussian mixture model (K by BIC) to separate normal from low-occupancy buildings, and LightGBM with
 arrondissement-grouped CV + SHAP to see what the label misses.
 
-> Status: work in progress. Results and report will follow.
+**Main results** (10,571 buildings, Enedis 2024; report in [`report/main.pdf`](report/main.pdf)):
+- Measured/predicted falls from 0.99 (label C) to 0.53 (G); measured use is flat at ~3 MWh per home from D to G.
+  From A/B to G the DPE predicts +296% per m², metered use rises +37%.
+- Robust regression slope ≈ 0.35 (≈ 0.49 after correcting for attenuation); once flat size is controlled, the
+  DPE's predicted intensity carries no positive signal.
+- The mixture model finds three groups that differ by building age and flat size (not vacancy); the prebound holds in each.
+- LightGBM on raw building features beats the recalibrated DPE prediction by 35% (MAE, spatial block CV);
+  SHAP: the DPE over-predicts most in old, poorly insulated, high-ceilinged buildings.
+
+Every number comes from `results/results.json`; the report reads them through `report/numbers.tex`.
 
 ## Data
 - ADEME `dpe03existant`: DPEs of existing homes since July 2021 (open data, data-fair API).
@@ -21,16 +30,17 @@ Raw and processed data are not committed; the pipeline downloads them.
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m src.run_all
+python -m src.run_all          # ~7 min: download (cached after the first run) -> ... -> report/numbers.tex
+cd report && tectonic -X compile main.tex   # or pdflatex main.tex
 ```
 
 ## Layout
 | Path | Content |
 |---|---|
-| `src/` | pipeline modules (`download`, `join`, `descriptive`, `features`, `robust`, `mixture`, `boosting`, `maps`, `run_all`) |
+| `src/` | pipeline modules (`download`, `join`, `descriptive`, `features`, `robust`, `mixture`, `boosting`, `maps`, `report_numbers`, `run_all`) |
 | `feasibility/` | original feasibility scripts and report (kept unchanged) |
 | `data/raw`, `data/processed` | downloaded and derived data (git-ignored) |
 | `results/` | `results.json` (every number in the report) and small CSVs |
 | `figures/` | PNG figures (300 dpi) |
-| `report/` | LaTeX report |
+| `report/` | LaTeX report (`main.tex`, generated `numbers.tex`, `main.pdf`) |
 | `docs/` | research plan and decision log |

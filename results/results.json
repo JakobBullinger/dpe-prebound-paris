@@ -937,6 +937,31 @@
     "trim_each_tail": 0.005
   },
   "robust": {
+    "attenuation": {
+      "huber_slope_by_n_dpe": {
+        "12+": {
+          "huber_slope": 0.465443,
+          "huber_slope_se": 0.008647,
+          "n": 4208
+        },
+        "3-5": {
+          "huber_slope": 0.224951,
+          "huber_slope_se": 0.013208,
+          "n": 2052
+        },
+        "6-11": {
+          "huber_slope": 0.305586,
+          "huber_slope_se": 0.008517,
+          "n": 4311
+        }
+      },
+      "n_buildings_split_half": 8474,
+      "ols_slope": 0.359526,
+      "ols_slope_corrected": 0.492316,
+      "reliability_spearman_brown": 0.730274,
+      "split_half_corr": 0.575144,
+      "split_half_corr_log": 0.613091
+    },
     "baseline_sensitivity": {
       "0.0_C": {
         "ratio_median": 0.98766,

@@ -182,16 +182,16 @@ def fig_ablation(summary: pd.DataFrame) -> None:
 def fig_shap(sv, X: pd.DataFrame) -> None:
     sv.feature_names = [NICE.get(c, c) for c in X.columns]
     plt.figure()
-    shap.plots.beeswarm(sv, max_display=10, show=False, plot_size=(HALF_WIDTH[0] * 1.15, 3.0),
-                        color=plt.get_cmap("viridis"))
+    shap.plots.beeswarm(sv, max_display=8, show=False, plot_size=(HALF_WIDTH[0], 2.8),
+                        color=plt.get_cmap("viridis"), s=6)
     fig = plt.gcf()
     for ax in fig.axes:
-        ax.tick_params(labelsize=6.5)
-        ax.xaxis.label.set_size(7)
-    fig.axes[0].set_xlabel("SHAP value: effect on log(measured / predicted)")
+        ax.tick_params(labelsize=8)
+        ax.xaxis.label.set_size(8)
+    fig.axes[0].set_xlabel("SHAP value (effect on log ratio)")
     if len(fig.axes) > 1:
-        fig.axes[1].set_ylabel("Feature value", fontsize=7)
-        fig.axes[1].tick_params(labelsize=6)
+        fig.axes[1].set_ylabel("Feature value", fontsize=8)
+        fig.axes[1].tick_params(labelsize=7)
     save(fig, "shap_residual")
 
 
