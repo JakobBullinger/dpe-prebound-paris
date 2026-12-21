@@ -128,11 +128,11 @@ def main() -> None:
     # triangulation figure: time (theta by label, V2) vs cross-section (beta_heat by year, normalised)
     tl = r["thermo"]["theta_by_label"]
     fig, ax = plt.subplots(figsize=HALF_WIDTH)
-    ax.axhline(theta, color=OKABE_ITO["blue"], lw=1.2, label=f"Time (V2 panel, building×period FE): θ = {theta:.2f}")
+    ax.axhline(theta, color=OKABE_ITO["blue"], lw=1.2, label=f"Within buildings over time: θ = {theta:.2f}")
     ax.axhspan(theta - 1.96 * r["thermo"]["theta"]["se"], theta + 1.96 * r["thermo"]["theta"]["se"],
                color=OKABE_ITO["blue"], alpha=0.15, lw=0)
     ax.plot(by_year.year, by_year.beta_heat_normal_weather, "o-", color=OKABE_ITO["vermillion"], ms=3.5, lw=1,
-            label="Cross-section (V3), each year, EIV-corrected")
+            label="Between buildings, each year (EIV-corrected)")
     ax.set_ylim(0, max(0.6, by_year.beta_heat_normal_weather.max() * 1.25))
     ax.set_xlabel("Enedis year")
     ax.set_ylabel("Realisation rate of predicted heating\n(normal weather)")

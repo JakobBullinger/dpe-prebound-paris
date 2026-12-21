@@ -143,7 +143,34 @@ def crisis_models(d: pd.DataFrame) -> dict:
     }
 
 
-def per_building(d: pd.DataFrame, theta_lab: dict, ref: float) -> pd.DataFrame:
+def average_realisation(d: pd.DataFrame) -> dict:
+    """Average (not marginal) realisation of predicted heating, pre-crisis years.
+
+    If use = base + b * DJU, the log-elasticity eps = b * DJU / use, so measured heating = eps * use. Compare it with
+    predicted heating at that year's weather, pred_heat * DJU_t / DJU_ref: ratio of sums over building-years.
+    eps is estimated per label (building FE, log kWh on log DJU), with and without 2020 (COVID).
+    """
+    out = {}
+    for tag, pre in [("pre_crisis", d[d.year <= 2021]), ("pre_crisis_without_2020", d[(d.year <= 2021) & (d.year != 2020)])]:
+        pre = pre.assign(lk=np.log(pre.kwh_per_home), ldju=np.log(pre.dju))
+        rows = {}
+        for lab in ["all"] + LABELS:
+            s = pre if lab == "all" else pre[pre.label == lab]
+            m = fe_fit(s, "lk", ["ldju"], year_fe=False)
+            eps = m.params["ldju"]
+            meas_heat = (eps * s.kwh_per_home).sum()
+            rows[lab] = {"elasticity": eps, "elasticity_se": m.bse["ldju"],
+                         "measured_heating_kwh_per_home": meas_heat / len(s),
+                         "predicted_heating_kwh_per_home": s.x.sum() / len(s),
+                         "realisation": meas_heat / s.x.sum(), "n_building_years": len(s)}
+        out[tag] = rows
+    return out
+
+
+def per_building(d: pd.DataFrame, ref: float) -> pd.DataFrame:
+    """Per-building average realisation r_b = beta_b * DJU_ref / predHeat_b, beta_b = kWh per DJU from the building's
+    own years (kWh ~ DJU + post). Empirical Bayes: shrink r_b towards its label's precision-weighted mean, with the
+    between-building variance tau^2 estimated per label by the method of moments."""
     rows = []
     for k, g in d.groupby("key"):
         if len(g) < 6:
@@ -151,17 +178,71 @@ def per_building(d: pd.DataFrame, theta_lab: dict, ref: float) -> pd.DataFrame:
         m = sm.OLS(g.kwh_per_home, sm.add_constant(g[["dju", "post"]])).fit()
         rows.append((k, m.params["dju"], m.bse["dju"]))
     r = pd.DataFrame(rows, columns=["key", "beta", "se"])
-    info = d.drop_duplicates("key").set_index("key")[["pred_heat_kwh", "label", "surface_m2"]]
+    info = d.drop_duplicates("key").set_index("key")[["pred_heat_kwh", "label", "surface_m2", "arrondissement"]]
     r = r.join(info, on="key")
-    r = r[r.label.isin(LABELS)]
-    r["prior"] = r.label.map(theta_lab) * r.pred_heat_kwh / ref
-    tau2 = max(np.var(r.beta - r.prior) - np.mean(r.se ** 2), 1e-9)
-    w = tau2 / (tau2 + r.se ** 2)
-    r["beta_eb"] = w * r.beta + (1 - w) * r.prior
-    r["realization_eb"] = r.beta_eb * ref / r.pred_heat_kwh
-    r.attrs["tau"] = np.sqrt(tau2)
-    r.attrs["mean_weight"] = w.mean()
+    r = r[r.label.isin(LABELS)].copy()
+    r["real"] = r.beta * ref / r.pred_heat_kwh
+    r["real_se"] = r.se * ref / r.pred_heat_kwh
+    taus, ws = {}, []
+    for lab, g in r.groupby("label"):
+        prec = 1 / g.real_se ** 2
+        mu = (prec * g.real).sum() / prec.sum()
+        tau2 = max(np.var(g.real) - np.mean(g.real_se ** 2), 1e-9)
+        w = tau2 / (tau2 + g.real_se ** 2)
+        r.loc[g.index, "prior"] = mu
+        r.loc[g.index, "w"] = w
+        taus[lab] = float(np.sqrt(tau2))
+    r["realization_eb"] = r.w * r.real + (1 - r.w) * r.prior
+    r.attrs["tau"] = taus
+    r.attrs["mean_weight"] = r.w.mean()
     return r
+
+
+def fig_answer(avg: dict) -> None:
+    """Predicted vs measured heating per home by label (pre-crisis weather), measured from the DJU elasticity."""
+    a, b = avg["pre_crisis"], avg["pre_crisis_without_2020"]
+    labs = LABELS
+    x = np.arange(len(labs))
+    pred = [a[l]["predicted_heating_kwh_per_home"] / 1000 for l in labs]
+    meas = [a[l]["measured_heating_kwh_per_home"] / 1000 for l in labs]
+    meas_se = [a[l]["elasticity_se"] / a[l]["elasticity"] * a[l]["measured_heating_kwh_per_home"] / 1000 for l in labs]
+    meas2 = [b[l]["measured_heating_kwh_per_home"] / 1000 for l in labs]
+    fig, ax = plt.subplots(figsize=HALF_WIDTH)
+    ax.bar(x - 0.2, pred, 0.38, color=OKABE_ITO["vermillion"], label="Predicted heating (DPE, at the year's weather)")
+    ax.bar(x + 0.2, meas, 0.38, color=OKABE_ITO["blue"], yerr=1.96 * np.array(meas_se), capsize=2,
+           error_kw={"lw": 0.8}, label="Measured heating, 2018–21 (weather response)")
+    ax.scatter(x + 0.2, meas2, marker="D", s=14, color="black", zorder=3, label="Measured heating, without 2020")
+    for i, l in enumerate(labs):
+        ax.annotate(f"{a[l]['realisation']:.0%}–{b[l]['realisation']:.0%}", (x[i], max(pred[i], meas2[i]) + 0.12),
+                    ha="center", fontsize=6.5)
+    ax.set_xticks(x, labs)
+    ax.set_xlabel("DPE label (building mode)")
+    ax.set_ylabel("Heating electricity per home (MWh/yr)")
+    ax.set_ylim(0, max(pred) * 1.6)
+    h, lab = ax.get_legend_handles_labels()
+    order = [1, 2, 0]  # predicted, measured, without 2020
+    ax.legend([h[i] for i in order], [lab[i] for i in order], frameon=False, loc="upper left", fontsize=6.3)
+    save(fig, "v2_heating_answer")
+
+
+def fig_map(pb: pd.DataFrame) -> dict:
+    """Median per-building (EB) realisation of predicted heating by arrondissement."""
+    from src.maps import load_arrondissements
+    med = pb.groupby("arrondissement").realization_eb.median()
+    arr = load_arrondissements().merge(med.rename("v"), left_on="arrondissement", right_index=True, how="left")
+    fig, ax = plt.subplots(figsize=HALF_WIDTH)
+    arr.plot(column="v", cmap="viridis", edgecolor="white", linewidth=0.4, ax=ax,
+             missing_kwds={"color": OKABE_ITO["grey"]})
+    for _, row in arr.iterrows():
+        c = row.geometry.representative_point()
+        ax.annotate(f"{row.v:.2f}", (c.x, c.y), ha="center", va="center", fontsize=5,
+                    color="white" if row.v < med.median() else "black")
+    sm_ = plt.cm.ScalarMappable(cmap="viridis", norm=plt.Normalize(vmin=med.min(), vmax=med.max()))
+    cb = fig.colorbar(sm_, ax=ax, shrink=0.7, pad=0.01, aspect=15)
+    cb.set_label("Realised / predicted heating\n(median building, EB)")
+    ax.set_axis_off()
+    save(fig, "v2_realisation_map")
+    return {str(k): v for k, v in med.items()}
 
 
 def baseload(d: pd.DataFrame, theta_lab: dict) -> tuple[pd.DataFrame, dict]:
@@ -243,7 +324,10 @@ def main() -> None:
         kn=d.kwh_per_home * (ref / d.dju) ** eps).groupby("year").kn.median().to_numpy()
     norm.to_csv(RESULTS / "thermo_weather_normalised.csv", index=False)
 
-    pb = per_building(d, theta_lab, ref)
+    avg = average_realisation(d)
+    fig_answer(avg)
+    pb = per_building(d, ref)
+    by_arr = fig_map(pb)
     bl, bl_info = baseload(d, theta_lab)
 
     # sensitivity: DJU base 16 °C, all building-years incl. flagged, DJU_ref = panel mean
@@ -266,13 +350,18 @@ def main() -> None:
         "theta_by_label": t.set_index("label").to_dict(orient="index"),
         "crisis": crisis,
         "implied_heating_share_of_metered": crisis["elasticity_dju_pre_crisis"]["coef"],
+        "average_realisation": avg,
         "dpe_heating_share_of_5_uses_median": (d.drop_duplicates("key").pred_heat_kwh
                                                / d.drop_duplicates("key").pred_kwh).median(),
         "weather_normalised_by_year": norm.set_index("year").to_dict(orient="index"),
         "per_building": {"n": len(pb), "beta_median": pb.beta.median(), "se_median": pb.se.median(),
-                         "tau_kwh_per_dju": pb.attrs["tau"], "mean_shrinkage_weight": pb.attrs["mean_weight"],
+                         "tau_realisation_by_label": pb.attrs["tau"], "mean_shrinkage_weight": pb.attrs["mean_weight"],
+                         "realization_raw_median_by_label": pb.groupby("label").real.median().to_dict(),
                          "realization_eb_median_by_label": pb.groupby("label").realization_eb.median().to_dict(),
-                         "realization_eb_q25_q75": [pb.realization_eb.quantile(.25), pb.realization_eb.quantile(.75)]},
+                         "realization_eb_median": pb.realization_eb.median(),
+                         "realization_eb_q25_q75": [pb.realization_eb.quantile(.25), pb.realization_eb.quantile(.75)],
+                         "share_eb_below_half": (pb.realization_eb < 0.5).mean(),
+                         "realization_eb_median_by_arrondissement": by_arr},
         "baseload": bl_info,
         "sensitivity": {
             "dju_base16": {"theta": s16["theta"]["coef"], "ref": ref16,
@@ -288,12 +377,18 @@ def main() -> None:
     print(t.round(3).to_string(index=False))
     print(json.dumps({k: v for k, v in crisis.items()}, indent=0, default=float)[:1200])
     print(norm.round(0).to_string(index=False))
-    print("per building:", round(pb.beta.median(), 3), round(pb.attrs["tau"], 3), round(pb.attrs["mean_weight"], 3),
-          pb.groupby("label").realization_eb.median().round(2).to_dict())
+    print("per building:", round(pb.beta.median(), 3), pb.attrs["tau"], round(pb.attrs["mean_weight"], 3),
+          pb.groupby("label").realization_eb.median().round(2).to_dict(), pb.groupby("label").real.median().round(2).to_dict(),
+          round(pb.realization_eb.median(), 3), round((pb.realization_eb < 0.5).mean(), 3))
+    print("by arrondissement:", {k: round(v, 2) for k, v in by_arr.items()})
     print("baseload:", {k: (round(v, 1) if isinstance(v, float) else v) for k, v in bl_info.items()})
     print("sens base16", round(s16["theta"]["coef"], 3), dict(zip(t16.label, t16.theta.round(3))))
     print("sens all years", round(sall["theta"]["coef"], 3), dict(zip(tall.label, tall.theta.round(3))))
     print("sens ref panel mean", round(sref["theta"]["coef"], 3))
+    for tag, rows in avg.items():
+        print("average realisation", tag, {k: (round(v["elasticity"], 3), round(v["realisation"], 3),
+                                                round(v["measured_heating_kwh_per_home"]),
+                                                round(v["predicted_heating_kwh_per_home"])) for k, v in rows.items()})
 
 
 if __name__ == "__main__":

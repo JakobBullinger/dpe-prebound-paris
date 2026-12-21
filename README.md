@@ -9,7 +9,12 @@ electrically heated Paris apartment buildings' DPEs with Enedis metered electric
 a Gaussian mixture model (K by BIC) to separate normal from low-occupancy buildings, and LightGBM with
 arrondissement-grouped CV + SHAP to see what the label misses.
 
-**Main results** (10,571 buildings, Enedis 2024; report in [`report/main.pdf`](report/main.pdf)):
+**Current state (v2, Paris 2018–2025):** see the iteration snapshot [`docs/snapshots/v2_paris.md`](docs/snapshots/v2_paris.md).
+On average only about a third to a half of the heating the DPE predicts shows up in the meters (G buildings: a sixth to
+a fifth), and only 5–10% of *differences* in predicted heating between buildings materialise. The report is written at
+the end of the project; iterations are logged as snapshots plus `docs/DECISIONS.md`.
+
+**v1 results** (10,571 buildings, Enedis 2024; v1 report in [`report/main.pdf`](report/main.pdf)):
 - Measured/predicted falls from 0.99 (label C) to 0.53 (G); measured use is flat at ~3 MWh per home from D to G.
   From A/B to G the DPE predicts +296% per m², metered use rises +37%.
 - Robust regression slope ≈ 0.35 (≈ 0.49 after correcting for attenuation); once flat size is controlled, the
@@ -39,6 +44,7 @@ cd report && tectonic -X compile main.tex   # or pdflatex main.tex
 |---|---|
 | `src/` | pipeline modules (`download`, `join`, `descriptive`, `features`, `robust`, `mixture`, `boosting`, `maps`, `report_numbers`, `run_all`) |
 | `src/v2/` | Paris v2 modules (multi-year panel, weather, ...); v0 modules in `src/` are frozen at tag `v0-paris-baseline` |
+| `docs/snapshots/` | one Markdown results snapshot per iteration (the log the final report is built from) |
 | `report/v0/`, `figures/v0/` | frozen v0 report and figures (tag `v0-paris-baseline`) |
 | `feasibility/` | original feasibility scripts and report (kept unchanged) |
 | `data/raw`, `data/processed` | downloaded and derived data (git-ignored) |

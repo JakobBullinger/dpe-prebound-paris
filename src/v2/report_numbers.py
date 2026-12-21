@@ -1,0 +1,164 @@
+"""V5: write report/numbers.tex = the v0 macros (src/report_numbers.build, unchanged) + the v2 macros.
+
+Every number in report/main.tex comes from here, i.e. from results/results.json. Macro names are letters only (LaTeX).
+"""
+from src import results_io
+from src.config import ROOT
+from src.report_numbers import build as build_v0, f2, n, pct
+
+OUT = ROOT / "report" / "numbers.tex"
+LABELS = "CDEFG"
+WORDS = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five"}
+
+
+def f3(x) -> str:
+    return f"{x:.3f}".replace("-", "\\ensuremath{-}")
+
+
+def mwh(x) -> str:
+    return f"{x / 1000:.1f}"
+
+
+def build() -> dict[str, str]:
+    r = results_io.load()
+    p, w, t, e, mr = r["panel"], r["weather"], r["thermo"], r["enduse"], r["mixreg"]
+    m = {}
+    # panel
+    m["nPanel"] = n(p["n_buildings_panel"])
+    m["nPanelObs"] = n(p["n_building_years_panel"])
+    m["panelShare"] = pct(p["share_main_sample_in_panel"])
+    m["panelAllYears"] = pct(p["share_buildings_all_8_years"])
+    m["foundMin"] = pct(min(v["share_found"] for v in p["by_year"].values()), 1)
+    m["foundMinNormal"] = pct(min(v["share_found"] for y, v in p["by_year"].items() if y not in ("2022", "2023")), 1)
+    m["homesDropped"] = n(p["by_year"]["2021"]["enedis_homes"] - p["by_year"]["2022"]["enedis_homes"])
+    dc = p["dropped_homes_check_vs_2021"]["2022"]
+    m["dropPerHomeDropped"], m["dropPerHomeOthers"] = f2(dc["dlog_per_home_dropped"]), f2(dc["dlog_per_home_others"])
+    mk = p["median_kwh_per_home_by_year_panel"]
+    m["medTwentyOne"], m["medTwentyFive"] = mwh(mk["2021"]), mwh(mk["2025"])
+    # weather
+    m["djuNormal"] = n(w["dju_normal_1991_2020"])
+    m["djuRelTwentyFour"] = f2(w["dju_rel_normal_by_year"]["2024"])
+    m["djuMin"], m["djuMax"] = n(min(w["dju_by_year"].values())), n(max(w["dju_by_year"].values()))
+    m["djuMildYear"], m["djuColdYear"] = str(w["mildest_panel_year"]), str(w["coldest_panel_year"])
+    m["corrLux"] = f"{w['corr_montsouris_luxembourg']:.3f}"
+    # thermo: average realisation (the headline)
+    av, av2 = t["average_realisation"]["pre_crisis"], t["average_realisation"]["pre_crisis_without_2020"]
+    m["avgReal"], m["avgRealNoCovid"] = pct(av["all"]["realisation"]), pct(av2["all"]["realisation"])
+    m["predHeatAll"] = mwh(av["all"]["predicted_heating_kwh_per_home"])
+    m["measHeatAll"], m["measHeatAllNoCovid"] = (mwh(av["all"]["measured_heating_kwh_per_home"]),
+                                                 mwh(av2["all"]["measured_heating_kwh_per_home"]))
+    for lab in LABELS:
+        m[f"avgReal{lab}"], m[f"avgRealNoCovid{lab}"] = pct(av[lab]["realisation"]), pct(av2[lab]["realisation"])
+        m[f"predHeat{lab}"] = mwh(av[lab]["predicted_heating_kwh_per_home"])
+        m[f"measHeat{lab}"] = mwh(av[lab]["measured_heating_kwh_per_home"])
+        m[f"measHeatNoCovid{lab}"] = mwh(av2[lab]["measured_heating_kwh_per_home"])
+    cr = t["crisis"]
+    m["epsPre"], m["epsPreSe"] = f2(cr["elasticity_dju_pre_crisis"]["coef"]), f"{cr['elasticity_dju_pre_crisis']['se']:.3f}"
+    m["epsTrend"] = f2(cr["elasticity_dju_pre_crisis_trend"]["coef"])
+    m["epsNoCovid"] = f2(cr["elasticity_dju_pre_crisis_without_2020"]["coef"])
+    m["epsAll"] = f2(cr["elasticity_dju_all_years_crisis_terms"]["coef"])
+    m["dpeHeatShare"] = pct(t["dpe_heating_share_of_5_uses_median"])
+    m["heatShareLo"], m["heatShareHi"] = pct(cr["elasticity_dju_pre_crisis"]["coef"]), pct(
+        cr["elasticity_dju_pre_crisis_without_2020"]["coef"])
+    # thermo: marginal theta
+    th = t["theta"]
+    m["thetaAll"], m["thetaSe"] = f2(th["coef"]), f"{th['se']:.3f}"
+    m["thetaLo"], m["thetaHi"] = f2(th["coef"] - 1.96 * th["se"]), f2(th["coef"] + 1.96 * th["se"])
+    m["thetaHub"] = f2(t["theta_huber"])
+    for lab in LABELS:
+        tl = t["theta_by_label"][lab]
+        m[f"theta{lab}"] = f2(tl["theta"])
+        m[f"theta{lab}lo"], m[f"theta{lab}hi"] = f2(tl["ci_lo"]), f2(tl["ci_hi"])
+    al = t["alternatives"]
+    m["thetaNaive"], m["thetaNaiveSe"] = f2(al["naive_building_fe_all_years"]["coef"]), f"{al['naive_building_fe_all_years']['se']:.3f}"
+    m["thetaPre"], m["thetaPreSe"] = f2(al["pre_crisis_2018_2021"]["coef"]), f"{al['pre_crisis_2018_2021']['se']:.3f}"
+    m["thetaLvl"], m["thetaLvlSe"] = f2(al["post_x_pre_level_control"]["coef"]), f"{al['post_x_pre_level_control']['se']:.3f}"
+    se = t["sensitivity"]
+    m["thetaBaseSixteen"] = f2(se["dju_base16"]["theta"])
+    m["thetaFlagged"] = f2(se["incl_flagged_years"]["theta"])
+    m["thetaRefMean"] = f2(se["dju_ref_panel_mean"]["theta"])
+    assert cr["crisis_2022_23_log"]["coef"] < 0 and cr["after_2024_25_log"]["coef"] < 0  # text says "fell by"
+    m["crisisCut"], m["afterCut"] = pct(-cr["crisis_2022_23_log"]["coef"]), pct(-cr["after_2024_25_log"]["coef"])
+    m["postHeatShare"], m["postHeatShareSe"] = f3(cr["post_x_pred_heat_share_log"]["coef"]), f3(
+        cr["post_x_pred_heat_share_log"]["se"])
+    pl = cr["post_x_label_log"]
+    m["postLabelMin"] = f3(min(v["coef"] for v in pl.values()))
+    m["postLabelMax"] = f3(max(v["coef"] for v in pl.values()))
+    m["postLabelSeMax"] = f3(max(v["se"] for v in pl.values()))
+    # per-building EB
+    pb = t["per_building"]
+    m["nPerBuilding"] = n(pb["n"])
+    m["ebMedian"] = f2(pb["realization_eb_median"])
+    m["ebQlo"], m["ebQhi"] = f2(pb["realization_eb_q25_q75"][0]), f2(pb["realization_eb_q25_q75"][1])
+    m["ebBelowHalf"] = pct(pb["share_eb_below_half"])
+    m["ebWeight"] = f2(pb["mean_shrinkage_weight"])
+    for lab in LABELS:
+        m[f"eb{lab}"] = f2(pb["realization_eb_median_by_label"][lab])
+    ba = pb["realization_eb_median_by_arrondissement"]
+    lo, hi = min(ba, key=ba.get), max(ba, key=ba.get)
+    m["ebArrMin"], m["ebArrMinName"] = f2(ba[lo]), lo
+    m["ebArrMax"], m["ebArrMaxName"] = f2(ba[hi]), hi
+    # end uses (cross-section, EIV)
+    co = e["coefficients"]
+    m["eivHeat"] = f2(e["beta_heat_eiv_2024_normal_weather"])
+    m["eivHeatLo"], m["eivHeatHi"] = f2(e["beta_heat_eiv_2024_ci_normal_weather"][0]), f2(
+        e["beta_heat_eiv_2024_ci_normal_weather"][1])
+    m["eivHeatRaw"] = f2(e["beta_heat_eiv_2024"])
+    m["eivHeatSpecTwo"] = f2(e["beta_heat_spec_ii_eiv_normal_weather"])
+    m["olsHeat"] = f2(e["beta_heat_ols_2024"])
+    m["hubHeat"] = f2(co["i_end_uses_heat"]["huber"])
+    m["eivYearLo"], m["eivYearHi"] = f2(e["beta_heat_normal_weather_range_over_years"][0]), f2(
+        e["beta_heat_normal_weather_range_over_years"][1])
+    m["eivHw"] = f2(co["i_end_uses_hot_water"]["eiv"])
+    m["eivHwLo"], m["eivHwHi"] = f2(co["i_end_uses_hot_water"]["eiv_ci_lo"]), f2(co["i_end_uses_hot_water"]["eiv_ci_hi"])
+    m["corrLightSurf"], m["corrHwSurf"], m["corrHeatSurf"] = (f2(e["corr_lighting_surface"]),
+                                                             f2(e["corr_hot_water_surface"]), f2(e["corr_heat_surface"]))
+    m["nBoot"] = str(e["n_boot"])
+    # mixture of regressions
+    m["mrN"] = n(mr["n_buildings"])
+    m["mrK"], m["mrKbic"], m["mrKmax"] = str(mr["k_chosen"]), str(mr["k_lowest_bic"]), str(mr["k_max"])
+    m["mrSeeds"] = str(mr["n_seeds"])
+    ari = mr["selection"]["ari_mean"]
+    m["mrAriK"] = f2(ari[mr["k_chosen"] - 1])
+    m["mrAriKbic"] = f2(ari[mr["k_lowest_bic"] - 1])
+    m["mrAriThree"] = f2(ari[2])
+    regs = mr["regimes"]
+    bh = [v["beta_heat"] for v in regs.values()]
+    sg = [v["sigma"] for v in regs.values()]
+    m["mrBetaMin"], m["mrBetaMax"] = f2(min(bh)), f2(max(bh))
+    m["mrSigmaMin"], m["mrSigmaMax"] = f2(min(sg)), f2(max(sg))
+    for i, v in regs.items():
+        wd = WORDS[int(i) + 1]
+        m[f"mr{wd}Share"] = pct(v["share"])
+        m[f"mr{wd}Beta"] = f2(v["beta_heat"])
+        m[f"mr{wd}Sigma"] = f2(v["sigma"])
+        m[f"mr{wd}Meas"] = f"{v['meas_median']:.1f}"
+        m[f"mr{wd}Surf"] = f"{v['surface_median']:.0f}"
+        m[f"mr{wd}Old"] = pct(v["share_pre1948"])
+        m[f"mr{wd}Good"] = pct(v["share_C_or_better"])
+    m["mrPost"] = pct(mr["share_posterior_ge_09"])
+    ws = mr["with_surface"]
+    m["mrSurfK"] = str(ws["k_chosen"])
+    m["mrSurfBetaLo"], m["mrSurfBetaHi"] = f2(min(ws["beta_heat"])), f2(max(ws["beta_heat"]))
+    val = mr["validation"]
+    m["mrSimLo"], m["mrSimHi"] = f"{val['sim_recovered_heat_slopes'][0]:.3f}", f"{val['sim_recovered_heat_slopes'][1]:.3f}"
+    sh = mr["share_by_arrondissement"]
+    last = f"R{mr['k_chosen']}"
+    vals = [row[last] for row in sh.values()]
+    m["mrMapLo"], m["mrMapHi"] = pct(min(vals)), pct(max(vals))
+    return m
+
+
+def main() -> None:
+    v0, v2 = build_v0(), build()
+    clash = set(v0) & set(v2)
+    assert not clash, f"macro names used twice: {clash}"
+    OUT.parent.mkdir(exist_ok=True)
+    lines = ["% Generated by src/v2/report_numbers.py from results/results.json. Do not edit by hand."]
+    lines += [f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in {**v0, **v2}.items()]
+    OUT.write_text("\n".join(lines) + "\n")
+    print(f"{len(v0)} v0 + {len(v2)} v2 macros -> {OUT.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()
