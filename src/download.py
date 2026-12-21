@@ -107,6 +107,24 @@ def get_arrondissements() -> Path:
     return out
 
 
+METEO_BASE = "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/QUOT/"
+METEO_FILES = ["Q_75_previous-1950-2024_RR-T-Vent.csv.gz", "Q_75_latest-2025-2026_RR-T-Vent.csv.gz"]
+
+
+def get_meteo() -> list[Path]:
+    """Météo-France daily climatological data, department 75 (meteo.data.gouv.fr), raw gzip CSVs."""
+    out = []
+    for name in METEO_FILES:
+        f = RAW / name
+        if f.exists():
+            print(f"  {name} cached")
+        else:
+            f.write_bytes(urllib.request.urlopen(METEO_BASE + name, timeout=300, context=SSL_CTX).read())
+            print(f"  {name} downloaded")
+        out.append(f)
+    return out
+
+
 def main() -> None:
     RAW.mkdir(parents=True, exist_ok=True)
     for year in ENEDIS_YEARS:
@@ -115,6 +133,7 @@ def main() -> None:
     get("dpe75_flats", DPE_API, "code_departement_ban:75 AND type_batiment:appartement", DPE_COLS,
         dtype={"code_insee_ban": str, "numero_voie_ban": str, "numero_dpe": str, "numero_dpe_remplace": str})
     get_arrondissements()
+    get_meteo()
 
 
 if __name__ == "__main__":

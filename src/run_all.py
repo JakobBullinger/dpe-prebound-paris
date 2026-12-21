@@ -2,7 +2,7 @@
 import importlib
 
 # Steps are added here as their task is implemented (TASKS.md).
-STEPS = ["download", "join", "descriptive", "robust", "mixture", "panel", "features", "boosting", "maps", "report_numbers"]
+STEPS = ["download", "join", "descriptive", "robust", "mixture", "panel", "weather", "features", "boosting", "maps", "report_numbers"]
 
 
 def main() -> None:
