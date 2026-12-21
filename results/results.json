@@ -1,4 +1,162 @@
 {
+  "boosting": {
+    "block_sizes": {
+      "50%": 479.5,
+      "max": 811.0,
+      "min": 310.0
+    },
+    "building_features": [
+      "surface_m2",
+      "log_n_homes",
+      "period_ord",
+      "share_pre1948",
+      "ins_envelope",
+      "ins_walls",
+      "ins_windows",
+      "ins_floor",
+      "ins_roof",
+      "ubat",
+      "inertia",
+      "share_vent_post2012",
+      "ceiling_height",
+      "gen_convector",
+      "gen_radiator",
+      "gen_storage",
+      "gen_radiant_panel",
+      "gen_heat_pump",
+      "gen_underfloor"
+    ],
+    "cv_summary": {
+      "random_a_dpe_calibrated": {
+        "bias_kwh_mean": -169.685648,
+        "mae_kwh_mean": 877.649757,
+        "mae_kwh_sd": 16.379583,
+        "r2_mean": 0.198713,
+        "r2_sd": 0.01119,
+        "spearman_mean": 0.497115
+      },
+      "random_c_building_location": {
+        "bias_kwh_mean": -84.081662,
+        "mae_kwh_mean": 567.295051,
+        "mae_kwh_sd": 11.363908,
+        "r2_mean": 0.652233,
+        "r2_sd": 0.024584,
+        "spearman_mean": 0.742139
+      },
+      "spatial_a_dpe_calibrated": {
+        "bias_kwh_mean": -170.320521,
+        "mae_kwh_mean": 879.874707,
+        "mae_kwh_sd": 45.764376,
+        "r2_mean": 0.192198,
+        "r2_sd": 0.028649,
+        "spearman_mean": 0.495469
+      },
+      "spatial_a_dpe_raw": {
+        "bias_kwh_mean": 1332.539409,
+        "mae_kwh_mean": 1656.328243,
+        "mae_kwh_sd": 30.171835,
+        "r2_mean": -1.442657,
+        "r2_sd": 0.243757,
+        "spearman_mean": 0.495469
+      },
+      "spatial_b_building": {
+        "bias_kwh_mean": -84.717803,
+        "mae_kwh_mean": 570.617697,
+        "mae_kwh_sd": 28.801281,
+        "r2_mean": 0.645219,
+        "r2_sd": 0.019464,
+        "spearman_mean": 0.73667
+      },
+      "spatial_c_building_location": {
+        "bias_kwh_mean": -82.482308,
+        "mae_kwh_mean": 570.90978,
+        "mae_kwh_sd": 29.06835,
+        "r2_mean": 0.645785,
+        "r2_sd": 0.020614,
+        "spearman_mean": 0.737129
+      },
+      "spatial_ref_surface": {
+        "bias_kwh_mean": -55.170863,
+        "mae_kwh_mean": 638.579308,
+        "mae_kwh_sd": 28.575126,
+        "r2_mean": 0.547615,
+        "r2_sd": 0.031668,
+        "spearman_mean": 0.694886
+      }
+    },
+    "location_features": [
+      "arrondissement",
+      "x_l93",
+      "y_l93"
+    ],
+    "mae_reduction_b_vs_dpe_calibrated": 0.351478,
+    "mae_reduction_b_vs_surface": 0.106426,
+    "mae_reduction_c_vs_b": -0.000512,
+    "n_blocks": 20,
+    "n_buildings": 10571,
+    "n_folds": 5,
+    "n_inner_folds": 3,
+    "n_trials_per_fold": 20,
+    "random_vs_spatial_mae_c": -0.006332,
+    "random_vs_spatial_r2_c": 0.006448,
+    "shap_residual_model": {
+      "cv_mae_log_ratio": 0.192812,
+      "cv_r2_log_ratio": 0.466428,
+      "params": {
+        "colsample_bytree": 0.552076,
+        "deterministic": true,
+        "force_row_wise": true,
+        "learning_rate": 0.019728,
+        "min_child_samples": 104,
+        "n_estimators": 400,
+        "num_leaves": 9,
+        "objective": "regression",
+        "random_state": 42,
+        "reg_lambda": 0.163252,
+        "subsample": 0.692481,
+        "subsample_freq": 1
+      },
+      "sd_log_ratio": 0.346189
+    },
+    "shap_top": {
+      "direction": [
+        -0.975773,
+        0.653365,
+        -0.826921,
+        0.938009,
+        -0.967804,
+        -0.780729,
+        0.90291,
+        0.929071,
+        0.750959,
+        0.08611
+      ],
+      "feature": [
+        "surface_m2",
+        "period_ord",
+        "share_pre1948",
+        "ins_walls",
+        "ubat",
+        "ceiling_height",
+        "ins_roof",
+        "ins_envelope",
+        "share_vent_post2012",
+        "inertia"
+      ],
+      "mean_abs_shap": [
+        0.076609,
+        0.059963,
+        0.057661,
+        0.057163,
+        0.029191,
+        0.020638,
+        0.018518,
+        0.014912,
+        0.014774,
+        0.010185
+      ]
+    }
+  },
   "descriptive": {
     "by_label": {
       "A": {

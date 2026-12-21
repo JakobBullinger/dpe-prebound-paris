@@ -31,6 +31,6 @@ python -m src.run_all
 | `feasibility/` | original feasibility scripts and report (kept unchanged) |
 | `data/raw`, `data/processed` | downloaded and derived data (git-ignored) |
 | `results/` | `results.json` (every number in the report) and small CSVs |
-| `figures/` | PNG + PDF figures |
+| `figures/` | PNG figures (300 dpi) |
 | `report/` | LaTeX report |
 | `docs/` | research plan and decision log |
