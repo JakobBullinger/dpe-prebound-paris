@@ -2209,6 +2209,518 @@
       ]
     }
   },
+  "mixreg_corrected": {
+    "T_between_scaled": [
+      [
+        1.381731,
+        0.021207,
+        0.914811
+      ],
+      [
+        0.021207,
+        0.004443,
+        0.040616
+      ],
+      [
+        0.914811,
+        0.040616,
+        1.168822
+      ]
+    ],
+    "dju_2024_rel_normal": 0.885782,
+    "k1_heat_slope": {
+      "A": -0.006747,
+      "B": 0.071973,
+      "C": 0.090486,
+      "V4": 0.020078
+    },
+    "k1_v6_moments_same_sample": 0.098965,
+    "max_beta_heat_normal_weather": {
+      "A": 0.04374,
+      "B": 0.081254,
+      "C": 0.110855,
+      "V4": 0.029539
+    },
+    "mean_posterior_var_heat_mwh2": 0.187354,
+    "n_buildings": 10373,
+    "regimes": {
+      "A": [
+        {
+          "beta_2": 2.261781,
+          "beta_heat": -0.093145,
+          "beta_heat_normal_weather": -0.105156,
+          "beta_heat_se_approx": 0.017471,
+          "k_chosen": 2,
+          "meas_median": 4.581,
+          "n_hard": 1778,
+          "pred_heat_median": 3.69785,
+          "regime": "R1",
+          "share": 0.308726,
+          "share_C_or_better": 0.361642,
+          "share_FG": 0.094488,
+          "share_pre1948": 0.605174,
+          "sigma": 1.088747,
+          "surface_median": 44.333846
+        },
+        {
+          "beta_2": 3.0718,
+          "beta_heat": 0.038744,
+          "beta_heat_normal_weather": 0.04374,
+          "beta_heat_se_approx": 0.00564,
+          "k_chosen": 2,
+          "meas_median": 2.986,
+          "n_hard": 8595,
+          "pred_heat_median": 3.304464,
+          "regime": "R2",
+          "share": 0.691274,
+          "share_C_or_better": 0.215125,
+          "share_FG": 0.106457,
+          "share_pre1948": 0.842583,
+          "sigma": 0.451234,
+          "surface_median": 31.192308
+        }
+      ],
+      "B": [
+        {
+          "beta_2": 1.555401,
+          "beta_heat": 0.071973,
+          "beta_heat_normal_weather": 0.081254,
+          "beta_heat_se_approx": 0.007846,
+          "k_chosen": 1,
+          "meas_median": 3.121,
+          "n_hard": 10373,
+          "pred_heat_median": 3.3521,
+          "regime": "R1",
+          "share": 1.0,
+          "share_C_or_better": 0.240239,
+          "share_FG": 0.104406,
+          "share_pre1948": 0.80189,
+          "sigma": 0.715504,
+          "surface_median": 32.58
+        }
+      ],
+      "C": [
+        {
+          "beta_2": 2.331869,
+          "beta_heat": 0.084695,
+          "beta_heat_normal_weather": 0.095616,
+          "beta_heat_se_approx": 0.007458,
+          "k_chosen": 2,
+          "meas_median": 2.993,
+          "n_hard": 8932,
+          "pred_heat_median": 3.3147,
+          "regime": "R1",
+          "share": 0.732641,
+          "share_C_or_better": 0.221563,
+          "share_FG": 0.104904,
+          "share_pre1948": 0.831505,
+          "sigma": 0.460628,
+          "surface_median": 31.516667
+        },
+        {
+          "beta_2": 0.6407,
+          "beta_heat": 0.098194,
+          "beta_heat_normal_weather": 0.110855,
+          "beta_heat_se_approx": 0.026004,
+          "k_chosen": 2,
+          "meas_median": 4.796,
+          "n_hard": 1441,
+          "pred_heat_median": 3.69755,
+          "regime": "R2",
+          "share": 0.267359,
+          "share_C_or_better": 0.356003,
+          "share_FG": 0.101319,
+          "share_pre1948": 0.618321,
+          "sigma": 1.065387,
+          "surface_median": 44.336364
+        }
+      ],
+      "V4": [
+        {
+          "beta_2": 2.461196,
+          "beta_heat": -0.001938,
+          "beta_heat_normal_weather": -0.002188,
+          "beta_heat_se_approx": 0.013984,
+          "k_chosen": 2,
+          "meas_median": 4.7545,
+          "n_hard": 1918,
+          "pred_heat_median": 3.708696,
+          "regime": "R1",
+          "share": 0.332088,
+          "share_C_or_better": 0.373306,
+          "share_FG": 0.098019,
+          "share_pre1948": 0.578206,
+          "sigma": 1.102642,
+          "surface_median": 44.589286
+        },
+        {
+          "beta_2": 2.37698,
+          "beta_heat": 0.026165,
+          "beta_heat_normal_weather": 0.029539,
+          "beta_heat_se_approx": 0.004793,
+          "k_chosen": 2,
+          "meas_median": 2.963,
+          "n_hard": 8455,
+          "pred_heat_median": 3.293907,
+          "regime": "R2",
+          "share": 0.667912,
+          "share_C_or_better": 0.210053,
+          "share_FG": 0.105855,
+          "share_pre1948": 0.852632,
+          "sigma": 0.469781,
+          "surface_median": 31.0375
+        }
+      ]
+    },
+    "regressors": [
+      "heat",
+      "aux",
+      "surface"
+    ],
+    "reliability_heat_within_period": 0.828113,
+    "selection": {
+      "A": {
+        "ari": {
+          "1": 1.0,
+          "2": 0.999747,
+          "3": 0.821586,
+          "4": 0.556036,
+          "5": 0.501501
+        },
+        "best_fit_by_k": {
+          "1": {
+            "beta_heat_normal_weather": [
+              -0.007617
+            ],
+            "share": [
+              1.0
+            ]
+          },
+          "2": {
+            "beta_heat_normal_weather": [
+              -0.105156,
+              0.04374
+            ],
+            "share": [
+              0.308726,
+              0.691274
+            ]
+          },
+          "3": {
+            "beta_heat_normal_weather": [
+              -0.012352,
+              0.040151,
+              0.043154
+            ],
+            "share": [
+              0.257743,
+              0.185857,
+              0.5564
+            ]
+          },
+          "4": {
+            "beta_heat_normal_weather": [
+              0.01059,
+              0.018669,
+              0.03883,
+              0.045333
+            ],
+            "share": [
+              0.264317,
+              0.082293,
+              0.15301,
+              0.50038
+            ]
+          },
+          "5": {
+            "beta_heat_normal_weather": [
+              0.005909,
+              0.02895,
+              0.047052,
+              0.054884,
+              0.057666
+            ],
+            "share": [
+              0.192824,
+              0.073985,
+              0.07903,
+              0.303895,
+              0.350266
+            ]
+          }
+        },
+        "k_chosen": 2,
+        "k_lowest_bic": 5,
+        "share_posterior_ge_09": 0.07346
+      },
+      "B": {
+        "ari": {
+          "1": 1.0,
+          "2": 0.868381,
+          "3": 0.769716,
+          "4": 0.494099,
+          "5": 0.387441
+        },
+        "best_fit_by_k": {
+          "1": {
+            "beta_heat_normal_weather": [
+              0.081254
+            ],
+            "share": [
+              1.0
+            ]
+          },
+          "2": {
+            "beta_heat_normal_weather": [
+              0.074299,
+              0.076006
+            ],
+            "share": [
+              0.32941,
+              0.67059
+            ]
+          },
+          "3": {
+            "beta_heat_normal_weather": [
+              0.035978,
+              0.108243,
+              0.170613
+            ],
+            "share": [
+              0.302427,
+              0.566218,
+              0.131355
+            ]
+          },
+          "4": {
+            "beta_heat_normal_weather": [
+              0.016114,
+              0.091178,
+              0.108896,
+              0.186543
+            ],
+            "share": [
+              0.117226,
+              0.257293,
+              0.531746,
+              0.093736
+            ]
+          },
+          "5": {
+            "beta_heat_normal_weather": [
+              0.016158,
+              0.04294,
+              0.101822,
+              0.159142,
+              0.230659
+            ],
+            "share": [
+              0.11009,
+              0.206243,
+              0.365192,
+              0.254949,
+              0.063525
+            ]
+          }
+        },
+        "k_chosen": 1,
+        "k_lowest_bic": 5,
+        "share_posterior_ge_09": 1.0
+      },
+      "C": {
+        "ari": {
+          "1": 1.0,
+          "2": 0.999753,
+          "3": 0.71949,
+          "4": 0.490881,
+          "5": 0.345335
+        },
+        "best_fit_by_k": {
+          "1": {
+            "beta_heat_normal_weather": [
+              0.102154
+            ],
+            "share": [
+              1.0
+            ]
+          },
+          "2": {
+            "beta_heat_normal_weather": [
+              0.095616,
+              0.110855
+            ],
+            "share": [
+              0.732641,
+              0.267359
+            ]
+          },
+          "3": {
+            "beta_heat_normal_weather": [
+              0.077503,
+              0.128022,
+              0.13268
+            ],
+            "share": [
+              0.283507,
+              0.567759,
+              0.148734
+            ]
+          },
+          "4": {
+            "beta_heat_normal_weather": [
+              0.050419,
+              0.096107,
+              0.129456,
+              0.218967
+            ],
+            "share": [
+              0.10681,
+              0.252833,
+              0.53034,
+              0.110016
+            ]
+          },
+          "5": {
+            "beta_heat_normal_weather": [
+              0.019292,
+              0.099209,
+              0.136409,
+              0.14514,
+              0.41594
+            ],
+            "share": [
+              0.091442,
+              0.227912,
+              0.460151,
+              0.185556,
+              0.034938
+            ]
+          }
+        },
+        "k_chosen": 2,
+        "k_lowest_bic": 5,
+        "regime_share_range_by_arrondissement": {
+          "R1": [
+            0.659498,
+            0.915468
+          ],
+          "R2": [
+            0.084532,
+            0.340502
+          ]
+        },
+        "share_posterior_ge_09": 0.064976
+      },
+      "V4": {
+        "ari": {
+          "1": 1.0,
+          "2": 0.999908,
+          "3": 0.641691,
+          "4": 0.827614,
+          "5": 0.84885
+        },
+        "best_fit_by_k": {
+          "1": {
+            "beta_heat_normal_weather": [
+              0.022666
+            ],
+            "share": [
+              1.0
+            ]
+          },
+          "2": {
+            "beta_heat_normal_weather": [
+              -0.002188,
+              0.029539
+            ],
+            "share": [
+              0.332088,
+              0.667912
+            ]
+          },
+          "3": {
+            "beta_heat_normal_weather": [
+              0.01858,
+              0.066019,
+              0.073892
+            ],
+            "share": [
+              0.189327,
+              0.558677,
+              0.251996
+            ]
+          },
+          "4": {
+            "beta_heat_normal_weather": [
+              0.002807,
+              0.024169,
+              0.070604,
+              0.088938
+            ],
+            "share": [
+              0.24122,
+              0.124711,
+              0.180585,
+              0.453484
+            ]
+          },
+          "5": {
+            "beta_heat_normal_weather": [
+              -0.003758,
+              0.026296,
+              0.082381,
+              0.09019,
+              0.126494
+            ],
+            "share": [
+              0.216818,
+              0.12406,
+              0.379063,
+              0.261218,
+              0.018842
+            ]
+          }
+        },
+        "k_chosen": 2,
+        "k_lowest_bic": 5,
+        "share_posterior_ge_09": 0.08204
+      }
+    },
+    "trim_each_tail": 0.005,
+    "v4_published_beta_heat_range": [
+      0.003163,
+      0.0772
+    ],
+    "validation": {
+      "calibrated_pi": [
+        0.599714,
+        0.400286
+      ],
+      "calibrated_slopes": [
+        0.091677,
+        0.806498
+      ],
+      "naive_pi": [
+        0.599744,
+        0.400256
+      ],
+      "naive_slopes": [
+        0.065059,
+        0.564156
+      ],
+      "reliability": 0.70091,
+      "true_slopes": [
+        0.1,
+        0.8
+      ]
+    },
+    "variants": {
+      "A": "heat + aux + surface, raw means",
+      "B": "A + period controls",
+      "C": "B with error-corrected regressors (main)",
+      "V4": "V4 regressors (heat, other), raw means"
+    }
+  },
   "mixture": {
     "ari_min": 0.9,
     "axes": [

@@ -178,6 +178,29 @@ def build() -> dict[str, str]:
     cc = [c for c in me["coverage_check"] if c["subset"] == "all, period controls" and c["estimator"] == "MoM (FPC)"]
     for c in cc:
         m[f"meCov{c['coverage'].capitalize()}"] = f2(c["heat_normal_weather"])
+    # V4 re-run on corrected inputs (mixture of regressions, variant C = calibrated regressors + period controls)
+    mc = r["mixreg_corrected"]
+    m["mrcN"] = n(mc["n_buildings"])
+    m["mrcKOne"], m["mrcMomSame"] = f2(mc["k1_heat_slope"]["C"] / mc["dju_2024_rel_normal"]), f2(
+        mc["k1_v6_moments_same_sample"] / mc["dju_2024_rel_normal"])
+    sel = mc["selection"]["C"]
+    m["mrcK"] = str(sel["k_chosen"])
+    m["mrcPost"] = pct(sel["share_posterior_ge_09"])
+    for i, reg in enumerate(mc["regimes"]["C"]):
+        wd = WORDS[i + 1]
+        m[f"mrc{wd}Share"] = pct(reg["share"])
+        m[f"mrc{wd}Beta"] = f2(reg["beta_heat_normal_weather"])
+        m[f"mrc{wd}Sigma"] = f2(reg["sigma"])
+        m[f"mrc{wd}Surf"] = f"{reg['surface_median']:.0f}"
+        m[f"mrc{wd}Old"] = pct(reg["share_pre1948"])
+    regA = mc["regimes"]["A"]
+    m["mrcRawMin"] = f2(min(x["beta_heat_normal_weather"] for x in regA))
+    m["mrcRawMax"] = f2(max(x["beta_heat_normal_weather"] for x in regA))
+    bf = sel["best_fit_by_k"]
+    m["mrcUnstableFourMax"] = f2(max(bf["4"]["beta_heat_normal_weather"]))
+    m["mrcUnstableFiveMax"] = f2(max(bf["5"]["beta_heat_normal_weather"]))
+    i5 = bf["5"]["beta_heat_normal_weather"].index(max(bf["5"]["beta_heat_normal_weather"]))
+    m["mrcUnstableFiveShare"] = pct(bf["5"]["share"][i5], 1)
     return m
 
 
