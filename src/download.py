@@ -13,7 +13,7 @@ from pathlib import Path
 import certifi
 import pandas as pd
 
-from src.config import ENEDIS_YEAR, RAW
+from src.config import ENEDIS_YEARS, RAW
 
 DPE_API = "https://data.ademe.fr/data-fair/api/v1/datasets/dpe03existant"
 # python.org macOS builds ship without CA certificates: verify against certifi's bundle instead
@@ -109,8 +109,9 @@ def get_arrondissements() -> Path:
 
 def main() -> None:
     RAW.mkdir(parents=True, exist_ok=True)
-    get(f"enedis75_{ENEDIS_YEAR}", ENEDIS_API, f"annee:{ENEDIS_YEAR} AND code_departement:75", ENEDIS_COLS,
-        dtype={"code_iris": str, "numero_de_voie": str, "code_commune": str, "annee": str})
+    for year in ENEDIS_YEARS:
+        get(f"enedis75_{year}", ENEDIS_API, f"annee:{year} AND code_departement:75", ENEDIS_COLS,
+            dtype={"code_iris": str, "numero_de_voie": str, "code_commune": str, "annee": str})
     get("dpe75_flats", DPE_API, "code_departement_ban:75 AND type_batiment:appartement", DPE_COLS,
         dtype={"code_insee_ban": str, "numero_voie_ban": str, "numero_dpe": str, "numero_dpe_remplace": str})
     get_arrondissements()

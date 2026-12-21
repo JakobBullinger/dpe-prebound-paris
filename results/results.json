@@ -936,6 +936,144 @@
     },
     "trim_each_tail": 0.005
   },
+  "panel": {
+    "by_year": {
+      "2018": {
+        "ambiguous_keys": 66,
+        "enedis_addresses": 50061,
+        "enedis_homes": 1259379,
+        "median_mwh_per_home_found": 3.6065,
+        "share_found": 0.976634,
+        "share_homes_more_than_10pct_lower": 0.040677,
+        "share_homes_within_10pct_of_2024": 0.86094,
+        "share_same_iris": 0.996707
+      },
+      "2019": {
+        "ambiguous_keys": 66,
+        "enedis_addresses": 50093,
+        "enedis_homes": 1258518,
+        "median_mwh_per_home_found": 3.529,
+        "share_found": 0.97881,
+        "share_homes_more_than_10pct_lower": 0.036326,
+        "share_homes_within_10pct_of_2024": 0.876738,
+        "share_same_iris": 0.996714
+      },
+      "2020": {
+        "ambiguous_keys": 66,
+        "enedis_addresses": 49981,
+        "enedis_homes": 1252291,
+        "median_mwh_per_home_found": 3.505,
+        "share_found": 0.980134,
+        "share_homes_more_than_10pct_lower": 0.039637,
+        "share_homes_within_10pct_of_2024": 0.886009,
+        "share_same_iris": 0.996718
+      },
+      "2021": {
+        "ambiguous_keys": 30,
+        "enedis_addresses": 49855,
+        "enedis_homes": 1248444,
+        "median_mwh_per_home_found": 3.68,
+        "share_found": 0.980702,
+        "share_homes_more_than_10pct_lower": 0.032731,
+        "share_homes_within_10pct_of_2024": 0.905118,
+        "share_same_iris": 0.999518
+      },
+      "2022": {
+        "ambiguous_keys": 29,
+        "enedis_addresses": 46783,
+        "enedis_homes": 1155030,
+        "median_mwh_per_home_found": 3.205,
+        "share_found": 0.935673,
+        "share_homes_more_than_10pct_lower": 0.159588,
+        "share_homes_within_10pct_of_2024": 0.747895,
+        "share_same_iris": 0.999697
+      },
+      "2023": {
+        "ambiguous_keys": 29,
+        "enedis_addresses": 46743,
+        "enedis_homes": 1154663,
+        "median_mwh_per_home_found": 3.126,
+        "share_found": 0.938984,
+        "share_homes_more_than_10pct_lower": 0.147479,
+        "share_homes_within_10pct_of_2024": 0.771734,
+        "share_same_iris": 0.999899
+      },
+      "2024": {
+        "ambiguous_keys": 28,
+        "enedis_addresses": 49827,
+        "enedis_homes": 1248473,
+        "median_mwh_per_home_found": 3.124,
+        "share_found": 1.0,
+        "share_homes_more_than_10pct_lower": 0.0,
+        "share_homes_within_10pct_of_2024": 1.0,
+        "share_same_iris": 1.0
+      },
+      "2025": {
+        "ambiguous_keys": 31,
+        "enedis_addresses": 49958,
+        "enedis_homes": 1256308,
+        "median_mwh_per_home_found": 3.115,
+        "share_found": 0.992243,
+        "share_homes_more_than_10pct_lower": 0.013338,
+        "share_homes_within_10pct_of_2024": 0.954782,
+        "share_same_iris": 1.0
+      }
+    },
+    "dropped_homes_check_vs_2021": {
+      "2022": {
+        "dlog_per_home_dropped": -0.115616,
+        "dlog_per_home_others": -0.139364,
+        "dlog_total_dropped": -0.29989,
+        "dlog_total_others": -0.150435,
+        "n_dropped": 1558
+      },
+      "2023": {
+        "dlog_per_home_dropped": -0.148683,
+        "dlog_per_home_others": -0.164231,
+        "dlog_total_dropped": -0.338252,
+        "dlog_total_others": -0.172834,
+        "n_dropped": 1625
+      }
+    },
+    "homes_tolerance": 0.1,
+    "median_kwh_per_home_by_year_panel": {
+      "2018": 3617.0,
+      "2019": 3540.0,
+      "2020": 3513.0,
+      "2021": 3691.5,
+      "2022": 3239.5,
+      "2023": 3168.0,
+      "2024": 3125.5,
+      "2025": 3115.0
+    },
+    "min_valid_years": 6,
+    "n_building_years_panel": 73385,
+    "n_buildings_panel": 9742,
+    "n_main_sample": 10571,
+    "share_buildings_all_8_years": 0.714946,
+    "share_main_sample_in_panel": 0.921578,
+    "share_valid_by_year_in_panel": {
+      "2018": 0.977102,
+      "2019": 0.986926,
+      "2020": 0.990124,
+      "2021": 0.990627,
+      "2022": 0.86368,
+      "2023": 0.861141,
+      "2024": 0.979676,
+      "2025": 0.967071
+    },
+    "years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "years_per_building_median": 8.0
+  },
   "robust": {
     "attenuation": {
       "huber_slope_by_n_dpe": {
