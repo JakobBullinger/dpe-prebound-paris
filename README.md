@@ -27,7 +27,7 @@ python -m src.run_all
 ## Layout
 | Path | Content |
 |---|---|
-| `src/` | pipeline modules (`download`, `join`, `features`, `robust`, `mixture`, `boosting`, `maps`, `run_all`) |
+| `src/` | pipeline modules (`download`, `join`, `descriptive`, `features`, `robust`, `mixture`, `boosting`, `maps`, `run_all`) |
 | `feasibility/` | original feasibility scripts and report (kept unchanged) |
 | `data/raw`, `data/processed` | downloaded and derived data (git-ignored) |
 | `results/` | `results.json` (every number in the report) and small CSVs |
