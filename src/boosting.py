@@ -13,7 +13,7 @@ for (c) to show the leakage. Optuna: nested, N_TRIALS per outer fold, tuned on a
 SHAP: LightGBM on log(measured/predicted) from raw building features only (which features does the DPE mis-weight?),
 tuned with the same spatial CV, then TreeSHAP on all buildings.
 
-Outputs: results/boosting_cv.csv, results/boosting_folds.csv, results/shap_importance.csv, figures/boosting_ablation.png,
+Outputs: results/boosting_cv.csv, results/boosting_folds.csv, results/shap_importance.csv, figures/additional/boosting_ablation.png,
 figures/shap_residual.png, section "boosting" of results/results.json.
 """
 import warnings

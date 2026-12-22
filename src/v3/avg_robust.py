@@ -19,7 +19,7 @@ route, the heating share of metered electricity (and the implied average realisa
      Caveat: ecological inference (assumes m0, m1 do not vary with r), Enedis' DJU convention differs from mine
      (shares are compared, not kWh/DJU), all electrically heated homes vs my selected buildings.
 
-Outputs: results/avg_robust_elasticities.csv, results/avg_robust_enedis.csv, figures/v3_heating_share_check.png,
+Outputs: results/avg_robust_elasticities.csv, results/avg_robust_enedis.csv, figures/additional/v3_heating_share_check.png,
 section "avg_robust" of results/results.json.
 """
 import itertools

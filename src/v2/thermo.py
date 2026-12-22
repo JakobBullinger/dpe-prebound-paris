@@ -20,8 +20,8 @@ weather-independent part, regressed on surface (the empirical appliance + hot wa
 
 Sensitivity: DJU base 16 °C, including flagged building-years, Huber (IRLS) on the within-transformed data,
 DJU_ref = 2018-2025 mean.
-Outputs: results/thermo_theta.csv, results/thermo_weather_normalised.csv, figures/v2_heating_realization.png,
-figures/v2_crisis.png, section "thermo" of results/results.json.
+Outputs: results/thermo_theta.csv, results/thermo_weather_normalised.csv, figures/additional/v2_heating_realization.png,
+figures/additional/v2_crisis.png, section "thermo" of results/results.json.
 """
 import json
 

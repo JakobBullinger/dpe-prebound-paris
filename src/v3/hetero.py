@@ -35,7 +35,7 @@ out-of-fold R2 with a spatial block bootstrap CI. Checks: high-coverage building
 error, coverage >= median), and R1b's anchor with its CI ends (they add a size trend a_diff * mean(surface) / surface).
 Interpretation: TreeSHAP of the full model (kWh/m2), and a weighted linear check.
 
-Outputs: results/hetero_cv.csv, results/hetero_shap.csv, figures/v3_hetero.png, section "hetero" of results.json.
+Outputs: results/hetero_cv.csv, results/hetero_shap.csv, figures/additional/v3_hetero.png, section "hetero" of results.json.
 """
 import json
 import warnings

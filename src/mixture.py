@@ -8,7 +8,7 @@
   Caveat: components are defined partly by measured use, so within-component gradients are descriptive.
 
 Outputs: results/gmm_selection.csv, results/gmm_components.csv, results/gmm_ratio_by_label.csv,
-data/processed/buildings_gmm.parquet, figures/gmm_selection.*, figures/gmm_components.*, figures/gmm_map.*,
+data/processed/buildings_gmm.parquet, figures/additional/gmm_selection.*, figures/additional/gmm_components.*, figures/additional/gmm_map.*,
 section "mixture" of results/results.json.
 """
 import itertools

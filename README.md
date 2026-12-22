@@ -103,7 +103,7 @@ cd report && tectonic -X compile main.tex   # or pdflatex main.tex
 ```
 
 `run_all` covers Paris only. The France results (sections `france` and `france_checks` of `results.json`,
-`results/france_*.csv`, `figures/v7_france_map.png`) and the Paris check by year set (`paris_year_check`,
+`results/france_*.csv`, `figures/additional/v7_france_map.png`) and the Paris check by year set (`paris_year_check`,
 `figures/v7_paris_by_label_years.png`, which reads department 75 of the France files) need the national data and are run
 separately, after `run_all`:
 ```bash

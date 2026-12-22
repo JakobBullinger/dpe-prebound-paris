@@ -6,7 +6,7 @@ measured/predicted ratio next to the German prebound curve (Sunikka-Blank & Galv
 with EPR the calculated energy in kWh/m2/yr. Our EPR is the DPE's final 5-use energy per m2 (building median).
 Note that Enedis also meters appliances and cooking, which the DPE's 5 uses leave out (H2, see T3).
 
-Outputs: results/prebound_by_label.csv, results/ratio_by_epr_bin.csv, figures/prebound_by_label.*,
+Outputs: results/prebound_by_label.csv, results/ratio_by_epr_bin.csv, figures/additional/prebound_by_label.*,
 figures/ratio_vs_german_curve.*, section "descriptive" of results/results.json.
 """
 import numpy as np

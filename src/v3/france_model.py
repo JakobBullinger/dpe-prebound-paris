@@ -12,7 +12,7 @@ Average realisation (V2's elasticity route, thermo.average_realisation) pooled b
 Checks: department 75 must reproduce the size_check section and the V2 average realisation of results.json.
 
 Outputs: results/france_zones.csv, results/france_by_label.csv, results/france_departments.csv,
-results/france_zone_table.csv, figures/v7_france_map.png, section "france" of results.json.
+results/france_zone_table.csv, figures/additional/v7_france_map.png, section "france" of results.json.
 """
 import json
 from concurrent.futures import ProcessPoolExecutor

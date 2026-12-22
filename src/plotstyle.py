@@ -17,8 +17,14 @@ plt.rcParams.update({
 })
 
 
+# The figures of the report; every other figure goes to figures/additional/
+REPORT_FIGURES = {"ratio_vs_german_curve", "robust_fit", "shap_residual", "v3_triangulation_report", "v3_size_by_label",
+                  "v7_paris_by_label_years"}
+
+
 def save(fig, name: str) -> None:
-    FIGURES.mkdir(parents=True, exist_ok=True)
+    folder = FIGURES if name in REPORT_FIGURES else FIGURES / "additional"
+    folder.mkdir(parents=True, exist_ok=True)
     # PNG only (300 dpi); no software tag in the metadata, so reruns give identical files
-    fig.savefig(FIGURES / f"{name}.png", metadata={"Software": None})
+    fig.savefig(folder / f"{name}.png", metadata={"Software": None})
     plt.close(fig)

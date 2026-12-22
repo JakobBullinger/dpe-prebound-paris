@@ -11,7 +11,7 @@ instead of reading the drop as "households saved":
         winters were milder than 2021, so a larger eps attributes more of the drop to weather.
   (iii) the regulated tariff (TRVE Bleu, residential) and the sobriete plan as a dated timeline (external facts,
         sources below), drawn against (i) at their actual dates. Calendar-year data sit at mid-year.
-Outputs: results/crisis_context_by_year.csv, figures/v3_crisis_context.png, section "crisis_context" of results.json.
+Outputs: results/crisis_context_by_year.csv, figures/additional/v3_crisis_context.png, section "crisis_context" of results.json.
 """
 import json
 

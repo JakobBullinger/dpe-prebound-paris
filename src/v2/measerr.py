@@ -22,7 +22,7 @@ Estimators of beta (all for spec i = heat + hot water + lighting + aux, and spec
 Diagnostic: if the error model is right, the corrected slope does not depend on DPE coverage (naive OLS should).
 Also: the v1 total slope (Spearman-Brown corrected 0.49) redone with the same model; heating slope by label.
 
-Outputs: results/measerr_estimators.csv, results/measerr_coverage.csv, figures/v6_measurement_error.png,
+Outputs: results/measerr_estimators.csv, results/measerr_coverage.csv, figures/additional/v6_measurement_error.png,
 section "measerr" of results/results.json.
 """
 import json

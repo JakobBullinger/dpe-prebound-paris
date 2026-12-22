@@ -14,7 +14,7 @@ heating is cleanly separable from size-driven use. Specs: (i) heat + hot water +
 + surface. Cooling is ~0 for 99 % of flats and is dropped.
 Triangulation: beta_heat / (DJU_t / DJU_ref) vs theta (V2), for 2024 and for every panel year.
 
-Outputs: results/enduse_coefficients.csv, results/enduse_by_year.csv, figures/v2_triangulation.png,
+Outputs: results/enduse_coefficients.csv, results/enduse_by_year.csv, figures/additional/v2_triangulation.png,
 section "enduse" of results/results.json.
 """
 import json

@@ -24,7 +24,7 @@ Checks: K = 1 of variant C vs V6's moment estimator on the same sample and regre
 mixture with noisy regressors (naive EM attenuates, EM on RC regressors recovers the slopes).
 
 Outputs: results/mixreg_corrected_selection.csv, results/mixreg_corrected_regimes.csv,
-figures/v6_mixreg_corrected.png, section "mixreg_corrected" of results/results.json.
+figures/additional/v6_mixreg_corrected.png, section "mixreg_corrected" of results/results.json.
 """
 import json
 

@@ -10,7 +10,7 @@ K chosen by BIC among seed-stable solutions (mean pairwise ARI of hard assignmen
 Validation: K = 1 reproduces OLS; a simulated 2-regime dataset is recovered.
 
 Outputs: results/mixreg_selection.csv, results/mixreg_regimes.csv, data/processed/buildings_mixreg.parquet,
-figures/v2_mixreg.png, figures/v2_mixreg_map.png, section "mixreg" of results/results.json.
+figures/additional/v2_mixreg.png, figures/additional/v2_mixreg_map.png, section "mixreg" of results/results.json.
 """
 import itertools
 

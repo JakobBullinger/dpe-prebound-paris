@@ -18,7 +18,7 @@ CIs: building-cluster bootstrap on per-building sums (FE residuals and the calib
 Caveat for the label split: labels come from the same flats' DPEs, so within a label the error need not be
 independent of the true value; the by-label correction is approximate (same caveat as V6's by-label estimates).
 
-Outputs: results/theta_me.csv, figures/v3_triangulation.png (full, appendix), figures/v3_triangulation_report.png
+Outputs: results/theta_me.csv, figures/additional/v3_triangulation.png (full, appendix), figures/v3_triangulation_report.png
 (report variant, P3), section "theta_me" of results/results.json.
 """
 import json

@@ -10,7 +10,7 @@ Also: which buildings Huber down-weights (vacancy / second homes?), how OLS reac
 sensitivity check that subtracts a fixed baseline of 1.5 or 2.5 MWh/home before comparing with the prediction.
 
 Outputs: results/robust_coefficients.csv, results/baseline_sensitivity.csv, figures/robust_fit.*,
-figures/baseline_sensitivity.*, data/processed/buildings_robust.parquet (Huber weights and residuals, used by T4),
+figures/additional/baseline_sensitivity.*, data/processed/buildings_robust.parquet (Huber weights and residuals, used by T4),
 section "robust" of results/results.json.
 """
 import numpy as np

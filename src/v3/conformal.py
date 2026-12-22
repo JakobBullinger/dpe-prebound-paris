@@ -26,7 +26,7 @@ Models (all fitted on log kWh/home, so the three scores are comparable):
 Reported: test-fold coverage at 80% and 90%, median width (kWh/home) and relative width, interval (Winkler) score,
 coverage by DPE label (conditional coverage check) and by fold. Associational prediction, nothing causal.
 
-Outputs: results/conformal_summary.csv, results/conformal_by_label.csv, figures/v3_conformal.png,
+Outputs: results/conformal_summary.csv, results/conformal_by_label.csv, figures/additional/v3_conformal.png,
 section "conformal" of results.json.
 """
 import lightgbm as lgb
