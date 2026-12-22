@@ -18,6 +18,8 @@ outputs the pipeline already has.
    intensity: individual buildings' weather responses scatter around gamma (H: signal SD ~32 kWh/m2), and nothing
    observed predicts which way, so the app states that next to the interval.
 3. Map coordinates: Lambert-93 -> WGS84 (pyproj). Panel: kWh/home per year 2018-2025 (valid years only).
+4. Context: the building's percentile of metered/predicted within its peer group (mid-rank, ties averaged), and per
+   peer group the median kWh/home of each year (valid years only), for the app's 2018-2025 chart.
 
 Outputs: data/processed/app_buildings.parquet (the only data file the app reads, besides results/), results/
 app_peer_groups.csv, section "app" of results.json. The parquet is whitelisted in .gitignore so that a deployed
@@ -53,10 +55,13 @@ def heat_intensity() -> pd.DataFrame:
     return out
 
 
+LEVELS = [("label × period × size", ["label_group", "period_group", "size_band"]),
+          ("label × size", ["label_group", "size_band"]),
+          ("label", ["label_group"])]
+
+
 def peer_groups(b: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    levels = [("label × period × size", ["label_group", "period_group", "size_band"]),
-              ("label × size", ["label_group", "size_band"]),
-              ("label", ["label_group"])]
+    levels = LEVELS
     tables, assigned = [], pd.Series(pd.NA, index=b.index, dtype="object")
     level_of = pd.Series(pd.NA, index=b.index, dtype="object")
     for name, cols in levels:
@@ -66,6 +71,7 @@ def peer_groups(b: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
                     meas_q75=("meas_kwh", lambda s: s.quantile(0.75)),
                     pred_median=("pred_kwh", "median"), ratio_median=("ratio", "median"),
                     heat_int_median=("heat_int", "median"), surface_median=("surface_m2", "median")).reset_index()
+        t = t.join(grp[[f"kwh_{y}" for y in YEARS]].median().reset_index(drop=True))
         t["level"] = name
         t["group_id"] = t[cols].astype(str).agg(" | ".join, axis=1)
         tables.append(t)
@@ -75,7 +81,8 @@ def peer_groups(b: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         assigned[take], level_of[take] = gid[take], name
     groups = pd.concat(tables, ignore_index=True)
     cols = ["level", "group_id", "label_group", "period_group", "size_band", "n", "meas_median", "meas_q25",
-            "meas_q75", "pred_median", "ratio_median", "heat_int_median", "surface_median"]
+            "meas_q75", "pred_median", "ratio_median", "heat_int_median", "surface_median",
+            *[f"kwh_{y}" for y in YEARS]]
     return groups[cols], pd.DataFrame({"peer_level": level_of, "peer_group": assigned})
 
 
@@ -105,8 +112,20 @@ def main() -> None:
     b["pred_heat_home"] = b.heat_int * b.surface_flats
     b["real_heat_home"] = g * b.surface_flats
 
+    p = pd.read_parquet(PROCESSED / "panel.parquet")
+    b["in_panel"] = b.key.isin(p.loc[p.in_panel, "key"])
+    p = p[p.valid].pivot(index="key", columns="year", values="kwh_per_home")
+    p.columns = [f"kwh_{y}" for y in p.columns]
+    b = b.join(p.reindex(columns=[f"kwh_{y}" for y in YEARS]), on="key")
+
     groups, peers = peer_groups(b)
     b = b.join(peers)
+    # percentile against all members of the building's peer group (the same set as the peer medians)
+    b["peer_ratio_pct"] = np.nan
+    for level, cols in LEVELS:
+        pct = b.groupby(cols, observed=True).ratio.rank(method="average", pct=True)
+        take = b.peer_level == level
+        b.loc[take, "peer_ratio_pct"] = pct[take]
     gi = groups.set_index("group_id")
     for c in ["n", "meas_median", "meas_q25", "meas_q75", "pred_median", "ratio_median"]:
         b[f"peer_{c}"] = b.peer_group.map(gi[c])
@@ -117,18 +136,12 @@ def main() -> None:
     lon, lat = Transformer.from_crs("EPSG:2154", "EPSG:4326", always_xy=True).transform(b.x_l93, b.y_l93)
     b["lon"], b["lat"] = np.round(lon, 6), np.round(lat, 6)
 
-    p = pd.read_parquet(PROCESSED / "panel.parquet")
-    p = p[p.valid].pivot(index="key", columns="year", values="kwh_per_home")
-    p.columns = [f"kwh_{y}" for y in p.columns]
-    b = b.join(p.reindex(columns=[f"kwh_{y}" for y in YEARS]), on="key")
-    b["in_panel"] = b.key.isin(pd.read_parquet(PROCESSED / "panel.parquet").query("in_panel").key)
-
     keep = ["key", "adresse", "arrondissement", "nom_iris", "code_iris", "lat", "lon", "label", "label_group",
             "period", "period_group", "size_band", "surface_m2", "n_homes", "n_dpe_elec", "n_flats", "coverage",
             "coverage_ok", "pred_kwh", "meas_kwh", "ratio", "heat_int", "heat_int_se", "pred_heat_home",
             "real_heat_home", "realisation", "realisation_lo", "realisation_hi", "peer_level", "peer_group",
             "peer_n", "peer_meas_median", "peer_meas_q25", "peer_meas_q75", "peer_pred_median",
-            "peer_ratio_median", *[f"kwh_{y}" for y in YEARS], "in_panel"]
+            "peer_ratio_median", "peer_ratio_pct", *[f"kwh_{y}" for y in YEARS], "in_panel"]
     out = b[keep]
     num = out.select_dtypes("float").columns
     out = out.assign(**{c: out[c].round(6) for c in num})

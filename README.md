@@ -36,21 +36,29 @@ streamlit run app/streamlit_app.py   # from the repository root, in the environm
 ```
 
 Pick an address (or an arrondissement + label, construction period and flat size) and the app shows:
-1. the building's DPE label, its DPE-predicted electricity per home next to the metered use (Enedis 2024), and the
-   same for similar buildings (same label × period × flat-size band, all of Paris);
-2. the **estimated realisation of the DPE's predicted heating**: real heating ≈ 27 kWh/m² per normal winter in
-   every label (the v3 headline) divided by the building's predicted heating per m², with a 95% interval that
-   combines the uncertainty of that average with the sampling error of the building's flat DPEs. It is the
-   expectation for a typical building of this size and label, not a measurement of this building's own heating;
-3. metered use per home of flats of the same size by label, and the building's use 2018–2025;
+1. the building's DPE label, its DPE-predicted electricity per home next to the metered use (Enedis 2024), the same
+   for similar buildings (same label × period × flat-size band, all of Paris), and where the building sits among
+   them (percentile of metered ÷ predicted);
+2. how much of the DPE's predicted heating happens **in buildings like this one**: the city-wide real heating rate
+   (≈ 27 kWh/m² per normal winter in every label, the v3 headline) divided by the building's predicted heating per
+   m², with a 95% interval for the uncertainty of the city-wide rate and of the building's flat-DPE average. It is
+   not a measurement of this building's own heating: per-building weather responses are mostly noise with annual
+   data (H);
+3. metered use per home of flats of the same size by label, and the building's use 2018–2025 next to the median of
+   its similar buildings;
 4. a map coloured by metered ÷ predicted use.
 
-Navigation: click a dot on any map or a row in the building-type table to open that building; "All similar buildings" jumps from a building to its peer group; links are shareable (`?b=<building key>` opens a building directly). The app does no modelling: every number comes
-from `data/processed/app_buildings.parquet` and `results/app_peer_groups.csv`, written by `src/v3/app_data.py` (a
-step of `run_all`). That one parquet file (~2 MB of open-data aggregates) is committed, unlike the rest of `data/`,
+A second page, *About the study*, gives the three findings, the headline chart and the method in brief (all numbers
+read from `results/results.json`). Navigation: click a dot on any map or a row in the building-type table to open
+that building; "All similar buildings" jumps from a building to its peer group; links are shareable
+(`?b=<building key>` opens a building directly).
+
+The app does no modelling: every number comes from `data/processed/app_buildings.parquet`,
+`results/app_peer_groups.csv` and `results/results.json`, written by `src/v3/app_data.py` (a step of `run_all`) and
+the analysis steps. That one parquet file (~2 MB of open-data aggregates) is committed, unlike the rest of `data/`,
 so the app also runs from a fresh clone or a deployment (e.g. Streamlit Community Cloud with entry point
-`app/streamlit_app.py`; `app/requirements.txt` lists its few dependencies). Not an official assessment of any
-building.
+`app/streamlit_app.py`; `app/requirements.txt` lists its few dependencies). Smoke tests: `python -m pytest tests/`.
+Not an official assessment of any building.
 
 ## Data
 - ADEME `dpe03existant`: DPEs of existing homes since July 2021 (open data, data-fair API).
@@ -74,7 +82,8 @@ cd report && tectonic -X compile main.tex   # or pdflatex main.tex
 | `src/` | pipeline modules (`download`, `join`, `descriptive`, `features`, `robust`, `mixture`, `boosting`, `maps`, `report_numbers`, `run_all`) |
 | `src/v2/` | Paris v2 modules (multi-year panel, weather, measurement-error model, mixtures, ...); v0 modules in `src/` are frozen at tag `v0-paris-baseline` |
 | `src/v3/` | Paris v3 modules (corrected panel θ, size check, heating-share routes, crisis context, heterogeneity, spec table, app table) |
-| `app/` | Streamlit app "check a building" (`streamlit_app.py`, its own `requirements.txt`); theme in `.streamlit/config.toml` |
+| `app/` | Streamlit app: entry `streamlit_app.py`, pages `check.py` and `about.py`, helpers `app_common.py`, own `requirements.txt`; theme in `.streamlit/config.toml` |
+| `tests/` | smoke tests of the app (`python -m pytest tests/`) |
 | `docs/snapshots/` | one Markdown results snapshot per iteration (the log the final report is built from) |
 | `report/v0/`, `figures/v0/` | copies of the frozen v1 report and figures; the source of truth is tag `v0-paris-baseline` (`git checkout v0-paris-baseline`) |
 | `feasibility/` | original feasibility scripts and report (kept unchanged) |
