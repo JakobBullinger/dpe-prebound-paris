@@ -16,10 +16,12 @@ renovation savings and rental-ban impacts are overstated.
 - Sunikka-Blank & Galvin (2012), ~3,400 German homes: on average 30% below the calculated demand; the gap grows with
   the rating (17% at 150, 40% at 300, 60% at 500 kWh/m²a); rebound (above the calculation) for very efficient homes.
 - CAE Focus n°103 (Astier, Fack, Salem et al., Jan 2024): 178,110 Crédit Mutuel households × post-2021 DPEs. The DPE predicts
-  +560% consumption from A/B to G, observed only ~+86%. About 2/3 of the gap is behaviour and 1/3 is DPE error. The gradient
+  +560% consumption from A/B to G, observed only +86% (at most +127% in the addendum of May 2024). About 2/3 of the gap is behaviour and 1/3 is DPE error. The gradient
   is steeper in collective (+110%) than in individual homes (+27%).
-  **Gaps I fill:** (a) they converted euros to kWh with average prices; I use metered kWh; (b) they excluded
-  collective/mixed heating and leaned on individual homes; Enedis address data covers exactly multi-unit buildings (10+ homes).
+  **Gaps I fill:** (a) they converted euros to kWh with average prices; I use metered kWh; (b) they
+  match single homes by address, which the authors name as a source of possible errors in collective buildings; I use the
+  metered total of whole buildings (10+ homes). *Corrected later: about three quarters of their homes are in collective housing (137,310 of 178,110);
+  the first version of this plan said that they relied on individual homes.*
 - CAE Focus n°105 (2024): bunching of DPE scores just below label thresholds (~3–4% of pre-2021 DPEs nudged).
 
 ## 2. Hypotheses (written before the analysis)
