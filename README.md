@@ -76,6 +76,6 @@ The pipeline downloads the data. Only the app's table (`data/processed/app_build
 
 ## Use of AI
 
-I used AI assistants (Anthropic's Claude) for research (literature and data sources), mathematics, code, analysis and
-rephrasing. I chose the question, reviewed the steps and the decisions, and take responsibility for the content. The
-declaration in the report applies to this repository too.
+I used AI assistants (Anthropic's Claude and Claude Code) for research (literature and data sources), for mathematics and code,
+for the analysis, and for drafting and rephrasing the texts. I chose the topic and the direction, decided on the main steps, and
+take responsibility for the content. This is the same declaration as in the report.
