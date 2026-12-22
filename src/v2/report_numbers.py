@@ -252,6 +252,19 @@ def build() -> dict[str, str]:
     m["arEnAllLo"], m["arEnAllHi"] = pct(ar["enedis_share_elec_all_years_range"][0]), pct(
         ar["enedis_share_elec_all_years_range"][1])
     m["arEnIris"] = n(ar["enedis_n_iris"])
+    # v3 R4: crisis context (drops as positive magnitudes, within-building, net of weather)
+    cc = r["crisis_context"]["series"]
+    main_, lo_, hi_ = (cc[f"all: {k}"] for k in ("main (all 4 pre-crisis years)", "low (without 2021)",
+                                                  "high (without 2020)"))
+    bal = cc["balanced: main (all 4 pre-crisis years)"]
+    for tag, key in (("Early", "change_2022_23"), ("Late", "change_2024_25")):
+        m[f"ccDrop{tag}"] = pct(-main_[key], 1)
+        m[f"ccDrop{tag}Lo"], m[f"ccDrop{tag}Hi"] = pct(-hi_[key], 1), pct(-lo_[key], 1)
+        m[f"ccDrop{tag}Bal"] = pct(-bal[key], 1)
+    for y, word in (("2022", "TwentyTwo"), ("2023", "TwentyThree"), ("2024", "TwentyFour"), ("2025", "TwentyFive")):
+        m[f"ccDrop{word}"] = pct(-main_["by_year_pct"][y], 1)
+    m["ccDjuPre"] = n(r["crisis_context"]["dju_mean_2018_21"])
+    m["ccDjuPost"] = n(r["crisis_context"]["dju_mean_2022_25"])
     return m
 
 

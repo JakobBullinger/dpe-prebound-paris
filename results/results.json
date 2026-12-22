@@ -643,6 +643,115 @@
       ]
     }
   },
+  "crisis_context": {
+    "dju_2021": 2153.6,
+    "dju_mean_2018_21": 1977.95,
+    "dju_mean_2022_25": 1874.225,
+    "elasticities": {
+      "high (without 2020)": 0.38785,
+      "low (without 2021)": 0.172598,
+      "main (all 4 pre-crisis years)": 0.248886
+    },
+    "method": "within-building log change net of weather vs own 2018-21 mean; exp(mean)-1",
+    "n_buildings_all": 9742,
+    "n_buildings_balanced": 6965,
+    "series": {
+      "all: high (without 2020)": {
+        "by_year_pct": {
+          "2018": 0.004425,
+          "2019": -0.015896,
+          "2020": 0.018782,
+          "2021": -0.006974,
+          "2022": -0.076836,
+          "2023": -0.098684,
+          "2024": -0.113984,
+          "2025": -0.121365
+        },
+        "change_2022_23": -0.087825,
+        "change_2024_25": -0.117682
+      },
+      "all: low (without 2021)": {
+        "by_year_pct": {
+          "2018": 0.006921,
+          "2019": -0.014915,
+          "2020": -0.003554,
+          "2021": 0.011818,
+          "2022": -0.092301,
+          "2023": -0.113535,
+          "2024": -0.119732,
+          "2025": -0.125424
+        },
+        "change_2022_23": -0.102981,
+        "change_2024_25": -0.122582
+      },
+      "all: main (all 4 pre-crisis years)": {
+        "by_year_pct": {
+          "2018": 0.006035,
+          "2019": -0.015263,
+          "2020": 0.004306,
+          "2021": 0.005118,
+          "2022": -0.08685,
+          "2023": -0.1083,
+          "2024": -0.117699,
+          "2025": -0.123988
+        },
+        "change_2022_23": -0.097639,
+        "change_2024_25": -0.120849
+      },
+      "balanced: main (all 4 pre-crisis years)": {
+        "by_year_pct": {
+          "2018": 0.005687,
+          "2019": -0.01473,
+          "2020": 0.003805,
+          "2021": 0.005385,
+          "2022": -0.087281,
+          "2023": -0.110497,
+          "2024": -0.119417,
+          "2025": -0.125404
+        },
+        "change_2022_23": -0.098964,
+        "change_2024_25": -0.122415
+      }
+    },
+    "timeline": [
+      {
+        "date": "2022-02-01",
+        "event": "TRVE +4% (bouclier tarifaire: rise capped, electricity excise cut to 1 EUR/MWh; about +35% without it)",
+        "kind": "tariff",
+        "trve_change_pct": 4.0
+      },
+      {
+        "date": "2022-10-06",
+        "event": "Plan de sobriete energetique: -10% energy use by 2024 vs 2019, 19 degC heating; public campaign from 10 Oct 2022",
+        "kind": "sobriete",
+        "trve_change_pct": null
+      },
+      {
+        "date": "2023-02-01",
+        "event": "TRVE +15% (bouclier continued)",
+        "kind": "tariff",
+        "trve_change_pct": 15.0
+      },
+      {
+        "date": "2023-08-01",
+        "event": "TRVE +10% (gradual exit from the bouclier)",
+        "kind": "tariff",
+        "trve_change_pct": 10.0
+      },
+      {
+        "date": "2024-02-01",
+        "event": "TRVE +8.6% (Base) / +9.8% (Heures creuses); excise partly restored",
+        "kind": "tariff",
+        "trve_change_pct": 8.6
+      },
+      {
+        "date": "2025-02-01",
+        "event": "TRVE about -15% (excise back to 33.70 EUR/MWh)",
+        "kind": "tariff",
+        "trve_change_pct": -15.0
+      }
+    ]
+  },
   "descriptive": {
     "by_label": {
       "A": {
