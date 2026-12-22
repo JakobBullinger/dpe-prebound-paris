@@ -27,7 +27,7 @@ def headline_chart(by_label: dict) -> alt.Chart:
 
 def main() -> None:
     if not DATA.exists():
-        st.error("data/processed/app_buildings.parquet is missing. Run `python -m src.v3.app_data`.")
+        st.error("data/processed/app_buildings.parquet is missing. Run `python -m src.report.app_data`.")
         st.stop()
     _, _, info = load()
     a = info["about"]

@@ -10,3 +10,4 @@ FIGURES = ROOT / "figures"
 RESULTS_JSON = RESULTS / "results.json"
 
 ENEDIS_YEAR = 2024
+ENEDIS_YEARS = list(range(2018, 2026))  # Enedis panel years (calendar years)

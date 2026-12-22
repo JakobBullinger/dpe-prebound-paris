@@ -1,7 +1,7 @@
 """Smoke tests for the Streamlit app (app/streamlit_app.py): every view renders without an exception.
 
 Run from the repository root:  python -m pytest tests/
-Needs data/processed/app_buildings.parquet (committed; rebuilt by `python -m src.v3.app_data`).
+Needs data/processed/app_buildings.parquet (committed; rebuilt by `python -m src.report.app_data`).
 """
 from pathlib import Path
 
@@ -101,7 +101,7 @@ def test_share_above_one_phrased_as_multiple():
 
 def test_paris_labels_flat_in_every_single_year_out_set():
     """Paris headline: the weather response stays level across labels C-G whichever single year is left out
-    (post-hoc check, src/v3/paris_year_check.py). Only the level moves with the years."""
+    (post-hoc check, src/france/paris_year_check.py). Only the level moves with the years."""
     import json
     res = json.loads((ROOT / "results" / "results.json").read_text())
     if "paris_year_check" not in res:

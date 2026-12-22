@@ -1,6 +1,6 @@
 """Shared constants, styling, data loading and formatting for the app (app/streamlit_app.py and its pages).
 
-Reads only data/processed/app_buildings.parquet (written by src/v3/app_data.py), results/app_peer_groups.csv and
+Reads only data/processed/app_buildings.parquet (written by src/report/app_data.py), results/app_peer_groups.csv and
 results/results.json. No modelling happens in the app: every number is precomputed by the pipeline.
 """
 import json
@@ -22,7 +22,7 @@ RATIO_BINS = [(0.5, "less than half", [0, 114, 178]), (0.8, "0.5–0.8", [86, 18
               (1.25, "about as predicted (0.8–1.25)", [170, 170, 170]), (2.0, "1.25–2", [230, 159, 0]),
               (float("inf"), "more than double", [213, 94, 0])]
 LABEL_ORDER = ["A–B", "C", "D", "E", "F", "G"]
-SIZE_BANDS = ["under 22 m²", "22–27 m²", "27–34 m²", "34–45 m²", "45 m² and more"]  # as in src/v3/app_data.py
+SIZE_BANDS = ["under 22 m²", "22–27 m²", "27–34 m²", "34–45 m²", "45 m² and more"]  # as in src/report/app_data.py
 PERIODS = ["before 1948", "1948–1974", "1975–1988", "1989–2005", "2006 and later"]
 # official DPE scale colours; the letter is always printed too, so colour is never the only cue
 DPE_COLOURS = {"A": ("#009C6D", "#fff"), "B": ("#52B153", "#fff"), "C": ("#78BD76", "#111"), "D": ("#F4E70F", "#111"),
@@ -159,7 +159,7 @@ def style(ch: alt.TopLevelMixin) -> alt.TopLevelMixin:
 
 
 def peer_mask(b: pd.DataFrame, level: str, lab: str, per: str, size: str) -> pd.Series:
-    """Members of a peer group (same definition as src/v3/app_data.py)."""
+    """Members of a peer group (same definition as src/report/app_data.py)."""
     m = b.label_group == lab
     if level != "label":
         m &= b.size_band == size

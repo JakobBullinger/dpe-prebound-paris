@@ -5,12 +5,13 @@ import numpy as np
 
 from src.config import SEED
 
-# Steps are added here as their task is implemented (TASKS.md).
-V0_STEPS = ["download", "join", "descriptive", "robust", "mixture", "features", "boosting", "maps"]
-V2_STEPS = ["v2.download", "v2.panel", "v2.weather", "v2.thermo", "v2.enduse", "v2.mixreg", "v2.measerr", "v2.mixreg_corrected"]
-V3_STEPS = ["v3.theta_me", "v3.size_check", "v3.download_iris", "v3.avg_robust", "v3.crisis_context", "v3.hetero", "v3.conformal",
-            "v3.audit_checks", "v3.spec_table", "v3.app_data"]
-STEPS = V0_STEPS + V2_STEPS + V3_STEPS + ["v2.report_numbers"]
+# Execution order: each step only reads outputs of the steps above it (the order is not strictly by stage, because some
+# checks and predictions build on each other). The France modules (src/france/) need the national data and are not here.
+STEPS = ["data.download", "data.join", "explain.descriptive", "explain.robust", "explain.mixture", "data.features",
+         "predict.boosting", "report.maps", "data.download_panel", "data.panel", "data.weather", "explain.thermo",
+         "explain.enduse", "explain.mixreg", "explain.measerr", "explain.mixreg_corrected", "explain.theta_me",
+         "explain.size_check", "data.download_iris", "checks.avg_robust", "checks.crisis_context", "explain.hetero",
+         "predict.conformal", "checks.audit_checks", "checks.spec_table", "report.app_data", "report.report_numbers"]
 
 
 def main() -> None:

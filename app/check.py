@@ -320,7 +320,7 @@ def start_page(b: pd.DataFrame, arr) -> None:
 def main() -> None:
     if not DATA.exists():
         st.error("data/processed/app_buildings.parquet is missing. Run the pipeline (`python -m src.run_all`) or "
-                 "just `python -m src.v3.app_data` after it.")
+                 "just `python -m src.report.app_data` after it.")
         st.stop()
     b, groups, info = load()
     apply_nav()

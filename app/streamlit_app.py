@@ -3,7 +3,7 @@
 Run from the repository root:  streamlit run app/streamlit_app.py
 Entry point with two pages: check.py (look up a building or a building type) and about.py (the study in brief).
 Shared helpers in app_common.py. The app reads only data/processed/app_buildings.parquet (written by
-src/v3/app_data.py), results/app_peer_groups.csv and results/results.json; it does no modelling.
+src/report/app_data.py), results/app_peer_groups.csv and results/results.json; it does no modelling.
 """
 import streamlit as st
 
