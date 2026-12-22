@@ -27,13 +27,38 @@ every decision and dead end: [`docs/DECISIONS.md`](docs/DECISIONS.md); pre-speci
 
 Every number comes from `results/results.json`; the report reads them through `report/numbers.tex`.
 
+## Check a building (Streamlit app)
+
+![The app for 311 Rue de Vaugirard (15e)](docs/app_screenshot.png)
+
+```bash
+streamlit run app/streamlit_app.py   # from the repository root, in the environment above
+```
+
+Pick an address (or an arrondissement + label, construction period and flat size) and the app shows:
+1. the building's DPE label, its DPE-predicted electricity per home next to the metered use (Enedis 2024), and the
+   same for similar buildings (same label × period × flat-size band, all of Paris);
+2. the **estimated realisation of the DPE's predicted heating**: real heating ≈ 27 kWh/m² per normal winter in
+   every label (the v3 headline) divided by the building's predicted heating per m², with a 95% interval that
+   combines the uncertainty of that average with the sampling error of the building's flat DPEs. It is the
+   expectation for a typical building of this size and label, not a measurement of this building's own heating;
+3. metered use per home of flats of the same size by label, and the building's use 2018–2025;
+4. a map coloured by metered ÷ predicted use.
+
+Links are shareable: `?b=<building key>` opens a building directly. The app does no modelling: every number comes
+from `data/processed/app_buildings.parquet` and `results/app_peer_groups.csv`, written by `src/v3/app_data.py` (a
+step of `run_all`). That one parquet file (~2 MB of open-data aggregates) is committed, unlike the rest of `data/`,
+so the app also runs from a fresh clone or a deployment (e.g. Streamlit Community Cloud with entry point
+`app/streamlit_app.py`; `app/requirements.txt` lists its few dependencies). Not an official assessment of any
+building.
+
 ## Data
 - ADEME `dpe03existant`: DPEs of existing homes since July 2021 (open data, data-fair API).
 - Enedis "consommation annuelle résidentielle par adresse", 2018–2025 (open data, data-fair API).
 - Enedis "consommation et thermosensibilité d'électricité à la maille IRIS" (external check of the heating share).
 - Météo-France daily climatology, Paris-Montsouris (heating degree days).
 
-Raw and processed data are not committed; the pipeline downloads them.
+Raw and processed data are not committed (except the small table the app reads); the pipeline downloads them.
 
 ## Reproduce
 ```bash
@@ -48,11 +73,12 @@ cd report && tectonic -X compile main.tex   # or pdflatex main.tex
 |---|---|
 | `src/` | pipeline modules (`download`, `join`, `descriptive`, `features`, `robust`, `mixture`, `boosting`, `maps`, `report_numbers`, `run_all`) |
 | `src/v2/` | Paris v2 modules (multi-year panel, weather, measurement-error model, mixtures, ...); v0 modules in `src/` are frozen at tag `v0-paris-baseline` |
-| `src/v3/` | Paris v3 modules (corrected panel θ, size check, heating-share routes, crisis context, heterogeneity, spec table) |
+| `src/v3/` | Paris v3 modules (corrected panel θ, size check, heating-share routes, crisis context, heterogeneity, spec table, app table) |
+| `app/` | Streamlit app "check a building" (`streamlit_app.py`, its own `requirements.txt`); theme in `.streamlit/config.toml` |
 | `docs/snapshots/` | one Markdown results snapshot per iteration (the log the final report is built from) |
 | `report/v0/`, `figures/v0/` | copies of the frozen v1 report and figures; the source of truth is tag `v0-paris-baseline` (`git checkout v0-paris-baseline`) |
 | `feasibility/` | original feasibility scripts and report (kept unchanged) |
-| `data/raw`, `data/processed` | downloaded and derived data (git-ignored) |
+| `data/raw`, `data/processed` | downloaded and derived data (git-ignored, except the app's `app_buildings.parquet`) |
 | `results/` | `results.json` (every number in the report) and small CSVs |
 | `figures/` | PNG figures (300 dpi) |
 | `report/` | LaTeX report (`main.tex`, generated `numbers.tex`, `main.pdf`) |

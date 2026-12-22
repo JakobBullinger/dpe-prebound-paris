@@ -1,0 +1,7 @@
+# Minimal dependencies for deploying the app alone (e.g. Streamlit Community Cloud, Python 3.12).
+# The full pipeline uses the root requirements.txt.
+streamlit==1.69.0
+pandas==3.1.2
+pyarrow==26.0.1
+altair==6.4.0
+pydeck==0.9.4

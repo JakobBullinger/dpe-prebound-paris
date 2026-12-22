@@ -1,4 +1,38 @@
 {
+  "app": {
+    "gamma_ci": [
+      21.278902,
+      32.3103
+    ],
+    "gamma_kwh_m2": 27.177825,
+    "gamma_se": 2.813774,
+    "hetero_signal_sd": 31.981794,
+    "min_peers": 30,
+    "n_buildings": 10571,
+    "n_single_flat_sd_filled": 2,
+    "n_without_heat_intensity": 0,
+    "peer_level_counts": {
+      "label": 14,
+      "label × period × size": 10119,
+      "label × size": 438
+    },
+    "realisation_median": 0.254045,
+    "realisation_median_by_label": {
+      "A–B": 0.881166,
+      "C": 0.471908,
+      "D": 0.269756,
+      "E": 0.224995,
+      "F": 0.196038,
+      "G": 0.164554
+    },
+    "share_realisation_ci_above_1": 0.001797,
+    "size_edges_m2": [
+      22,
+      27,
+      34,
+      45
+    ]
+  },
   "avg_robust": {
     "dju": {
       "2018": 1996.4,

@@ -28,3 +28,6 @@ report/*.blg
 .DS_Store
 .vscode/
 .idea/
+
+# exception: the app's precomputed table (open data, ~1 MB) is committed so a deployed app has its data
+!data/processed/app_buildings.parquet
