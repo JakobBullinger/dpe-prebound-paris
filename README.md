@@ -93,8 +93,3 @@ The tag `v0-paris-baseline` marks the first version.
 
 The pipeline downloads the data. Only the app's table (`data/processed/app_buildings.parquet`) is committed.
 
-## Use of AI
-
-I used AI assistants (Anthropic's Claude and Claude Code) for research (literature and data sources), for mathematics and code,
-for the analysis, and for drafting and rephrasing the texts. I chose the topic and the direction, decided on the main steps, and
-take responsibility for the content. This is the same declaration as in the report.
