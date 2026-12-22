@@ -3698,6 +3698,133 @@
       ]
     }
   },
+  "size_check": {
+    "by_label": {
+      "C": {
+        "ci_hi": 31.789527,
+        "ci_lo": 22.095261,
+        "coef": 26.949474,
+        "n_buildings": 2331,
+        "pred_heat_intensity_median": 57.59128,
+        "ratio_response_to_predicted": 0.467944,
+        "se_boot": 2.557962
+      },
+      "D": {
+        "ci_hi": 35.305244,
+        "ci_lo": 23.160315,
+        "coef": 28.980155,
+        "n_buildings": 3400,
+        "pred_heat_intensity_median": 100.626628,
+        "ratio_response_to_predicted": 0.287997,
+        "se_boot": 3.21972
+      },
+      "E": {
+        "ci_hi": 31.241355,
+        "ci_lo": 17.080762,
+        "coef": 23.672524,
+        "n_buildings": 2958,
+        "pred_heat_intensity_median": 120.641627,
+        "ratio_response_to_predicted": 0.196222,
+        "se_boot": 3.634558
+      },
+      "F": {
+        "ci_hi": 42.470747,
+        "ci_lo": 21.442479,
+        "coef": 32.0125,
+        "n_buildings": 574,
+        "pred_heat_intensity_median": 138.283457,
+        "ratio_response_to_predicted": 0.231499,
+        "se_boot": 5.392776
+      },
+      "G": {
+        "ci_hi": 38.41526,
+        "ci_lo": 11.929562,
+        "coef": 25.504839,
+        "n_buildings": 429,
+        "pred_heat_intensity_median": 163.770407,
+        "ratio_response_to_predicted": 0.155735,
+        "se_boot": 6.740588
+      }
+    },
+    "collinearity": {
+      "corr_building_means": 0.48072,
+      "corr_fe_residualised": 0.463807,
+      "vif": 1.274075
+    },
+    "heat_surface_both_error": {
+      "heat": {
+        "ci": [
+          -0.077178,
+          0.077035
+        ],
+        "coef": -0.000365,
+        "se_boot": 0.038707
+      },
+      "surface": {
+        "ci": [
+          21.278902,
+          32.3103
+        ],
+        "coef": 27.177825,
+        "se_boot": 2.813774
+      }
+    },
+    "heat_surface_surface_exact": {
+      "heat": {
+        "ci": [
+          -0.108537,
+          0.06262
+        ],
+        "coef": -0.020446,
+        "se_boot": 0.04159
+      },
+      "surface": {
+        "ci": [
+          20.198887,
+          31.050693
+        ],
+        "coef": 25.879999,
+        "se_boot": 2.825908
+      }
+    },
+    "intensity_model_corrected": {
+      "intensity_realisation": {
+        "ci": [
+          -0.085522,
+          0.066786
+        ],
+        "coef": -0.00482,
+        "se_boot": 0.037483
+      },
+      "surface_at_mean_intensity": {
+        "ci": [
+          19.158653,
+          33.115575
+        ],
+        "coef": 26.832065,
+        "se_boot": 3.754497
+      }
+    },
+    "intensity_model_uncorrected": {
+      "intensity_realisation": {
+        "ci": [
+          -0.076931,
+          0.038398
+        ],
+        "coef": -0.01888,
+        "se_boot": 0.030641
+      },
+      "surface_at_mean_intensity": {
+        "ci": [
+          18.136413,
+          29.63692
+        ],
+        "coef": 23.85083,
+        "se_boot": 3.018749
+      }
+    },
+    "mean_intensity_kwh_m2": 104.139726
+  },
   "thermo": {
     "alternatives": {
       "naive_building_fe_all_years": {

@@ -216,6 +216,20 @@ def build() -> dict[str, str]:
     m["tmeImplied"], m["tmeVtwoHeat"] = n(round(tm["implied_heating_kwh_per_home_at_median_surface"], -1)), n(
         round(tm["v2_measured_heating_kwh_per_home"], -1))
     m["tmeSurfMed"] = f"{tm['surface_median_panel_m2']:.0f}"
+    # v3 R1b: checks of the size finding
+    sc = r["size_check"]
+    ex = sc["heat_surface_surface_exact"]
+    m["scHeatSurfExact"], m["scSurfSurfExact"] = f2(ex["heat"]["coef"]), f"{ex['surface']['coef']:.0f}"
+    m["scCorr"], m["scVif"] = f2(sc["collinearity"]["corr_fe_residualised"]), f2(sc["collinearity"]["vif"])
+    im = sc["intensity_model_corrected"]
+    m["scInt"] = f2(im["intensity_realisation"]["coef"])
+    m["scIntlo"], m["scInthi"] = f2(im["intensity_realisation"]["ci"][0]), f2(im["intensity_realisation"]["ci"][1])
+    m["scIntSurf"] = f"{im['surface_at_mean_intensity']['coef']:.0f}"
+    for lab, v in sc["by_label"].items():
+        m[f"scResp{lab}"] = f"{v['coef']:.0f}"
+        m[f"scResp{lab}lo"], m[f"scResp{lab}hi"] = f"{v['ci_lo']:.0f}", f"{v['ci_hi']:.0f}"
+        m[f"scPred{lab}"] = f"{v['pred_heat_intensity_median']:.0f}"
+        m[f"scRatio{lab}"] = pct(v["ratio_response_to_predicted"])
     return m
 
 
