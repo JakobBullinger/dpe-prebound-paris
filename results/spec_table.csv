@@ -14,5 +14,8 @@ Heating share of metered electricity,1,R2: floor-area route,"25% [20%, 30%]",aft
 Heating share of metered electricity,2,"R2: Enedis load curves, electrically heated homes (heating only)",28%–40%,planned,"external check, independent data",n/a
 Mixture-of-regressions regime slopes,0,"V4: heat + summed other uses, raw means, pooled","K = 4, 0.00 to 0.08",pre-specified,,
 Mixture-of-regressions regime slopes,1,V6 spec ii regressors + period controls + calibration,"K = 2, 0.10 to 0.11",planned re-run with V6 inputs + regressor change after seeing a result,"the summed 'other' regressor forced one coefficient on hot water, lighting (≈ surface) and auxiliaries",towards
+H: DPE's added out-of-fold R² for γ(x) (pp),0,"R1b anchor (27 kWh/m²), all buildings","0.11 [-0.01, 0.25]",pre-specified,,n/a
+H: DPE's added out-of-fold R² for γ(x) (pp),1,"+ drop unstable buildings (χ² 99.9% bound, variance model refitted without them)","0.13 [-0.01, 0.28]","after seeing a result (stage-1 tails, before any CV result)",3–5% of buildings with jumping use per home dominated the squared-error fit,n/a
+H: DPE's added out-of-fold R² for γ(x) (pp),2,in-sample anchor (WLS slope of the deviations on surface),"-0.01 [-0.16, 0.12]",after seeing a result,"with R1b's anchor, the uncorrected in-sample slope (21 vs 27) divided by surface made γ fall with size artificially (surface ranked 2nd); DPE intensity tracks small flats. Moved the estimate towards 'DPE adds nothing'",n/a
 v1 total slope (measured on predicted total),0,v1: Spearman–Brown on building medians,0.49,pre-specified,,
 v1 total slope (measured on predicted total),1,"V6 latent model, means + FPC","0.49 [0.47, 0.52]",planned (TASKS V6),replace the shortcut,unchanged

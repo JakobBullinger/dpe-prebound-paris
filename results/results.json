@@ -1287,6 +1287,388 @@
       0.99
     ]
   },
+  "hetero": {
+    "anchor_gamma_r1b": 27.177825,
+    "anchor_in_sample": 21.114777,
+    "anchor_in_sample_se": 1.494487,
+    "anchor_r1b_ci": [
+      21.278902,
+      32.3103
+    ],
+    "anchor_shift_kwh": 143.821251,
+    "checks": {
+      "anchor_r1b": {
+        "delta_r2_dpe": 0.001257,
+        "delta_r2_dpe_ci": [
+          -7.2e-05,
+          0.002752
+        ],
+        "folds_dpe_better": 5,
+        "linear_surface_per_sd": {
+          "coef_per_sd": -5.659351,
+          "se": 0.817627
+        },
+        "n": 9229,
+        "r2": {
+          "DPE only": 0.000783,
+          "building + location": 0.003347,
+          "building + location + DPE": 0.004604
+        },
+        "signal_share": 0.271445
+      },
+      "anchor_r1b_high": {
+        "delta_r2_dpe": 0.002225,
+        "delta_r2_dpe_ci": [
+          0.000552,
+          0.004328
+        ],
+        "folds_dpe_better": 4,
+        "linear_surface_per_sd": {
+          "coef_per_sd": -7.036008,
+          "se": 0.825325
+        },
+        "n": 9229,
+        "r2": {
+          "DPE only": 0.001601,
+          "building + location": 0.00633,
+          "building + location + DPE": 0.008555
+        },
+        "signal_share": 0.275955
+      },
+      "anchor_r1b_low": {
+        "delta_r2_dpe": 0.000482,
+        "delta_r2_dpe_ci": [
+          -0.000673,
+          0.001748
+        ],
+        "folds_dpe_better": 3,
+        "linear_surface_per_sd": {
+          "coef_per_sd": -4.077114,
+          "se": 0.817514
+        },
+        "n": 9229,
+        "r2": {
+          "DPE only": 0.000688,
+          "building + location": 0.001802,
+          "building + location + DPE": 0.002284
+        },
+        "signal_share": 0.268492
+      },
+      "high_coverage": {
+        "delta_r2_dpe": -0.000354,
+        "delta_r2_dpe_ci": [
+          -0.001822,
+          0.000722
+        ],
+        "folds_dpe_better": 2,
+        "n": 4616,
+        "r2": {
+          "DPE only": 0.001183,
+          "building + location": -0.002549,
+          "building + location + DPE": -0.002903
+        },
+        "signal_share": 0.265077
+      },
+      "no_trim": {
+        "delta_r2_dpe": 0.000739,
+        "delta_r2_dpe_ci": [
+          -0.000626,
+          0.002037
+        ],
+        "folds_dpe_better": 2,
+        "n": 9742,
+        "r2": {
+          "DPE only": 6.4e-05,
+          "building + location": 0.000181,
+          "building + location + DPE": 0.000919
+        },
+        "signal_share": 0.364882
+      },
+      "prespecified": {
+        "delta_r2_dpe": 0.001064,
+        "delta_r2_dpe_ci": [
+          -0.000149,
+          0.002458
+        ],
+        "folds_dpe_better": 3,
+        "n": 9742,
+        "r2": {
+          "DPE only": -0.000111,
+          "building + location": 0.000404,
+          "building + location + DPE": 0.001468
+        },
+        "signal_share": 0.365907
+      },
+      "without_2020": {
+        "corr_gamma_with_main": 0.465439,
+        "delta_r2_dpe": 0.001183,
+        "delta_r2_dpe_ci": [
+          -0.000331,
+          0.00277
+        ],
+        "folds_dpe_better": 4,
+        "n": 7673,
+        "r2": {
+          "DPE only": 0.000164,
+          "building + location": 0.002758,
+          "building + location + DPE": 0.003941
+        },
+        "signal_share": 0.431556
+      }
+    },
+    "cv": {
+      "DPE only": {
+        "r2_fold_mean": 0.001014,
+        "r2_fold_sd": 0.000856,
+        "r2_oof": 0.001096,
+        "wmse": 3816.042633,
+        "wmse_constant": 3820.230784
+      },
+      "building + location": {
+        "r2_fold_mean": 0.001988,
+        "r2_fold_sd": 0.002314,
+        "r2_oof": 0.002099,
+        "wmse": 3812.212981,
+        "wmse_constant": 3820.230784
+      },
+      "building + location + DPE": {
+        "r2_fold_mean": 0.001873,
+        "r2_fold_sd": 0.002319,
+        "r2_oof": 0.002002,
+        "wmse": 3812.584398,
+        "wmse_constant": 3820.230784
+      }
+    },
+    "gamma_median": 26.068246,
+    "gamma_wmean_by_label": {
+      "A": {
+        "gamma_wmean": -0.12891,
+        "n": 4.0
+      },
+      "B": {
+        "gamma_wmean": 9.375597,
+        "n": 40.0
+      },
+      "C": {
+        "gamma_wmean": 23.322658,
+        "n": 2223.0
+      },
+      "D": {
+        "gamma_wmean": 22.608862,
+        "n": 3229.0
+      },
+      "E": {
+        "gamma_wmean": 16.685119,
+        "n": 2795.0
+      },
+      "F": {
+        "gamma_wmean": 21.840679,
+        "n": 548.0
+      },
+      "G": {
+        "gamma_wmean": 18.124569,
+        "n": 390.0
+      }
+    },
+    "key_test": {
+      "delta_r2_dpe": -9.7e-05,
+      "delta_r2_dpe_ci": [
+        -0.00161,
+        0.001195
+      ],
+      "folds_dpe_better": 2
+    },
+    "linear_check": {
+      "label_num": {
+        "coef_per_sd": -1.517749,
+        "se": 1.25537
+      },
+      "pred_heat_kwh_m2": {
+        "coef_per_sd": 1.634039,
+        "se": 1.464368
+      },
+      "r2_in_sample": 0.006852,
+      "surface_m2": {
+        "coef_per_sd": -2.95535,
+        "se": 0.823102
+      }
+    },
+    "n_buildings": 9229,
+    "n_unstable_dropped": 513,
+    "params_full": {
+      "colsample_bytree": 0.935059,
+      "deterministic": true,
+      "force_row_wise": true,
+      "learning_rate": 0.063464,
+      "min_child_samples": 55,
+      "n_estimators": 400,
+      "num_leaves": 4,
+      "objective": "regression",
+      "random_state": 42,
+      "reg_lambda": 7.381121,
+      "subsample": 0.970151,
+      "subsample_freq": 1
+    },
+    "shap": {
+      "arrondissement": {
+        "mean_abs_shap": 2.909567,
+        "rank": 1,
+        "share": 0.295003
+      },
+      "ceiling_height": {
+        "mean_abs_shap": 0.0,
+        "rank": 24,
+        "share": 0.0
+      },
+      "gen_convector": {
+        "mean_abs_shap": 0.025563,
+        "rank": 19,
+        "share": 0.002592
+      },
+      "gen_heat_pump": {
+        "mean_abs_shap": 0.001086,
+        "rank": 22,
+        "share": 0.00011
+      },
+      "gen_radiant_panel": {
+        "mean_abs_shap": 0.544901,
+        "rank": 6,
+        "share": 0.055248
+      },
+      "gen_radiator": {
+        "mean_abs_shap": 0.014015,
+        "rank": 21,
+        "share": 0.001421
+      },
+      "gen_storage": {
+        "mean_abs_shap": 0.050056,
+        "rank": 15,
+        "share": 0.005075
+      },
+      "gen_underfloor": {
+        "mean_abs_shap": 0.0,
+        "rank": 23,
+        "share": 0.0
+      },
+      "inertia": {
+        "mean_abs_shap": 0.412313,
+        "rank": 9,
+        "share": 0.041805
+      },
+      "ins_envelope": {
+        "mean_abs_shap": 0.02001,
+        "rank": 20,
+        "share": 0.002029
+      },
+      "ins_floor": {
+        "mean_abs_shap": 0.510571,
+        "rank": 7,
+        "share": 0.051767
+      },
+      "ins_roof": {
+        "mean_abs_shap": 0.57748,
+        "rank": 4,
+        "share": 0.058551
+      },
+      "ins_walls": {
+        "mean_abs_shap": 0.03955,
+        "rank": 18,
+        "share": 0.00401
+      },
+      "ins_windows": {
+        "mean_abs_shap": 0.390714,
+        "rank": 10,
+        "share": 0.039615
+      },
+      "label_num": {
+        "mean_abs_shap": 0.547573,
+        "rank": 5,
+        "share": 0.055519
+      },
+      "log_n_homes": {
+        "mean_abs_shap": 0.847783,
+        "rank": 3,
+        "share": 0.085957
+      },
+      "period_ord": {
+        "mean_abs_shap": 0.172769,
+        "rank": 14,
+        "share": 0.017517
+      },
+      "pred_heat_kwh_m2": {
+        "mean_abs_shap": 0.046739,
+        "rank": 16,
+        "share": 0.004739
+      },
+      "share_pre1948": {
+        "mean_abs_shap": 1.459818,
+        "rank": 2,
+        "share": 0.148012
+      },
+      "share_vent_post2012": {
+        "mean_abs_shap": 0.200558,
+        "rank": 13,
+        "share": 0.020335
+      },
+      "surface_m2": {
+        "mean_abs_shap": 0.362342,
+        "rank": 11,
+        "share": 0.036738
+      },
+      "ubat": {
+        "mean_abs_shap": 0.460779,
+        "rank": 8,
+        "share": 0.046719
+      },
+      "x_l93": {
+        "mean_abs_shap": 0.224171,
+        "rank": 12,
+        "share": 0.022729
+      },
+      "y_l93": {
+        "mean_abs_shap": 0.044468,
+        "rank": 17,
+        "share": 0.004509
+      }
+    },
+    "shap_direction_corr": {
+      "arrondissement": -0.315696,
+      "ceiling_height": null,
+      "gen_convector": -0.51246,
+      "gen_heat_pump": 0.51725,
+      "gen_radiant_panel": 0.67669,
+      "gen_radiator": 0.638204,
+      "gen_storage": 0.621978,
+      "gen_underfloor": null,
+      "inertia": 0.517231,
+      "ins_envelope": 0.636835,
+      "ins_floor": 0.779738,
+      "ins_roof": 0.689213,
+      "ins_walls": 0.280209,
+      "ins_windows": -0.792905,
+      "label_num": -0.789435,
+      "log_n_homes": -0.842343,
+      "period_ord": 0.853753,
+      "pred_heat_kwh_m2": 0.565936,
+      "share_pre1948": -0.896221,
+      "share_vent_post2012": 0.749111,
+      "surface_m2": -0.621312,
+      "ubat": -0.550859,
+      "x_l93": 0.336837,
+      "y_l93": -0.370346
+    },
+    "surface_mean_m2": 35.79378,
+    "target": {
+      "signal_sd": 31.981794,
+      "signal_share": 0.267875,
+      "signal_share_model": 0.192415,
+      "weighted_mean": 21.114777,
+      "weighted_noise_var": 2795.495844,
+      "weighted_noise_var_model": 3083.628234,
+      "weighted_var": 3818.330985
+    },
+    "variance_model_r2": 0.180375
+  },
   "join": {
     "addresses_with_elec_dpe": 35900,
     "coverage_median": 0.52381,

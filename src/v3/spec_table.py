@@ -27,6 +27,8 @@ def build(r: dict) -> pd.DataFrame:
     av, ar = r["thermo"]["average_realisation"], r["avg_robust"]
     mr, mc = r["mixreg"], r["mixreg_corrected"]
     att, tot = r["robust"]["attenuation"], r["measerr"]["total_slope"]
+    ht = r["hetero"]
+    hc = ht["checks"]
     mrb = [v["beta_heat"] for v in mr["regimes"].values()]
     mcb = [x["beta_heat_normal_weather"] for x in mc["regimes"]["C"]]
     rows = [
@@ -83,6 +85,20 @@ def build(r: dict) -> pd.DataFrame:
          "planned re-run with V6 inputs + regressor change after seeing a result",
          "the summed 'other' regressor forced one coefficient on hot water, lighting (≈ surface) and auxiliaries",
          "towards"),
+        # --- H: does the DPE add to building features in predicting the weather response per m2?
+        ("H: DPE's added out-of-fold R² for γ(x) (pp)", 0, "R1b anchor (27 kWh/m²), all buildings",
+         f"{100 * hc['prespecified']['delta_r2_dpe']:.2f} {ci(*[100 * x for x in hc['prespecified']['delta_r2_dpe_ci']])}",
+         "pre-specified", "", "n/a"),
+        ("H: DPE's added out-of-fold R² for γ(x) (pp)", 1, "+ drop unstable buildings (χ² 99.9% bound, variance model "
+         "refitted without them)", f"{100 * hc['anchor_r1b']['delta_r2_dpe']:.2f} "
+         f"{ci(*[100 * x for x in hc['anchor_r1b']['delta_r2_dpe_ci']])}",
+         "after seeing a result (stage-1 tails, before any CV result)",
+         "3–5% of buildings with jumping use per home dominated the squared-error fit", "n/a"),
+        ("H: DPE's added out-of-fold R² for γ(x) (pp)", 2, "in-sample anchor (WLS slope of the deviations on surface)",
+         f"{100 * ht['key_test']['delta_r2_dpe']:.2f} {ci(*[100 * x for x in ht['key_test']['delta_r2_dpe_ci']])}",
+         "after seeing a result", "with R1b's anchor, the uncorrected in-sample slope (21 vs 27) divided by surface made "
+         "γ fall with size artificially (surface ranked 2nd); DPE intensity tracks small flats. Moved the estimate "
+         "towards 'DPE adds nothing'", "n/a"),
         # --- v1 total slope
         ("v1 total slope (measured on predicted total)", 0, "v1: Spearman–Brown on building medians",
          f"{att['ols_slope_corrected']:.2f}", "pre-specified", "", ""),

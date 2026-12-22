@@ -265,6 +265,25 @@ def build() -> dict[str, str]:
         m[f"ccDrop{word}"] = pct(-main_["by_year_pct"][y], 1)
     m["ccDjuPre"] = n(r["crisis_context"]["dju_mean_2018_21"])
     m["ccDjuPost"] = n(r["crisis_context"]["dju_mean_2022_25"])
+    # v3 H: heterogeneity of the weather response per m2
+    ht = r["hetero"]
+
+    def pp(x, d=2):  # share 0-1 -> signed percentage points / percent number without the % sign
+        return f"{100 * x:.{d}f}".replace("-", "\\ensuremath{-}")
+    m["htN"], m["htUnstable"] = n(ht["n_buildings"]), n(ht["n_unstable_dropped"])
+    m["htAnchor"], m["htAnchorRB"] = f"{ht['anchor_in_sample']:.1f}", f"{ht['anchor_gamma_r1b']:.1f}"
+    m["htSignal"], m["htSignalModel"] = pct(ht["target"]["signal_share"]), pct(ht["target"]["signal_share_model"])
+    m["htSignalSd"] = f"{ht['target']['signal_sd']:.0f}"
+    m["htRBuildLoc"] = pp(ht["cv"]["building + location"]["r2_oof"]) + "\\%"
+    m["htRAll"] = pp(ht["cv"]["building + location + DPE"]["r2_oof"]) + "\\%"
+    m["htRDpe"] = pp(ht["cv"]["DPE only"]["r2_oof"]) + "\\%"
+    kt = ht["key_test"]
+    m["htDelta"], m["htDeltaLo"], m["htDeltaHi"] = pp(kt["delta_r2_dpe"]), pp(kt["delta_r2_dpe_ci"][0]), pp(
+        kt["delta_r2_dpe_ci"][1])
+    m["htCorrNoTwenty"] = f2(ht["checks"]["without_2020"]["corr_gamma_with_main"])
+    lc = ht["linear_check"]
+    m["htLinInt"], m["htLinIntSe"] = f"{lc['pred_heat_kwh_m2']['coef_per_sd']:.1f}", f"{lc['pred_heat_kwh_m2']['se']:.1f}"
+    m["htLinLab"], m["htLinLabSe"] = pp(lc["label_num"]["coef_per_sd"] / 100, 1), f"{lc['label_num']['se']:.1f}"
     return m
 
 
