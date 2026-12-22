@@ -28,36 +28,36 @@
 \vspace{-1.0cm}
 
 \begin{center}
-\fcolorbox{red}{white}{\parbox{0.96\textwidth}{\color{red}\small\textbf{Declaration of AI use.}
+\fcolorbox{red}{white}{\parbox{0.96\textwidth}{\color{red}\small\textbf{Declaration of AI use:}
 I used AI assistants (Anthropic's Claude and Claude Code) for research (literature and data sources), for mathematics and
 code, for the analysis, and for drafting and rephrasing this text. I chose the topic and the direction, decided on the main
 steps, and take responsibility for the content.}}
 \end{center}
 
-\noindent\textbf{Summary.} I compare the energy labels of \nBuildings{} apartment buildings in Paris with their electricity meters. Three results stand out.
+\noindent\textbf{Summary:} I compare the energy labels of \nBuildings{} apartment buildings in Paris with their electricity meters. Three results stand out.
 (1) Badly labelled buildings use far less than their label predicts. (2) Flat size alone predicts consumption better than the
 official calculation, and a boosting model on building features does better still. (3) The label predicts almost three times more heating per \sqm{} in
 class G than in class C, but the meters show no such rise. The total amount of heating remains uncertain, because eight years contain too few different winters.
 
 \section{Question and data}
-\textbf{Why it matters.} Every French home that is sold or let needs an energy label, the DPE, from A to G. Since July 2021
+\textbf{Why it matters:} Every French home that is sold or let needs an energy label, the DPE, from A to G. Since July 2021
 the label comes from a physical calculation that assumes standard occupancy, not from bills. It now drives policy: homes
 labelled G can no longer be newly let since January 2025, F follows in 2028 and E in 2034~\cite{servicepublic}. If real use
 does not follow the label, the savings expected from this policy are overstated.
 
-\textbf{Earlier work.} In about 3{,}400 German homes, Sunikka-Blank and Galvin~\cite{sunikka2012} found that real heating use
+\textbf{Earlier work:} In about 3{,}400 German homes, Sunikka-Blank and Galvin~\cite{sunikka2012} found that real heating use
 was on average 30\% below the calculated value, and that the gap grew with the calculated demand. They called this the
 \emph{prebound effect}. For France, Astier et al.~\cite{cae103} matched bank payments for energy with the DPEs of 178{,}110
 households. From A/B to G the DPE predicts +560\% consumption, while they observe +86\%, or at most +127\% in a later
 revision~\cite{cae103add}.
 
-\textbf{My question.} \emph{Do the labels predict what electrically heated apartment buildings in Paris really consume, and if
+\textbf{My question:} \emph{Do the labels predict what electrically heated apartment buildings in Paris really consume, and if
 not, why?} I use metered kWh instead of payments, buildings with electric heating only, and eight years with different winters.
 Before the analysis I wrote down four expectations: (H1) bad labels use less than predicted; (H2) good labels use more,
 because the meter also counts appliances; (H3) part of the gap comes from a separate group of empty or rarely used homes; (H4) a
 model trained on building features predicts better than the DPE.
 
-\textbf{Data.} The DPE database~\cite{ademe} gives, for each flat, the label, the predicted final energy for five uses
+\textbf{Data:} The DPE database~\cite{ademe} gives, for each flat, the label, the predicted final energy for five uses
 (heating, hot water, lighting, cooling, auxiliaries) and the building's features. Enedis~\cite{enedis} publishes the metered
 electricity per address with at least ten homes. The two sources share no identifier, so I matched them on district, house number and
 cleaned street name, which worked for \matchRate{} of the electrically heated flats. I kept buildings with at least three DPEs in
@@ -65,7 +65,7 @@ which almost all flats heat with electricity. This leaves \textbf{\nBuildings{} 
 of which \nPanel{} can be followed over 2018--2025. The unit is the building: predicted use is the median over its flats, and in
 the median building \coverageMedian{} of the homes have a DPE.
 
-\textbf{The gap is large.} The ratio of measured to predicted use falls from \ratioC{} in label C to \ratioG{} in G, and
+\textbf{The gap is large:} The ratio of measured to predicted use falls from \ratioC{} in label C to \ratioG{} in G, and
 \shareBelow{} of buildings use less than predicted (Figure~\ref{fig:gap}a). From C to G, use per \sqm{} should change by
 \caeCPred, but the meters show \caeCMeas{} (95\% CI +\auCmeasLo{} to +\auCmeasHi). Part of the falling ratio is mechanical, because label and
 prediction come from the same few flats: a flat that is rated too badly gets both a bad label and a high prediction. When I take the label from
@@ -85,7 +85,7 @@ regression lines. The dotted line is a perfect prediction.}
 \end{figure}
 
 \section{Predict: can data beat the calculation?}
-\textbf{Setup.} I trained LightGBM on \nFeatures{} building features such as surface, construction period, insulation and ceiling height, and gave it no DPE
+\textbf{Setup:} I trained LightGBM on \nFeatures{} building features such as surface, construction period, insulation and ceiling height, and gave it no DPE
 result. Neighbouring buildings are similar, so a random split could leak information. I therefore grouped the buildings into
 \nBlocks{} spatial blocks and kept whole blocks together in \nFolds{} cross-validation folds. The model settings were tuned
 with Optuna inside each training fold only. The raw DPE prediction is biased upwards, so I also gave it a fair chance with a Huber
@@ -121,33 +121,33 @@ LightGBM, features + DPE outputs & \auMaeAll & \auRsqAll \\
 \end{minipage}
 \end{figure}
 
-\textbf{Result.} The model beats the recalibrated DPE prediction by \redBCal{} (Table~\ref{tab:predict}), so H4 holds. Two rows
+\textbf{Result:} The model beats the recalibrated DPE prediction by \redBCal{} (Table~\ref{tab:predict}), so H4 holds. Two rows
 put this in perspective. Flat surface alone already beats the DPE prediction, and adding the DPE prediction to surface
 changes nothing. And when LightGBM receives the DPE's own outputs separately (total, per \sqm{}, heating, hot water, label), the
 building features are only \auFairGain{} better. The information in the DPE is therefore not worthless. What fails is the single
 number that the calculation makes of it.
 
-\textbf{What did not happen.} I expected location to help and a random split to look too good. Neither was true: location adds
+\textbf{What did not happen:} I expected location to help and a random split to look too good. Neither was true: location adds
 nothing, and random cross-validation gives almost the same error (\maeCRand). With no location signal there is nothing to leak.
 
-\textbf{Where the DPE is wrong.} A second model predicts the DPE's error from the building features ($R^2=\shapRsq$). The DPE
+\textbf{Where the DPE is wrong:} A second model predicts the DPE's error from the building features ($R^2=\shapRsq$). The DPE
 predicts too much mainly for large flats in old, poorly insulated buildings (Figure~\ref{fig:shap}). The calculation may
 overstate the heat losses of old walls, but the people living there may also heat less. These data cannot separate the two.
 
-\textbf{Uncertainty.} Conformal prediction intervals (CV+~\cite{barber2021}) around the LightGBM model cover \cfBuildCovNinety{}
+\textbf{Uncertainty:} Conformal prediction intervals (CV+~\cite{barber2021}) around the LightGBM model cover \cfBuildCovNinety{}
 of held-out buildings at a 90\% target, and between \cfBuildLabMin{} and \cfBuildLabMax{} in every label from C to G. Intervals around the recalibrated DPE
 are correct on average but cover only \cfDpeCovC{} of the buildings in label C, because the DPE's error depends on the label.
 
 \section{Explain: why does the prediction fail?}
 \subsection{Three explanations that do not hold}
-\textbf{Outliers.} A few empty or very unusual buildings could flatten the regression line. Least squares gives a slope of
+\textbf{Outliers:} A few empty or very unusual buildings could flatten the regression line. Least squares gives a slope of
 \slopeOls{} measured kWh per predicted kWh. Huber regression, which limits the influence of large residuals
 ($\min_\beta \sum_i \rho_\delta(y_i - x_i^\top\beta)$, fitted by reweighted least squares), gives \slopeHub, and median
 regression \slopeMed{} (Figure~\ref{fig:gap}b). Outliers are not the reason. The turning point came when I added flat surface: the DPE's slope fell
 to \slopeSurfHub. Surface alone explains $R^2=\rsqSurf$ of measured use, the DPE prediction \rsqPred. The DPE predicts use per home mostly
 because large flats use more. From here on I look at heating, the part that insulation should change.
 
-\textbf{A noisy average.} A building's prediction $\bar x_b$ is the mean of the $n_b$ flats that have a DPE, not of all
+\textbf{A noisy average:} A building's prediction $\bar x_b$ is the mean of the $n_b$ flats that have a DPE, not of all
 $N_b$ homes. This is an errors-in-variables problem, and it biases the slope towards zero:
 \begin{equation}
 \bar x_b = \xi_b + u_b,\qquad \operatorname{Var}(u_b) = \Bigl(1-\frac{n_b}{N_b}\Bigr)\frac{S_b}{n_b},\qquad
@@ -172,7 +172,7 @@ mild years. \emph{Corrected} removes the bias from noisy DPE averages. Bars are 
 \end{minipage}
 \end{figure}
 
-\textbf{A hidden group.} The low slope could be an average of buildings where the DPE works and buildings where it does not.
+\textbf{A hidden group:} The low slope could be an average of buildings where the DPE works and buildings where it does not.
 My first Gaussian mixture on predicted and measured use found three groups, but they differed in age and size, and none looked empty. H3 fails.
 That model also asked the wrong question, since it grouped buildings by level and not by how measured use responds to the prediction. I replaced
 it with a mixture of regressions,
@@ -185,7 +185,7 @@ is $K=\mrcK$, and both groups have the same low heating slope: \mrcOneBeta{} (\m
 \mrcTwoBeta{} (\mrcTwoShare). They differ in size and noise. I find no stable group in which the DPE works.
 
 \subsection{Heating does not rise with the label}
-\textbf{Measuring heating.} The meter does not show heating separately, but heating is the part of use that reacts to cold winters.
+\textbf{Measuring heating:} The meter does not show heating separately, but heating is the part of use that reacts to cold winters.
 I therefore model use per home $y_{bt}$ of building $b$ in year $t$ as
 \begin{equation}
 y_{bt} = \alpha_{b,p(t)} + \gamma_t + \theta_{\ell(b)}\, s_b\, h_t + \varepsilon_{bt},
@@ -195,14 +195,14 @@ $\alpha_{b,p(t)}$ gives each building its own level before and after 2022, and $
 $\theta_\ell$ is then the weather-driven use per \sqm{} in a normal winter, corrected for noise as in Equation~1. It is identified by comparing how
 strongly homes of different size react to the same winter.
 
-\textbf{The first version was wrong.} My planned model had one dummy for the energy crisis of 2022--23. It suggested that \auPlanned{} of a
+\textbf{The first version was wrong:} My planned model had one dummy for the energy crisis of 2022--23. It suggested that \auPlanned{} of a
 difference in predicted heating appears in the meter. Year effects lowered this to \thetaNaive, but the comparison between buildings
 pointed to a much lower value. The reason was the energy crisis: use fell by about a tenth after 2022, exactly when
 winters were milder. In kWh, the drop was largest in buildings with high predicted heating, so the model mistook it for a reaction to mild weather. A separate level per building before and after 2022
 gives \thetaAll, and \tmeCorr{} after the noise correction. With flat surface in the model, it falls to about 0
 (Figure~\ref{fig:marginal}).
 
-\textbf{Result.} From C to G, the DPE predicts that heating per \sqm{} rises from \scPredC{} to \scPredG{} kWh, a factor of
+\textbf{Result:} From C to G, the DPE predicts that heating per \sqm{} rises from \scPredC{} to \scPredG{} kWh, a factor of
 \auPredRatio. The weather-driven use in the meters is \scRespC{} kWh in C and \scRespG{} kWh in G, with no sign of a rise in between
 (Figure~\ref{fig:label}a). I summarise this as the slope of the measured values on the predicted ones, where 1 means that heating
 rises as predicted. It is \auYrSlope{} (95\% CI \auYrSlopelo{} to \auYrSlopehi, with the year as the unit of observation). \textbf{The rise that
@@ -218,7 +218,7 @@ without 2021. The slopes in the legend compare measured with predicted values, a
 \label{fig:label}
 \end{figure}
 
-\textbf{What stays open.} The \emph{level} of heating is not reliable. Weather varies only from year to year, and
+\textbf{What stays open:} The \emph{level} of heating is not reliable. Weather varies only from year to year, and
 2020 and 2021 carry \auCovidVar{} of the variation I can use. The average is \scIntSurf{} kWh per \sqm{} with all years, but \auRespNoTwenty{}
 without 2020 and \auRespNoTwentyOne{} without 2021 (Figure~\ref{fig:label}b). The missing rise is more stable: in every set of years I tried, the slope is at most \auSlopeWorst{} and the upper end of its
 95\% interval stays below 0.5. My estimate puts heating at roughly a quarter of electricity use, and Enedis
@@ -226,18 +226,18 @@ load data at \auEnLo{} to \auEnHi. The DPE implies about half. I read these shar
 
 \section{Limits}
 \begin{itemize}
-\item \textbf{Few winters.} I repeated the model in \frDeps{} French departments (\frPanel{} buildings). The north looks like
+\item \textbf{Few winters:} I repeated the model in \frDeps{} French departments (\frPanel{} buildings). The north looks like
 Paris, but the west reacts less to cold than the warmer Mediterranean, which heating alone cannot explain. The estimates there also depend on
 2020 and 2021, two years shaped by COVID. More buildings do not replace more winters; monthly data would.
-\item \textbf{Zero is too strong.} At a fixed size, \auBetween{} of a predicted difference still appears between
+\item \textbf{Zero is too strong:} At a fixed size, \auBetween{} of a predicted difference still appears between
 buildings (95\% CI \auBetweenlo{} to \auBetweenhi), and over time it is \auIntNoTwenty{} without 2020. The label carries some information, but far less than it claims.
-\item \textbf{Buildings, not households.} I compare averages of buildings. The results do not say how one family behaves, or
+\item \textbf{Buildings, not households:} I compare averages of buildings. The results do not say how one family behaves, or
 what happens when one building is renovated. Flats also gain heat from their neighbours, which the calculation captures only roughly.
-\item \textbf{Selection.} DPEs exist for flats sold or let since 2021. Compared with all electric flats in Paris, my sample has better labels and fewer
+\item \textbf{Selection:} DPEs exist for flats sold or let since 2021. Compared with all electric flats in Paris, my sample has better labels and fewer
 buildings from before 1948, and addresses with fewer than ten homes are missing.
-\item \textbf{Measured data.} Enedis does not say whether the address data are corrected for weather. I assume they are not. A
+\item \textbf{Measured data:} Enedis does not say whether the address data are corrected for weather. I assume they are not. A
 correction would hide part of the heating.
-\item \textbf{Choices made after seeing results.} This applies to 12 of my 17 main modelling choices.
+\item \textbf{Choices made after seeing results:} This applies to 12 of my 17 main modelling choices.
 Appendix~\ref{app:choices} shows how the central estimates moved.
 \end{itemize}
 
@@ -252,7 +252,7 @@ high for this type of building, and subsidies would be better based on metered d
 buildings before and after a renovation, because it would answer the two questions this project leaves open: how much heating there is, and
 what a better label changes.
 
-\smallskip\noindent\textbf{Code.} Data pipeline, all results and figures: \url{https://github.com/JakobBullinger/dpe-prebound-paris}.
+\smallskip\noindent\textbf{Code:} Data pipeline, all results and figures: \url{https://github.com/JakobBullinger/dpe-prebound-paris}.
 
 \begin{thebibliography}{9}\small
 \setlength{\itemsep}{0pt}

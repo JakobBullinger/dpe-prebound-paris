@@ -4,15 +4,15 @@ Advanced Machine Learning (DSBA M2, CentraleSupélec), individual project.
 
 ## 1. Research question
 
-**Main question.** Does the *prebound effect* (homes with bad energy labels use far less energy than their label predicts)
+**Main question:** Does the *prebound effect* (homes with bad energy labels use far less energy than their label predicts)
 also hold in **electrically heated apartment buildings in Paris**, measured directly in **kWh** (Enedis meters)
 rather than inferred from bank spending?
 
-**Why it matters.** Since July 2021 the DPE is calculation-only (3CL) and drives policy: F/G flats are being banned
+**Why it matters:** Since July 2021 the DPE is calculation-only (3CL) and drives policy: F/G flats are being banned
 from the rental market, and renovation subsidies are sized on DPE savings. If real use does not follow the label,
 renovation savings and rental-ban impacts are overstated.
 
-**Positioning (prior work).**
+**Positioning (prior work):**
 - Sunikka-Blank & Galvin (2012), ~3,400 German homes: on average 30% below the calculated demand; the gap grows with
   the rating (17% at 150, 40% at 300, 60% at 500 kWh/m²a); rebound (above the calculation) for very efficient homes.
 - CAE Focus n°103 (Astier, Fack, Salem et al., Jan 2024): 178,110 Crédit Mutuel households × post-2021 DPEs. The DPE predicts
@@ -26,15 +26,15 @@ renovation savings and rental-ban impacts are overstated.
 
 ## 2. Hypotheses (written before the analysis)
 
-- **H1 (prebound).** The ratio measured/predicted (final energy) falls with the label from C to G; in a regression of
+- **H1 (prebound):** The ratio measured/predicted (final energy) falls with the label from C to G; in a regression of
   measured on predicted consumption, the slope is clearly < 1.
-- **H2 (rebound / baseline).** For good labels the measured use exceeds the prediction, partly because Enedis also counts
+- **H2 (rebound / baseline):** For good labels the measured use exceeds the prediction, partly because Enedis also counts
   appliances and cooking (not in the DPE's 5 uses). After subtracting a plausible baseline, does a prebound remain?
-- **H3 (heterogeneity).** The buildings are not one population: a mixture model will separate "normal" buildings from
+- **H3 (heterogeneity):** The buildings are not one population: a mixture model will separate "normal" buildings from
   low-occupancy/vacant and over-consuming groups, and the prebound is partly a vacancy effect.
-- **H4 (what the label misses).** A boosting model on DPE building features predicts measured kWh better than the DPE's
+- **H4 (what the label misses):** A boosting model on DPE building features predicts measured kWh better than the DPE's
   own prediction; SHAP shows which features the DPE mis-weights (flat size, construction period, insulation, arrondissement).
-- **H5 (optional).** Label bunching at the E/F and F/G thresholds is small in Paris electric flats (the feasibility check
+- **H5 (optional):** Label bunching at the E/F and F/G thresholds is small in Paris electric flats (the feasibility check
   suggests this). One figure, reported honestly even if null.
 
 ## 3. Data
@@ -53,22 +53,22 @@ measured flat at ~3,000 kWh/home from D to G; Spearman 0.50.
 
 ## 4. Analysis pipeline
 
-1. **Data and join quality.** Rebuild the join from the feasibility scripts for all Enedis years. Report the match rate,
+1. **Data and join quality:** Rebuild the join from the feasibility scripts for all Enedis years. Report the match rate,
    the filters, and how the matched sample differs from all Paris DPEs (selection bias). *Decision point: filter thresholds.*
-2. **Descriptive prebound.** Ratio by label, measured vs predicted scatter, comparison with the German curve and CAE numbers.
-3. **Robust regression.** measured ~ predicted (+ covariates), OLS vs Huber/IRLS vs
+2. **Descriptive prebound:** Ratio by label, measured vs predicted scatter, comparison with the German curve and CAE numbers.
+3. **Robust regression:** measured ~ predicted (+ covariates), OLS vs Huber/IRLS vs
    quantile (median) regression. Show how vacancy/second-home outliers pull OLS. The intercept is the appliance baseline.
    Sensitivity to an external baseline of 1.5–2.5 MWh/home.
-4. **Mixture model.** A GMM on (log ratio, log measured per home)
+4. **Mixture model:** A GMM on (log ratio, log measured per home)
    or on the robust-regression residuals; number of components by BIC + stability across seeds. Interpret the components
    (vacancy? under-heating? over-consumers?). Map where they are.
-5. **Boosting.** LightGBM/XGBoost predicting measured kWh/home from DPE
+5. **Boosting:** LightGBM/XGBoost predicting measured kWh/home from DPE
    features, **spatially grouped CV by arrondissement/IRIS**, Optuna tuning.
    Compare with the DPE prediction alone (MAE, Spearman). SHAP for what the label misses.
-6. **(Optional) Robustness.** Other years (2022–23 energy-crisis winter, "sobriété"), coverage ≥30%, 100% electric only,
+6. **(Optional) Robustness:** Other years (2022–23 energy-crisis winter, "sobriété"), coverage ≥30%, 100% electric only,
    baseline assumptions.
-7. **(Optional) Bunching.** Score histogram around the thresholds, excess mass just below.
-8. **Visuals.** Arrondissement/IRIS maps of measured/predicted and of mixture components; optional Streamlit
+7. **(Optional) Bunching:** Score histogram around the thresholds, excess mass just below.
+8. **Visuals:** Arrondissement/IRIS maps of measured/predicted and of mixture components; optional Streamlit
    "check a building" page (address → label vs what similar buildings use).
 
 ## 5. Likely critical-analysis points

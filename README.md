@@ -4,11 +4,11 @@
 
 Individual project, Advanced Machine Learning (DSBA M2, CentraleSupélec)
 
-**Question.** The French energy label (DPE) decides which flats may still be rented out and how renovation subsidies are
+**Question:** The French energy label (DPE) decides which flats may still be rented out and how renovation subsidies are
 sized. Does the heating it predicts actually happen? I compared the labels of 10,571 electrically heated apartment
 buildings in Paris with their electricity meters (2018–2025) and the weather.
 
-**Answer.** Not in the way the label suggests. From label C to G, the DPE predicts 2.8 times more heating per m². The meters show
+**Answer:** Not in the way the label suggests. From label C to G, the DPE predicts 2.8 times more heating per m². The meters show
 no sign of such a rise.
 
 <p align="center"><img src="figures/v3_size_by_label.png" width="500" alt="Predicted heating per m² rises from 58 (C) to 164 kWh (G); measured weather-driven use stays between 24 and 32 kWh in every label"></p>
@@ -20,7 +20,7 @@ no sign of such a rise.
 | **Why does the prediction fail?** | Not because of outliers, noisy DPE averages or a hidden group of buildings. The response to cold winters follows floor area. |
 | **What stays open?** | The level of heating. Roughly 27 kWh/m² per normal winter, but 60 without 2020 and −6 without 2021. |
 
-**Methods.** Robust regression, measurement-error correction (method of moments, own EM), mixture of regressions (own EM), panel
+**Methods:** Robust regression, measurement-error correction (method of moments, own EM), mixture of regressions (own EM), panel
 model with weather, LightGBM with spatial cross-validation, SHAP, conformal intervals. The hypotheses, written before the analysis,
 are in the [research plan](docs/RESEARCH_PLAN.md). The [specification table](docs/spec_table.md) shows how the central estimates
 moved. Every number comes from [`results/results.json`](results/results.json), which the code writes.
