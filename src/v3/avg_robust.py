@@ -8,8 +8,9 @@ route, the heating share of metered electricity (and the implied average realisa
      of years (Delta mean log kWh / Delta log DJU within buildings), pre-crisis and within the post-crisis periods.
      Shows which contrast drives the estimate.
   2. Surface route (R1/R1b): the weather response per m2 (gamma, kWh/m2 per normal winter) is identified BETWEEN
-     buildings relative to the common year effects, so a year-specific shock (2020 lockdown) cannot drive it. Heating
-     = gamma * surface. It misses any heating component common to all buildings (absorbed by the year effects), so
+     buildings relative to the common year effects. That removes year shocks common to all buildings, not shocks that
+     scale with flat size: leaving out 2020 or 2021 moves it far beyond its CI (light bar in the figure; numbers in
+     src/v3/audit_checks.py). Heating = gamma * surface. It misses any heating component common to all buildings (absorbed by the year effects), so
      it is a lower bound under proportionality to surface.
   3. External: Enedis' own thermosensitive share by IRIS (residential, from daily load curves). Mixing model across
      IRIS, weighted by number of sites: mean per home = (1 - r) m0 + r m1, r = share of homes with electric heating
@@ -32,6 +33,7 @@ from src.config import RAW, RESULTS, SEED
 from src.plotstyle import OKABE_ITO, plt, save
 from src.v2 import measerr as me
 from src.v2.thermo import LABELS, add_weather, fe_fit, load_panel
+from src.v3.size_check import floor_area_by_year_set, prepare, single_year_out
 
 ENEDIS_CSV = RAW / "enedis_iris_thermo" / "paris_residential_2011_2025.csv"
 PRE = [2018, 2019, 2020, 2021]
@@ -146,7 +148,11 @@ def main() -> None:
     en.to_csv(RESULTS / "avg_robust_enedis.csv", index=False)
     print(en.round(3).to_string(index=False))
 
-    fig(el, pr, surf_rows["all"], en, r["thermo"]["crisis"])
+    # figure only: the floor-area route with one year left out (stored by src/v3/audit_checks.py)
+    pan, O4, _ = prepare(r)
+    yo = floor_area_by_year_set(pan, O4, single_year_out(sorted(pan.year.unique())))
+    yo_share = (yo.heat_coef * b.heat.sum() + yo.surface_coef * b.surface.sum()) / b.use.sum()
+    fig(el, pr, surf_rows["all"], en, (yo_share.min(), yo_share.max()))
     loo = el[el.spec.str.startswith("without") & ~el.spec.str.contains("trend")]
     ide, pid = el[el.identified], pr[pr.identified]
     results_io.update("avg_robust", {
@@ -171,7 +177,8 @@ def main() -> None:
     })
 
 
-def fig(el, pr, surf, en, crisis) -> None:
+def fig(el, pr, surf, en, year_out) -> None:
+    """year_out: (min, max) of the floor-area route's heating share when one single year is left out."""
     f, (a1, a2) = plt.subplots(1, 2, figsize=(6.8, 2.9), gridspec_kw={"width_ratios": [1, 1.2]})
     # left: elasticity from each pair of years with a real weather contrast (what drives the 4-year estimate)
     p = pr[pr.identified].reset_index(drop=True)
@@ -193,8 +200,9 @@ def fig(el, pr, surf, en, crisis) -> None:
     ide = el[el.identified]
     a2.plot([0, 0], [ide.heating_share.min(), ide.heating_share.max()], color=OKABE_ITO["blue"], lw=7, alpha=0.45,
             solid_capstyle="butt")
-    a2.plot(1.3, surf["heating_share"], "o", color=OKABE_ITO["vermillion"], ms=4)
-    a2.plot([1.3, 1.3], surf["heating_share_ci"], color=OKABE_ITO["vermillion"], lw=1.4)
+    a2.plot([1.45, 1.45], year_out, color=OKABE_ITO["vermillion"], lw=7, alpha=0.35, solid_capstyle="butt")
+    a2.plot(1.15, surf["heating_share"], "o", color=OKABE_ITO["vermillion"], ms=4)
+    a2.plot([1.15, 1.15], surf["heating_share_ci"], color=OKABE_ITO["vermillion"], lw=1.4)
     x0 = 2.7
     for j, row in en.reset_index(drop=True).iterrows():
         c = OKABE_ITO["green"] if row.year in PRE else OKABE_ITO["grey"]
@@ -202,12 +210,13 @@ def fig(el, pr, surf, en, crisis) -> None:
         a2.plot(x, row.share_elec, "s", color=c, ms=3)
         a2.plot(x, row.share_elec_heating_only, "s", mfc="white", mec=c, ms=3)
     a2.set_xticks([0, 1.3, x0 + 0.3 * (len(en) - 1) / 2],
-                  ["This study:\nelasticity\n(range)", "This study:\nfloor area\n(95% CI)",
+                  ["This study:\nelasticity\n(range)", "This study:\nfloor area\n(line: CI; bar:\n1 year left out)",
                    f"Enedis load curves, electrically\nheated homes {en.year.min()}–{en.year.max()}\n"
                    "(open: minus non-heating part)"], fontsize=6)
     a2.axhline(0.66, color="black", lw=0.8, ls=":")
-    a2.text(-0.4, 0.67, "DPE: heating = 66% of predicted use", fontsize=6, va="bottom")
-    a2.set_ylim(0, 0.8)
+    a2.axhline(0, color="black", lw=0.5)
+    a2.text(-0.4, 0.67, "DPE: heating = 66% of its five uses (no appliances)", fontsize=6, va="bottom")
+    a2.set_ylim(-0.1, 0.8)
     a2.set_xlim(-0.6, x0 + 0.3 * len(en))
     a2.set_ylabel("Heating share of metered electricity")
     a2.set_title("Three routes (Enedis: green = pre-crisis)", loc="left")

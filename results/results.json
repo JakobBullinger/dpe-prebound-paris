@@ -33,6 +33,547 @@
       45
     ]
   },
+  "audit_checks": {
+    "address_change": [
+      {
+        "corrected": false,
+        "intensity_ci_hi": 0.043447,
+        "intensity_ci_lo": -0.080765,
+        "intensity_realisation": -0.01888,
+        "n_buildings": 9742,
+        "response_ci_hi": 29.54301,
+        "response_ci_lo": 17.681964,
+        "response_per_m2": 23.85083,
+        "sample": "all panel buildings"
+      },
+      {
+        "corrected": true,
+        "intensity_ci_hi": 0.065769,
+        "intensity_ci_lo": -0.078014,
+        "intensity_realisation": -0.00482,
+        "n_buildings": 9742,
+        "response_ci_hi": 33.475362,
+        "response_ci_lo": 19.427843,
+        "response_per_m2": 26.832065,
+        "sample": "all panel buildings"
+      },
+      {
+        "corrected": false,
+        "intensity_ci_hi": 0.070028,
+        "intensity_ci_lo": -0.126926,
+        "intensity_realisation": -0.026945,
+        "n_buildings": 3760,
+        "response_ci_hi": 33.901668,
+        "response_ci_lo": 15.73451,
+        "response_per_m2": 24.619975,
+        "sample": "same number of homes 2018-2021"
+      },
+      {
+        "corrected": true,
+        "intensity_ci_hi": 0.104562,
+        "intensity_ci_lo": -0.127064,
+        "intensity_realisation": -0.009595,
+        "n_buildings": 3760,
+        "response_ci_hi": 39.158407,
+        "response_ci_lo": 17.317105,
+        "response_per_m2": 28.127265,
+        "sample": "same number of homes 2018-2021"
+      }
+    ],
+    "boosting_baselines": {
+      "a_dpe_calibrated": {
+        "b_building_better_by": 0.351478,
+        "mae_kwh": 879.874707,
+        "mae_sd": 45.764376,
+        "r2": 0.192198
+      },
+      "b_building": {
+        "b_building_better_by": 0.0,
+        "mae_kwh": 570.617697,
+        "mae_sd": 28.801281,
+        "r2": 0.645219
+      },
+      "dpe_total_and_surface": {
+        "b_building_better_by": 0.105896,
+        "mae_kwh": 638.200593,
+        "mae_sd": 27.755073,
+        "r2": 0.550671
+      },
+      "lgbm_building_and_dpe": {
+        "b_building_better_by": -0.029945,
+        "mae_kwh": 554.027584,
+        "mae_sd": 26.823231,
+        "r2": 0.66395
+      },
+      "lgbm_dpe_outputs": {
+        "b_building_better_by": 0.027018,
+        "mae_kwh": 586.462836,
+        "mae_sd": 22.180811,
+        "r2": 0.621633
+      },
+      "ref_surface": {
+        "b_building_better_by": 0.106426,
+        "mae_kwh": 638.579308,
+        "mae_sd": 28.575126,
+        "r2": 0.547615
+      }
+    },
+    "dpe_outputs": [
+      "pred_kwh",
+      "pred_kwh_m2",
+      "pred_heat_kwh",
+      "pred_ecs_kwh",
+      "label_median_num"
+    ],
+    "heating_share": {
+      "dpe_by_non_dpe_use_kwh": {
+        "0": {
+          "dpe_heating_share_aggregate": 0.663441,
+          "dpe_heating_share_median": 0.659443
+        },
+        "1000": {
+          "dpe_heating_share_aggregate": 0.550323,
+          "dpe_heating_share_median": 0.535767
+        },
+        "1500": {
+          "dpe_heating_share_aggregate": 0.507093,
+          "dpe_heating_share_median": 0.490891
+        },
+        "2000": {
+          "dpe_heating_share_aggregate": 0.47016,
+          "dpe_heating_share_median": 0.453297
+        }
+      },
+      "floor_area_share_normal_weather": 0.249569,
+      "floor_area_share_same_weather": 0.22839,
+      "mean_dju_rel_pre_crisis": 0.915091
+    },
+    "planned_panel_model": {
+      "crisis_dummy_2022_23": {
+        "coef": 0.56096,
+        "se": 0.011653
+      },
+      "post_2022_dummy": {
+        "coef": 0.254941,
+        "se": 0.010943
+      }
+    },
+    "post_hoc": true,
+    "single_year_out_range": {
+      "heating_share": [
+        -0.0478,
+        0.535676
+      ],
+      "intensity_realisation": [
+        -0.069409,
+        0.190741
+      ],
+      "response_per_m2": [
+        -5.791531,
+        60.272661
+      ]
+    },
+    "split_half": {
+      "by_label": {
+        "C": {
+          "all_flats": 0.98766,
+          "n_buildings_mean": 2841.55,
+          "other_half": 0.907623,
+          "other_half_sd_splits": 0.006014,
+          "same_half": 0.965672
+        },
+        "D": {
+          "all_flats": 0.725904,
+          "n_buildings_mean": 3671.35,
+          "other_half": 0.699252,
+          "other_half_sd_splits": 0.004604,
+          "same_half": 0.719933
+        },
+        "E": {
+          "all_flats": 0.621252,
+          "n_buildings_mean": 2828.1,
+          "other_half": 0.6285,
+          "other_half_sd_splits": 0.003068,
+          "same_half": 0.60797
+        },
+        "F": {
+          "all_flats": 0.558378,
+          "n_buildings_mean": 669.15,
+          "other_half": 0.608313,
+          "other_half_sd_splits": 0.005069,
+          "same_half": 0.544002
+        },
+        "G": {
+          "all_flats": 0.528126,
+          "n_buildings_mean": 463.45,
+          "other_half": 0.607297,
+          "other_half_sd_splits": 0.008556,
+          "same_half": 0.496726
+        }
+      },
+      "drop_C_to_G": {
+        "all_flats": 0.459534,
+        "other_half": 0.300326,
+        "same_half": 0.468946
+      },
+      "n_splits": 20,
+      "share_of_same_half_drop_that_is_mechanical": 0.359572
+    },
+    "weather_variance_share_by_year": {
+      "2018": 0.004241,
+      "2019": 0.000247,
+      "2020": 0.491204,
+      "2021": 0.384431,
+      "2022": 0.030933,
+      "2023": 0.028143,
+      "2024": 0.020211,
+      "2025": 0.04059
+    },
+    "year_drops": {
+      "2018-2021 only": {
+        "heating_share": 0.276087,
+        "intensity_ci_hi": 0.034963,
+        "intensity_ci_lo": -0.118852,
+        "intensity_realisation": -0.038731,
+        "response_ci_hi": 36.335427,
+        "response_ci_lo": 21.556875,
+        "response_per_m2": 29.160999,
+        "route_heat_ci_hi": 0.049495,
+        "route_heat_ci_lo": -0.11453,
+        "route_heat_coef": -0.0297,
+        "route_surface_ci_hi": 38.211696,
+        "route_surface_ci_lo": 26.265969,
+        "route_surface_coef": 32.880596
+      },
+      "2022-2025 only": {
+        "heating_share": 0.023235,
+        "intensity_ci_hi": 0.454208,
+        "intensity_ci_lo": 0.06656,
+        "intensity_realisation": 0.270915,
+        "response_ci_hi": 27.503713,
+        "response_ci_lo": -12.196612,
+        "response_per_m2": 7.580118,
+        "route_heat_ci_hi": 0.413754,
+        "route_heat_ci_lo": 0.036298,
+        "route_heat_coef": 0.23283,
+        "route_surface_ci_hi": -7.051222,
+        "route_surface_ci_lo": -32.223648,
+        "route_surface_coef": -19.537182
+      },
+      "all years": {
+        "heating_share": 0.249251,
+        "intensity_ci_hi": 0.065769,
+        "intensity_ci_lo": -0.078014,
+        "intensity_realisation": -0.00482,
+        "response_ci_hi": 33.475362,
+        "response_ci_lo": 19.427843,
+        "response_per_m2": 26.832065,
+        "route_heat_ci_hi": 0.077035,
+        "route_heat_ci_lo": -0.077178,
+        "route_heat_coef": -0.000365,
+        "route_surface_ci_hi": 32.3103,
+        "route_surface_ci_lo": 21.278902,
+        "route_surface_coef": 27.177825
+      },
+      "without 2018": {
+        "heating_share": 0.258368,
+        "intensity_ci_hi": 0.072507,
+        "intensity_ci_lo": -0.069234,
+        "intensity_realisation": -0.000105,
+        "response_ci_hi": 34.327063,
+        "response_ci_lo": 20.780038,
+        "response_per_m2": 27.898429,
+        "route_heat_ci_hi": 0.077258,
+        "route_heat_ci_lo": -0.067818,
+        "route_heat_coef": 0.003873,
+        "route_surface_ci_hi": 32.903618,
+        "route_surface_ci_lo": 22.116209,
+        "route_surface_coef": 27.769004
+      },
+      "without 2019": {
+        "heating_share": 0.252998,
+        "intensity_ci_hi": 0.067776,
+        "intensity_ci_lo": -0.075479,
+        "intensity_realisation": -0.002271,
+        "response_ci_hi": 34.260727,
+        "response_ci_lo": 20.410872,
+        "response_per_m2": 27.247052,
+        "route_heat_ci_hi": 0.078668,
+        "route_heat_ci_lo": -0.073705,
+        "route_heat_coef": 0.002475,
+        "route_surface_ci_hi": 32.480763,
+        "route_surface_ci_lo": 21.538725,
+        "route_surface_coef": 27.316646
+      },
+      "without 2020": {
+        "heating_share": 0.535676,
+        "intensity_ci_hi": 0.299862,
+        "intensity_ci_lo": 0.078221,
+        "intensity_realisation": 0.190741,
+        "response_ci_hi": 71.254286,
+        "response_ci_lo": 48.962877,
+        "response_per_m2": 60.272661,
+        "route_heat_ci_hi": 0.304927,
+        "route_heat_ci_lo": 0.069038,
+        "route_heat_coef": 0.18911,
+        "route_surface_ci_hi": 48.239643,
+        "route_surface_ci_lo": 33.103035,
+        "route_surface_coef": 40.411117
+      },
+      "without 2020 and 2021": {
+        "heating_share": 0.032509,
+        "intensity_ci_hi": 0.463632,
+        "intensity_ci_lo": 0.055812,
+        "intensity_realisation": 0.26902,
+        "response_ci_hi": 26.521284,
+        "response_ci_lo": -12.567438,
+        "response_per_m2": 8.143556,
+        "route_heat_ci_hi": 0.434961,
+        "route_heat_ci_lo": 0.036263,
+        "route_heat_coef": 0.237726,
+        "route_surface_ci_hi": -5.697194,
+        "route_surface_ci_lo": -32.020931,
+        "route_surface_coef": -18.991215
+      },
+      "without 2021": {
+        "heating_share": -0.0478,
+        "intensity_ci_hi": 0.056738,
+        "intensity_ci_lo": -0.192002,
+        "intensity_realisation": -0.069409,
+        "response_ci_hi": 5.741458,
+        "response_ci_lo": -18.328701,
+        "response_per_m2": -5.791531,
+        "route_heat_ci_hi": 0.059228,
+        "route_heat_ci_lo": -0.196126,
+        "route_heat_coef": -0.070848,
+        "route_surface_ci_hi": 10.18475,
+        "route_surface_ci_lo": -7.500766,
+        "route_surface_coef": 1.509546
+      },
+      "without 2022": {
+        "heating_share": 0.26805,
+        "intensity_ci_hi": 0.047004,
+        "intensity_ci_lo": -0.097829,
+        "intensity_realisation": -0.022497,
+        "response_ci_hi": 35.348125,
+        "response_ci_lo": 21.07169,
+        "response_per_m2": 28.574893,
+        "route_heat_ci_hi": 0.059736,
+        "route_heat_ci_lo": -0.094545,
+        "route_heat_coef": -0.015763,
+        "route_surface_ci_hi": 35.703448,
+        "route_surface_ci_lo": 24.420955,
+        "route_surface_coef": 30.684461
+      },
+      "without 2023": {
+        "heating_share": 0.24531,
+        "intensity_ci_hi": 0.063152,
+        "intensity_ci_lo": -0.08393,
+        "intensity_realisation": -0.008752,
+        "response_ci_hi": 33.303726,
+        "response_ci_lo": 18.903809,
+        "response_per_m2": 26.32367,
+        "route_heat_ci_hi": 0.075237,
+        "route_heat_ci_lo": -0.085934,
+        "route_heat_coef": -0.00359,
+        "route_surface_ci_hi": 32.239963,
+        "route_surface_ci_lo": 20.950484,
+        "route_surface_coef": 27.054348
+      },
+      "without 2024": {
+        "heating_share": 0.251291,
+        "intensity_ci_hi": 0.062839,
+        "intensity_ci_lo": -0.082804,
+        "intensity_realisation": -0.008003,
+        "response_ci_hi": 33.60709,
+        "response_ci_lo": 19.467865,
+        "response_per_m2": 26.884042,
+        "route_heat_ci_hi": 0.074239,
+        "route_heat_ci_lo": -0.081291,
+        "route_heat_coef": -0.001191,
+        "route_surface_ci_hi": 32.560395,
+        "route_surface_ci_lo": 21.389473,
+        "route_surface_coef": 27.478308
+      },
+      "without 2025": {
+        "heating_share": 0.265468,
+        "intensity_ci_hi": 0.048146,
+        "intensity_ci_lo": -0.09764,
+        "intensity_realisation": -0.022528,
+        "response_ci_hi": 35.271856,
+        "response_ci_lo": 21.124058,
+        "response_per_m2": 28.400323,
+        "route_heat_ci_hi": 0.062548,
+        "route_heat_ci_lo": -0.099527,
+        "route_heat_coef": -0.017591,
+        "route_surface_ci_hi": 35.73427,
+        "route_surface_ci_lo": 24.32161,
+        "route_surface_coef": 30.576515
+      }
+    },
+    "year_level": {
+      "all years": {
+        "response per m2": {
+          "ci_hi": 56.376102,
+          "ci_lo": -9.215063,
+          "df": 5,
+          "p": 0.123821,
+          "se_year": 12.758039,
+          "slope": 23.58052
+        },
+        "slope of the label responses on predicted": {
+          "ci_hi": 0.111806,
+          "ci_lo": -0.128542,
+          "df": 5,
+          "p": 0.864972,
+          "se_year": 0.04675,
+          "slope": -0.008368
+        },
+        "surface x centred intensity": {
+          "ci_hi": 0.128257,
+          "ci_lo": -0.159937,
+          "df": 5,
+          "p": 0.788828,
+          "se_year": 0.056056,
+          "slope": -0.01584
+        },
+        "theta (heating only)": {
+          "ci_hi": 0.333509,
+          "ci_lo": -0.081836,
+          "df": 5,
+          "p": 0.18006,
+          "se_year": 0.080788,
+          "slope": 0.125836
+        }
+      },
+      "without 2020": {
+        "response per m2": {
+          "ci_hi": 99.051303,
+          "ci_lo": 1.109207,
+          "df": 4,
+          "p": 0.046899,
+          "se_year": 17.638039,
+          "slope": 50.080255
+        },
+        "slope of the label responses on predicted": {
+          "ci_hi": 0.273331,
+          "ci_lo": -0.192629,
+          "df": 4,
+          "p": 0.655733,
+          "se_year": 0.083913,
+          "slope": 0.040351
+        },
+        "surface x centred intensity": {
+          "ci_hi": 0.276984,
+          "ci_lo": -0.009979,
+          "df": 4,
+          "p": 0.061111,
+          "se_year": 0.051678,
+          "slope": 0.133503
+        },
+        "theta (heating only)": {
+          "ci_hi": 0.565841,
+          "ci_lo": 0.091737,
+          "df": 4,
+          "p": 0.018288,
+          "se_year": 0.08538,
+          "slope": 0.328789
+        }
+      },
+      "without 2021": {
+        "response per m2": {
+          "ci_hi": 13.746624,
+          "ci_lo": -21.782125,
+          "df": 4,
+          "p": 0.564108,
+          "se_year": 6.398244,
+          "slope": -4.017751
+        },
+        "slope of the label responses on predicted": {
+          "ci_hi": 0.225629,
+          "ci_lo": -0.144963,
+          "df": 4,
+          "p": 0.578222,
+          "se_year": 0.066739,
+          "slope": 0.040333
+        },
+        "surface x centred intensity": {
+          "ci_hi": 0.193516,
+          "ci_lo": -0.287996,
+          "df": 4,
+          "p": 0.614857,
+          "se_year": 0.086714,
+          "slope": -0.04724
+        },
+        "theta (heating only)": {
+          "ci_hi": 0.093848,
+          "ci_lo": -0.181981,
+          "df": 4,
+          "p": 0.425132,
+          "se_year": 0.049673,
+          "slope": -0.044066
+        }
+      }
+    },
+    "yearly_coefficients": {
+      "2018": {
+        "dju_rel": 0.923675,
+        "response per m2": 0.0,
+        "slope of the label responses on predicted": 0.0,
+        "surface x centred intensity": 0.0,
+        "theta (heating only)": 0.0
+      },
+      "2019": {
+        "dju_rel": 0.917197,
+        "response per m2": -0.290507,
+        "slope of the label responses on predicted": 0.00038,
+        "surface x centred intensity": 0.000231,
+        "theta (heating only)": -0.003552
+      },
+      "2020": {
+        "dju_rel": 0.823275,
+        "response per m2": 0.585037,
+        "slope of the label responses on predicted": 0.002774,
+        "surface x centred intensity": 0.013913,
+        "theta (heating only)": 0.007556
+      },
+      "2021": {
+        "dju_rel": 0.996407,
+        "response per m2": 5.516419,
+        "slope of the label responses on predicted": -0.00483,
+        "surface x centred intensity": 0.006325,
+        "theta (heating only)": 0.032603
+      },
+      "2022": {
+        "dju_rel": 0.844096,
+        "response per m2": 0.0,
+        "slope of the label responses on predicted": 0.0,
+        "surface x centred intensity": 0.0,
+        "theta (heating only)": 0.0
+      },
+      "2023": {
+        "dju_rel": 0.84516,
+        "response per m2": -1.263689,
+        "slope of the label responses on predicted": 0.007086,
+        "surface x centred intensity": 0.00698,
+        "theta (heating only)": -0.004597
+      },
+      "2024": {
+        "dju_rel": 0.885782,
+        "response per m2": 0.017797,
+        "slope of the label responses on predicted": 0.016417,
+        "surface x centred intensity": 0.011321,
+        "theta (heating only)": 0.003122
+      },
+      "2025": {
+        "dju_rel": 0.893555,
+        "response per m2": -0.642791,
+        "slope of the label responses on predicted": 0.013357,
+        "surface x centred intensity": 0.016435,
+        "theta (heating only)": 0.002062
+      }
+    }
+  },
   "avg_robust": {
     "dju": {
       "2018": 1996.4,

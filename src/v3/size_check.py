@@ -64,9 +64,10 @@ def fit_general(d: pd.DataFrame, regs: list[tuple[str, np.ndarray, int, np.ndarr
     return tab, X
 
 
-def main() -> None:
-    rng = np.random.default_rng(SEED)
-    r = json.loads((RESULTS / "results.json").read_text())
+def prepare(r: dict) -> tuple[pd.DataFrame, np.ndarray, pd.DataFrame]:
+    """Panel rows with the building means (heat_m, surf_m, prod_m = surface x centred intensity), the error covariance
+    per building (heat, surface, intensity, product; index = d.bidx) and the building table. Also used by avg_robust
+    (year drops in the figure) and audit_checks."""
     w = r["weather"]
     d = add_weather(load_panel(), {int(k): v for k, v in w["dju_by_year"].items()}, w["dju_normal_1991_2020"])
     d["ref"] = w["dju_normal_1991_2020"]
@@ -99,6 +100,32 @@ def main() -> None:
                         "surf_m": s, "prod_m": s * i})
     d = d.merge(add, on="key", how="inner")
     assert d.key.nunique() == r["panel"]["n_buildings_panel"]
+    return d, O4, m
+
+
+def floor_area_by_year_set(d: pd.DataFrame, O4: np.ndarray, year_sets: dict[str, list[int]]) -> pd.DataFrame:
+    """The floor-area route's model ("heat + surface, both with error") on subsets of years. Both coefficients are kept:
+    with all years the heating term is 0 and the route is surface alone, but not on every subset, so weather-driven use is
+    heat_coef x predicted heating + surface_coef x surface. Own generator: callers' random streams do not change."""
+    rows = []
+    for name, years in year_sets.items():
+        dd = d[d.year.isin(years)].reset_index(drop=True)
+        one = np.ones(len(dd), bool)
+        t, _ = fit_general(dd, [("heat", dd.heat_m.to_numpy(), 0, one), ("surface", dd.surf_m.to_numpy(), 1, one)],
+                           O4[dd.bidx.to_numpy()], np.random.default_rng(SEED))
+        rows.append({"years": name, **{f"{x.term}_{c}": getattr(x, c) for x in t.itertuples()
+                                       for c in ("coef", "ci_lo", "ci_hi")}})
+    return pd.DataFrame(rows)
+
+
+def single_year_out(years) -> dict[str, list[int]]:
+    return {f"without {y}": [x for x in years if x != y] for y in years}
+
+
+def main() -> None:
+    rng = np.random.default_rng(SEED)
+    r = json.loads((RESULTS / "results.json").read_text())
+    d, O4, m = prepare(r)
     Orow = O4[d.bidx.to_numpy()]
     one = np.ones(len(d), bool)
     H, Sf, P = d.heat_m.to_numpy(), d.surf_m.to_numpy(), d.prod_m.to_numpy()

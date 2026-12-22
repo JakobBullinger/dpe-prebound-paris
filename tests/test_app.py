@@ -103,7 +103,10 @@ def test_paris_labels_flat_in_every_single_year_out_set():
     """Paris headline: the weather response stays level across labels C-G whichever single year is left out
     (post-hoc check, src/v3/paris_year_check.py). Only the level moves with the years."""
     import json
-    rows = json.loads((ROOT / "results" / "results.json").read_text())["paris_year_check"]["rows"]
+    res = json.loads((ROOT / "results" / "results.json").read_text())
+    if "paris_year_check" not in res:
+        pytest.skip("paris_year_check is not part of run_all (README, Reproduce)")
+    rows = res["paris_year_check"]["rows"]
     single = {k: v for k, v in rows.items() if k.startswith("without 20") and " and " not in k}
     assert len(single) == 8
     for k, v in single.items():

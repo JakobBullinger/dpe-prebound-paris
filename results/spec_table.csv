@@ -1,17 +1,23 @@
 quantity,step,specification,estimate,trigger,reason,vs other route
-Marginal realisation over time (panel θ),0,"V2 plan: building FE + year FE, all 8 years",0.25,pre-specified,,
-Marginal realisation over time (panel θ),1,building × period FE (crisis-robust),"0.10 [0.05, 0.16]",after seeing a result,disagreement with the cross-section (0.06); the crisis cut scaled with the level and coincided with mild years,towards
-Marginal realisation over time (panel θ),2,+ measurement-error correction (FPC),"0.15 [0.09, 0.21]",planned,the panel regressor uses the same noisy building mean,away
-Marginal realisation over time (panel θ),3,+ surface × DJU (size held fixed),"-0.00 [-0.07, 0.07]",after seeing a result,"the corrected panel (0.15) exceeded the cross-section (0.10); the cross-section controls for size-related uses, the panel did not",away
+Marginal realisation over time (panel θ),0,V2 plan (TASKS.md): building FE + crisis dummy (2022–23),"0.56 [0.54, 0.58]",pre-specified,,
+Marginal realisation over time (panel θ),1,"year FE instead of the crisis dummy, all 8 years",0.25,after seeing a result (V0/V1),"use stayed low after 2023, and weather and crisis moved together",towards
+Marginal realisation over time (panel θ),2,building × period FE (crisis-robust),"0.10 [0.05, 0.16]",after seeing a result,disagreement with the cross-section (0.06); the crisis cut scaled with the level and coincided with mild years,towards
+Marginal realisation over time (panel θ),3,+ measurement-error correction (FPC),"0.15 [0.09, 0.21]",planned,the panel regressor uses the same noisy building mean,away
+Marginal realisation over time (panel θ),4,+ surface × DJU (size held fixed),"-0.00 [-0.07, 0.07]",after seeing a result,"the corrected panel (0.15) exceeded the cross-section (0.10); the cross-section controls for size-related uses, the panel did not",away
+Weather response per m² and realisation of the DPE intensity given size (panel),1,"R1b: surface × DJU + surface × centred intensity × DJU, all 8 years","27 [19, 33] kWh/m²; intensity -0.00 [-0.09, 0.07]",after seeing a result,"R1: with surface × DJU, θ went to 0",n/a
+Weather response per m² and realisation of the DPE intensity given size (panel),check,without 2020,"60 [49, 71] kWh/m²; intensity 0.19 [0.08, 0.30]",post-hoc check,2020 and 2021 carry 88% of the weather variance within the two periods,n/a
+Weather response per m² and realisation of the DPE intensity given size (panel),check,without 2021,"-6 [-18, 6] kWh/m²; intensity -0.07 [-0.19, 0.06]",post-hoc check,as above,n/a
+Weather response per m² and realisation of the DPE intensity given size (panel),check,2022–2025 only,"8 [-12, 28] kWh/m²; intensity 0.27 [0.07, 0.45]",post-hoc check,as above,n/a
 Marginal realisation between buildings,0,"V3: end-use EIV, no finite-population correction","0.06 [0.03, 0.09]",pre-specified,,
 Marginal realisation between buildings,1,V6: + dedup + finite-population correction (main V6 spec),"0.03 [0.01, 0.06]",planned (V6 design fixed before results),flats are drawn from a finite building (median coverage 52%),away
 Marginal realisation between buildings,2,+ construction-period controls,"0.10 [0.06, 0.12]",after seeing a result,the coverage diagnostic failed; low-coverage buildings are a different stock,towards
-Average realisation of predicted heating,0,"V2: weather elasticity, 4 pre-crisis years",34% (without 2020: 52%),pre-specified,,
-Average realisation of predicted heating,1,R2: all identified elasticity specs,24%–52%,planned,4 annual city-wide points; 2020 = mild + lockdown,n/a
-Average realisation of predicted heating,2,"R2: floor-area route (27 kWh/m², between buildings)","29% [22%, 34%]",after seeing a result,R1 size finding; immune to year-specific shocks,n/a
-Heating share of metered electricity,0,"V2: weather elasticity, 4 pre-crisis years",25%–39%,pre-specified,,
-Heating share of metered electricity,1,R2: floor-area route,"25% [20%, 30%]",after seeing a result,as above,n/a
-Heating share of metered electricity,2,"R2: Enedis load curves, electrically heated homes (heating only)",28%–40%,planned,"external check, independent data",n/a
+Average realisation of predicted heating,1,"V2: weather elasticity, 4 pre-crisis years",34% (without 2020: 52%),after seeing a result,θ only gives the marginal share; pre-crisis years because the crisis coincided with mild years,n/a
+Average realisation of predicted heating,2,R2: all identified elasticity specs,24%–52%,planned,4 annual city-wide points; 2020 = mild + lockdown,n/a
+Average realisation of predicted heating,3,"R2: floor-area route (27 kWh/m², between buildings)","29% [22%, 34%]",after seeing a result,R1 size finding,n/a
+Heating share of metered electricity,1,"V2: weather elasticity, 4 pre-crisis years",25%–39%,after seeing a result,as above,n/a
+Heating share of metered electricity,2,R2: floor-area route,"25% [20%, 30%]",after seeing a result,R1 size finding,n/a
+Heating share of metered electricity,check,"floor-area route, one single year left out (range)",-5% to 54%,post-hoc check,"lowest without 2021, highest without 2020",n/a
+Heating share of metered electricity,3,"R2: Enedis load curves, electrically heated homes (heating only)",28%–40% pre-crisis; 20%–40% over 2018–2025,planned,"external check, independent data; extrapolated to 100% electric heating",n/a
 Mixture-of-regressions regime slopes,0,"V4: heat + summed other uses, raw means, pooled","K = 4, 0.00 to 0.08",pre-specified,,
 Mixture-of-regressions regime slopes,1,V6 spec ii regressors + period controls + calibration,"K = 2, 0.10 to 0.11",planned re-run with V6 inputs + regressor change after seeing a result,"the summed 'other' regressor forced one coefficient on hot water, lighting (≈ surface) and auxiliaries",towards
 H: DPE's added out-of-fold R² for γ(x) (pp),0,"R1b anchor (27 kWh/m²), all buildings","0.11 [-0.01, 0.25]",pre-specified,,n/a

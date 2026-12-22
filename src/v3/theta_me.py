@@ -170,7 +170,7 @@ def main() -> None:
     xs = {"naive": mx["heat_normal_weather"]["iii_end_uses_period"]["OLS (naive)"],
           "corrected": mx["heat_normal_weather"]["iii_end_uses_period"]["MoM"]}
     fig(tab, xs, mx["heat_by_label_period"])
-    fig_report(tab, xs)
+    fig_report(tab, xs, mx["heat_normal_weather"]["iv_heat_aux_surface_period"]["MoM"])
     results_io.update("theta_me", {
         "n_buildings": int(d.key.nunique()), "n_building_years": len(d), "n_boot": N_BOOT,
         "reproduced_published_theta": rep, "T_between_heat_kwh2": T,
@@ -245,8 +245,9 @@ def fig(tab: pd.DataFrame, xs: dict, xs_lab: dict) -> None:
     save(f, "v3_triangulation")
 
 
-def fig_report(tab: pd.DataFrame, xs: dict) -> None:
-    """Report variant of v3_triangulation (P3): one panel, naive vs corrected for both routes, then size held fixed.
+def fig_report(tab: pd.DataFrame, xs: dict, xs_size: dict) -> None:
+    """Report variant of v3_triangulation (P3): one panel, naive vs corrected for both routes, then size held fixed
+    (xs_size: V6 spec iv, heat + aux + surface + period controls; added after the audit, the two routes differ here).
     Over time, 'uncorrected' is step 2 (building mean, no correction), so that the only difference to 'corrected'
     (step 3) is the measurement-error correction; the published step 1 also differs in median vs mean (full figure)."""
     def step(s):
@@ -259,8 +260,9 @@ def fig_report(tab: pd.DataFrame, xs: dict) -> None:
             ("  uncorrected", step("2"), OKABE_ITO["grey"]),
             ("  corrected", step("3"), OKABE_ITO["blue"]),
             ("Size held fixed", None, None),
-            ("  over time, corrected,\n  + surface × DJU", step("7"), OKABE_ITO["sky"])]
-    f, ax = plt.subplots(figsize=(3.6, 2.6))
+            ("  between, corrected", (xs_size["coef"], *xs_size["ci"]), OKABE_ITO["vermillion"]),
+            ("  over time, corrected", step("7"), OKABE_ITO["blue"])]
+    f, ax = plt.subplots(figsize=(3.6, 2.7))
     yy = np.arange(len(rows))[::-1]
     for y0, (lab, est, c) in zip(yy, rows):
         if est is None:
@@ -268,7 +270,7 @@ def fig_report(tab: pd.DataFrame, xs: dict) -> None:
         b, lo, hi = est
         ax.plot([lo, hi], [y0, y0], color=c, lw=1.6)
         ax.plot(b, y0, "o", color=c, ms=4.5)
-        ax.text(hi + 0.01, y0, f"{b:.2f}", va="center", fontsize=6.5)
+        ax.text(hi + 0.01, y0, f"{b:.2f}".replace("-0.00", "0.00"), va="center", fontsize=6.5)
     ax.set_yticks(yy, [r[0] for r in rows])
     for t in ax.get_yticklabels():
         if not t.get_text().startswith("  "):

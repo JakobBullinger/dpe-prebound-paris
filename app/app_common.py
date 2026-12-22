@@ -73,7 +73,13 @@ def load():
         "gamma": sc["heat_surface_both_error"]["surface"], "by_label": sc["by_label"],
         "intensity_given_size": sc["intensity_model_corrected"]["intensity_realisation"],
         "heat_share": ar["surface_route"]["all"], "dpe_heat_share": r["thermo"]["dpe_heating_share_of_5_uses_median"],
-        "enedis_share": ar["enedis_share_heating_only_pre_crisis_range"],
+        "enedis_share": [f(v["share_elec_heating_only"] for y, v in ar["enedis"].items() if int(y) >= 2018)
+                         for f in (min, max)],
+        "year_out": r["audit_checks"]["single_year_out_range"],
+        "between_given_size": r["measerr"]["heat_normal_weather"]["iv_heat_aux_surface_period"]["MoM"],
+        "fair_mae": {k: v["mae_kwh"] for k, v in r["audit_checks"]["boosting_baselines"].items()},
+        "dpe_heat_share_all": r["audit_checks"]["heating_share"]["dpe_by_non_dpe_use_kwh"]["1500"][
+            "dpe_heating_share_median"],
         "mae_gain": r["boosting"]["mae_reduction_b_vs_dpe_calibrated"],
         "mae": {k: v["mae_kwh_mean"] for k, v in r["boosting"]["cv_summary"].items()},
         "hetero": r["hetero"]["target"], "hetero_r2": r["hetero"]["cv"]["building + location"]["r2_oof"],

@@ -165,6 +165,7 @@ def building_view(row: pd.Series, b: pd.DataFrame, groups: pd.DataFrame, info: d
     app = info["app"]
     g, (g_lo, g_hi), sd = app["gamma_kwh_m2"], app["gamma_ci"], app["hetero_signal_sd"]
     ab = info["about"]
+    yo_lo, yo_hi = ab["year_out"]["response_per_m2"]
 
     nav = st.container(horizontal=True, gap="medium")
     nav.button("Back to the map", icon=":material/arrow_back:", on_click=go, kwargs={"home": True})
@@ -239,16 +240,19 @@ def building_view(row: pd.Series, b: pd.DataFrame, groups: pd.DataFrame, info: d
                 st.metric("Share realised, buildings like this", share(row.realisation),
                           help="City-wide real heating per m² ÷ this building's DPE-predicted heating per m². An "
                                "estimate for buildings of this size and predicted heating, not a measurement of "
-                               "this building.")
+                               f"this building. The interval does not cover the choice of years: the {g:.0f} kWh/m² would "
+                               f"be {yo_lo:.0f} without 2021 and {yo_hi:.0f} without 2020. Read it as a rough value.")
                 st.markdown(f"<div class='muted'>95% interval {share(row.realisation_lo)}–{share(row.realisation_hi)}"
                             f"<br/>≈ {kwh(row.real_heat_home)} real vs {kwh(row.pred_heat_home)} predicted per home</div>",
                             unsafe_allow_html=True)
         with st.expander("How is this computed?"):
-            st.markdown(f"Across Paris, metered use responds to cold winters by about **{g:.0f} kWh/m²** per "
-                        f"normal winter [{g_lo:.0f}, {g_hi:.0f}] **in every label**, whatever heating the DPE "
-                        f"predicts. The estimate applies that to this building and divides by its DPE-predicted "
-                        f"heating per m². The interval combines the uncertainty of that average with the sampling "
-                        f"error of the building's {int(row.n_flats)} flat DPEs. It is the expectation for a "
+            st.markdown(f"Across Paris, metered use responds to cold winters by roughly **{g:.0f} kWh/m²** per "
+                        f"normal winter, with **no sign of a rise with the label**. The estimate applies that to "
+                        f"this building and divides by its DPE-predicted heating per m². The interval combines the "
+                        f"uncertainty of that average between buildings ({g_lo:.0f} to {g_hi:.0f}) with the sampling "
+                        f"error of the building's {int(row.n_flats)} flat DPEs. It leaves out a larger uncertainty: "
+                        f"eight years do not pin the level down (without 2021 it would be {yo_lo:.0f}, without 2020 "
+                        f"{yo_hi:.0f}). It is the expectation for a "
                         f"*typical* building like this one: real buildings scatter around it (SD ≈ {sd:.0f} kWh/m²), "
                         f"and nothing in the data, including the DPE, predicts which way.\n\n"
                         f"**Why no number for this building itself?** Its own weather response can be estimated "
@@ -274,6 +278,7 @@ def building_view(row: pd.Series, b: pd.DataFrame, groups: pd.DataFrame, info: d
 
 def group_view(sel: pd.DataFrame, grp: pd.Series, info: dict) -> None:
     g_lo, g_hi = info["app"]["gamma_ci"]
+    yo_lo, yo_hi = info["about"]["year_out"]["response_per_m2"]
     lab = grp.group_id.split(" | ")[0]
     parts = grp.group_id.split(" | ")[1:]
     st.markdown(f"<div class='bhead'>{dpe_badge(lab)}<div><div class='baddr'>Label {lab}"
@@ -291,7 +296,8 @@ def group_view(sel: pd.DataFrame, grp: pd.Series, info: dict) -> None:
     c[3].metric("Heating realised (est.)", share(grp.realisation), border=True,
                 help=f"Real heating (~{info['app']['gamma_kwh_m2']:.0f} kWh/m²) ÷ the group's median "
                      f"DPE heating per m² ({grp.heat_int_median:.0f} kWh/m²). The interval reflects the uncertainty "
-                     f"of the {g_lo:.0f}–{g_hi:.0f} kWh/m² average only; single buildings vary much more.")
+                     f"of the {g_lo:.0f}–{g_hi:.0f} kWh/m² average between buildings only. The level also depends on the "
+                     f"years used ({yo_lo:.0f} without 2021, {yo_hi:.0f} without 2020), and single buildings vary much more.")
     st.markdown(f"<div class='muted'>Metered middle 50%: {kwh(grp.meas_q25)} to {kwh(grp.meas_q75)} per home."
                 f"</div>", unsafe_allow_html=True)
 
@@ -326,7 +332,7 @@ def main() -> None:
     st.title("Check a building")
     st.markdown("<div class='lede'>Electrically heated Paris apartment buildings: the official energy label "
                 "(<b>DPE</b>) next to <b>metered</b> electricity (Enedis). In the data, real heating follows floor "
-                "area, not the label.</div>", unsafe_allow_html=True)
+                "area and shows no rise with the label.</div>", unsafe_allow_html=True)
 
     with st.sidebar:
         st.markdown("### Look up")
