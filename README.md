@@ -1,6 +1,6 @@
 # Do French energy labels predict real consumption?
 
-**[Report (PDF, 5 pages)](report/main.pdf)** · [Method notes](docs/METHODS.md) · **[Live app](https://paris-dpe-check.streamlit.app/)** · [Run the code](#run-it)
+**[Report](report/)** · [Method notes](docs/METHODS.md) · **[Live app](https://paris-dpe-check.streamlit.app/)** · [Run the code](#run-it)
 
 Individual project, Advanced Machine Learning (DSBA M2, CentraleSupélec)
 
@@ -46,7 +46,6 @@ python3 -m venv .venv && source .venv/bin/activate   # Python 3.12
 pip install -r requirements.txt
 python -m src.run_all                                # about 17 min, plus the first download
 python -m pytest tests/
-cd report && tectonic -X compile main.tex            # or pdflatex main.tex (twice)
 ```
 
 <details>
@@ -77,7 +76,8 @@ python -m src.france.paris_year_check    # figures/v7_paris_by_label_years.png
 | `src/report/` | maps, LaTeX numbers, table for the app |
 | `src/france/` | national check, not part of `run_all` |
 | `figures/` | the six figures of the report; all others in `figures/additional/` |
-| `results/`, `report/`, `docs/` | numbers and tables, LaTeX report, plan and method notes |
+| `results/` | numbers and tables, also as LaTeX macros (`numbers.tex`) |
+| `report/`, `docs/` | the report; plan and method notes |
 | `app/`, `tests/` | Streamlit app and its tests |
 
 The tag `v0-paris-baseline` marks the first version.

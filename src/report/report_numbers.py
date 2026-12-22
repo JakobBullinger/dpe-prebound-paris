@@ -1,13 +1,13 @@
-"""V5: write report/numbers.tex = the v0 macros (src/report/numbers_cross_section.build, unchanged) + the v2 macros + the
+"""V5: write results/numbers.tex = the v0 macros (src/report/numbers_cross_section.build, unchanged) + the v2 macros + the
 audit, France and year-set macros of the final report.
 
-Every number in report/main.tex comes from here, i.e. from results/results.json. Macro names are letters only (LaTeX).
+Every number in the report comes from here, i.e. from results/results.json. Macro names are letters only (LaTeX).
 """
 from src import results_io
 from src.config import ROOT
 from src.report.numbers_cross_section import build as build_v0, f2, n, pct
 
-OUT = ROOT / "report" / "numbers.tex"
+OUT = ROOT / "results" / "numbers.tex"
 LABELS = "CDEFG"
 WORDS = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five"}
 

@@ -1,9 +1,9 @@
-"""T6: write report/numbers.tex, one LaTeX macro per number used in the report, read from results/results.json."""
+"""T6: write results/numbers.tex, one LaTeX macro per number used in the report, read from results/results.json."""
 
 from src import results_io
 from src.config import ROOT
 
-OUT = ROOT / "report" / "numbers.tex"
+OUT = ROOT / "results" / "numbers.tex"
 
 
 def n(x) -> str:  # integer with thousands separator
