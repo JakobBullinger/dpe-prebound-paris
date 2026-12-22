@@ -1,7 +1,7 @@
 """V0: multi-year Enedis panel (2018-2025) for the 2024 main-sample buildings.
 
 The 2024 join key (arrondissement + house number + normalised street) is rebuilt for every year with the same code
-(src.v2.panel.load_enedis, the same steps as src.join.load_enedis). Per year we report the share of main-sample buildings found and the share with a stable number of
+(src.v2.panel.load_enedis, the same steps as src.join.load_enedis). Per year I report the share of main-sample buildings found and the share with a stable number of
 homes (within +-10 % of 2024). A building-year is valid if its number of homes is within +-10 % of the building's
 median over the years it appears; a building enters the panel if it has >= MIN_VALID_YEARS valid years.
 

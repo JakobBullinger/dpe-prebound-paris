@@ -1,6 +1,6 @@
 """R2 (v3): download Enedis "Consommation et thermosensibilité d'électricité à la maille IRIS de 2011 à 2025 (par
 secteur d'activité)", residential sector, Paris (département 75). Enedis estimates the thermosensitive part of each
-IRIS's consumption from daily load curves; we use it as an external check of our heating share.
+IRIS's consumption from daily load curves; I use it as an external check of my heating share.
 
 Source: opendata.enedis.fr (data-fair API), dataset id txnh2fnglp8mi2-mbudsu96u. Cached in data/raw/enedis_iris_thermo/.
 """

@@ -14,7 +14,7 @@ Method: CV+ (Barber, Candes, Ramdas, Tibshirani 2021) inside T5's spatial outer 
       [ q_alpha^-{ mu_j(i)(x) - R_i },  q_{1-alpha}^+{ mu_j(i)(x) + R_i } ]   (i over the calibration buildings),
     with q^- the floor(alpha (n+1))-th smallest and q^+ the ceil((1-alpha)(n+1))-th smallest value. Guarantee:
     coverage >= 1 - 2 alpha under exchangeability; in practice ~ 1 - alpha. Spatial blocks make exchangeability
-    approximate (blocks differ), so the empirical test-fold coverage is what we report.
+    approximate (blocks differ), so the empirical test-fold coverage is what I report.
   - Scores on the log scale, so intervals are multiplicative (width grows with the predicted level) and back-transformed
     with exp (the interval for log y maps exactly to an interval for y).
 Models (all fitted on log kWh/home, so the three scores are comparable):

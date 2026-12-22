@@ -15,8 +15,8 @@ route, the heating share of metered electricity (and the implied average realisa
      IRIS, weighted by number of sites: mean per home = (1 - r) m0 + r m1, r = share of homes with electric heating
      (census, given for 2018-2020, constant per IRIS). Extrapolated to r = 1: thermosensitive and total use of an
      electrically heated home -> Enedis heating share for electrically heated homes. Bootstrap over IRIS.
-     Caveat: ecological inference (assumes m0, m1 do not vary with r), Enedis' DJU convention differs from ours
-     (shares are compared, not kWh/DJU), all electrically heated homes vs our selected buildings.
+     Caveat: ecological inference (assumes m0, m1 do not vary with r), Enedis' DJU convention differs from mine
+     (shares are compared, not kWh/DJU), all electrically heated homes vs my selected buildings.
 
 Outputs: results/avg_robust_elasticities.csv, results/avg_robust_enedis.csv, figures/v3_heating_share_check.png,
 section "avg_robust" of results/results.json.
@@ -202,7 +202,7 @@ def fig(el, pr, surf, en, crisis) -> None:
         a2.plot(x, row.share_elec, "s", color=c, ms=3)
         a2.plot(x, row.share_elec_heating_only, "s", mfc="white", mec=c, ms=3)
     a2.set_xticks([0, 1.3, x0 + 0.3 * (len(en) - 1) / 2],
-                  ["Ours:\nelasticity\n(range)", "Ours:\nfloor area\n(95% CI)",
+                  ["This study:\nelasticity\n(range)", "This study:\nfloor area\n(95% CI)",
                    f"Enedis load curves, electrically\nheated homes {en.year.min()}–{en.year.max()}\n"
                    "(open: minus non-heating part)"], fontsize=6)
     a2.axhline(0.66, color="black", lw=0.8, ls=":")

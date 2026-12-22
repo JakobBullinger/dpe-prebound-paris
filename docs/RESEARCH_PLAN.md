@@ -18,7 +18,7 @@ renovation savings and rental-ban impacts are overstated.
 - CAE Focus n°103 (Astier, Fack, Salem et al., Jan 2024): 178,110 Crédit Mutuel households × post-2021 DPEs. The DPE predicts
   +560% consumption from A/B to G, observed only ~+86%. About 2/3 of the gap is behaviour and 1/3 is DPE error. The gradient
   is steeper in collective (+110%) than in individual homes (+27%).
-  **Gaps we fill:** (a) they converted euros to kWh with average prices; we use metered kWh; (b) they excluded
+  **Gaps I fill:** (a) they converted euros to kWh with average prices; I use metered kWh; (b) they excluded
   collective/mixed heating and leaned on individual homes; Enedis address data covers exactly multi-unit buildings (10+ homes).
 - CAE Focus n°105 (2024): bunching of DPE scores just below label thresholds (~3–4% of pre-2021 DPEs nudged).
 
@@ -71,7 +71,7 @@ measured flat at ~3,000 kWh/home from D to G; Spearman 0.50.
 
 ## 5. Likely critical-analysis points
 
-- 5 uses vs total electricity: the "true" ratio is not 1. The baseline is an assumption, so we report a sensitivity analysis.
+- 5 uses vs total electricity: the "true" ratio is not 1. The baseline is an assumption, so I report a sensitivity analysis.
 - Primary vs final energy; the electricity coefficient changes (2.3 → 1.9 on 1 Jan 2026 → 1.7 on 1 Jan 2027). ADEME
   recalculated the DPEs with 1.9; final energy is unaffected.
 - Selection: DPEs exist only for flats sold or let since 2021 (median coverage 47%, small rentals over-represented).

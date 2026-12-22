@@ -18,14 +18,19 @@ Earlier iterations: [`v2_paris.md`](docs/snapshots/v2_paris.md), [`v6_measuremen
 every decision and dead end: [`docs/DECISIONS.md`](docs/DECISIONS.md); pre-specified vs final specifications:
 [`docs/spec_table.md`](docs/spec_table.md). The final report is written at the end of the project.
 
-**v1 results** (frozen at tag `v0-paris-baseline`; 10,571 buildings, Enedis 2024; v1 report in [`report/main.pdf`](report/main.pdf)):
-- Measured/predicted falls from 0.99 (label C) to 0.53 (G); measured use is flat at ~3 MWh per home from D to G.
-  From A/B to G the DPE predicts +296% per m², metered use rises +37%.
-- Robust regression slope ≈ 0.35 (≈ 0.49 after correcting for attenuation); once flat size is controlled, the
-  DPE's predicted intensity carries no positive signal.
-- The mixture model finds three groups that differ by building age and flat size (not vacancy); the prebound holds in each.
-- LightGBM on raw building features beats the recalibrated DPE prediction by 35% (MAE, spatial block CV);
-  SHAP: the DPE over-predicts most in old, poorly insulated, high-ceilinged buildings.
+**Main results (v3, Paris; numbers from `results/results.json`):**
+- Heating is **about a quarter of metered electricity** (25% [20, 30]; Enedis load curves by IRIS: 28–40%), not the
+  two thirds the DPE predicts.
+- Real heating follows **floor area, ~27 kWh/m² per normal winter [21, 32], the same in every label** (C 27 … G 26),
+  while the DPE predicts ×2.8 from C to G. Once size is known, the DPE's predicted heating intensity is realised at
+  −0.00 [−0.09, 0.07].
+- Naive estimates were biased by measurement error in the building DPE (a noisy average of a few flats) and by
+  confounding with building age; corrected estimators (method of moments, own EM, SIMEX, split-half IV) agree.
+- *Predict:* LightGBM on raw building features beats the recalibrated DPE by 35% (MAE, spatial block CV); its 90%
+  conformal intervals cover 88.5–91.4% of held-out buildings in every label and are 39% narrower than the DPE's
+  (whose coverage drops to 74% in label C).
+- No hidden group of buildings where the DPE works (own-EM mixture of regressions); per-building weather responses
+  differ, but nothing observed predicts them at the resolution of annual data.
 
 Every number comes from `results/results.json`; the report reads them through `report/numbers.tex`.
 
@@ -62,6 +67,14 @@ so the app also runs from a fresh clone or a deployment (e.g. Streamlit Communit
 `app/streamlit_app.py`; `app/requirements.txt` lists its few dependencies). Smoke tests: `python -m pytest tests/`.
 Not an official assessment of any building.
 
+## Versions
+- Tag **`v0-paris-baseline`**: the first iteration (v1 report, Enedis 2024 cross-section, 10,571 buildings):
+  measured/predicted falls from 0.99 (C) to 0.53 (G), robust slope ≈ 0.35, GMM with three age/size groups, LightGBM
+  35% better than the DPE. Report: `report/main.pdf` (still the v1 report) or `git checkout v0-paris-baseline`.
+  Its modules in `src/` are frozen; later work is in `src/v2/` and `src/v3/`.
+- `main`: v2 (multi-year panel with weather, measurement-error model) and v3 (size decomposition, heating share,
+  heterogeneity, conformal intervals, app). Snapshots of each iteration in `docs/snapshots/`.
+
 ## Data
 - ADEME `dpe03existant`: DPEs of existing homes since July 2021 (open data, data-fair API).
 - Enedis "consommation annuelle résidentielle par adresse", 2018–2025 (open data, data-fair API).
@@ -87,10 +100,9 @@ cd report && tectonic -X compile main.tex   # or pdflatex main.tex
 | `app/` | Streamlit app: entry `streamlit_app.py`, pages `check.py` and `about.py`, helpers `app_common.py`, own `requirements.txt`; theme in `.streamlit/config.toml` |
 | `tests/` | smoke tests of the app (`python -m pytest tests/`) |
 | `docs/snapshots/` | one Markdown results snapshot per iteration (the log the final report is built from) |
-| `report/v0/`, `figures/v0/` | copies of the frozen v1 report and figures; the source of truth is tag `v0-paris-baseline` (`git checkout v0-paris-baseline`) |
 | `feasibility/` | original feasibility scripts and report (kept unchanged) |
 | `data/raw`, `data/processed` | downloaded and derived data (git-ignored, except the app's `app_buildings.parquet`) |
 | `results/` | `results.json` (every number in the report) and small CSVs |
-| `figures/` | PNG figures (300 dpi) |
-| `report/` | LaTeX report (`main.tex`, generated `numbers.tex`, `main.pdf`) |
+| `figures/` | PNG figures (300 dpi); the report plan in `docs/snapshots/v3_paris.md` says which are main text and appendix |
+| `report/` | LaTeX report (`main.tex`, `main.pdf`: still the v1 report until the final one replaces it) and the generated macros `numbers.tex` |
 | `docs/` | research plan, decision log, spec table, snapshots |

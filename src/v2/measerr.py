@@ -1,7 +1,7 @@
 """V6 (C): measurement-error model for the building's DPE prediction.
 
 Latent-variable view. Each building b has a true DPE prediction xi_b (vector of end uses, kWh per home): the mean
-over ALL its N_b homes. We only see the n_b flats that have a DPE, so the observed building mean is
+over ALL its N_b homes. I only see the n_b flats that have a DPE, so the observed building mean is
 
     xbar_b = xi_b + u_b,   E[u_b] = 0,   Cov(u_b) = Omega_b = (1 - n_b / N_b) * S_b / n_b,
     y_b    = alpha + beta' xi_b + e_b                       (y = metered kWh per home, 2024)
