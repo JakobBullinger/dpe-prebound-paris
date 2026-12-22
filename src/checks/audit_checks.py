@@ -1,4 +1,4 @@
-"""Checks added after the independent audit (docs/AUDIT.md, tag dev-history). Post-hoc: they qualify the published numbers and change none.
+"""Additional checks, all post-hoc: they qualify the published numbers and change none.
 
 a. Year-level uncertainty. Weather varies only by year, so the building bootstrap treats any year shock that scales with
    the regressor as known. Two steps instead: (1) the coefficient of each building value in every year (building x
@@ -128,7 +128,7 @@ def intensity_model(d: pd.DataFrame, O4: np.ndarray | None) -> dict:
 
 
 def planned_panel(d: pd.DataFrame) -> dict:
-    """V2 as planned (TASKS.md, tag dev-history): building FE + crisis dummy, no year FE, V2's regressor (building median x DJU)."""
+    """V2 as planned: building FE + crisis dummy, no year FE, V2's regressor (building median x DJU)."""
     out = {}
     for name, dummy in (("crisis_dummy_2022_23", "crisis"), ("post_2022_dummy", "post")):
         m = fe_fit(d, "kwh_per_home", ["x", dummy], year_fe=False, group="key")

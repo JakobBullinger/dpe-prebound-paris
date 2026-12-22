@@ -11,7 +11,7 @@ Same panel, same two-way FE (building x period + year) and the same moment corre
            plug-in building means (FPC included).
         b. by label: weather response per m2 for each label (surface x d x 1[label]), next to the DPE's predicted
            heating per m2 for that label. If the label carried real information, the response would scale with it.
-  (iv)  logged as a post-hoc specification (R3 table), see DECISIONS.md.
+  (iv)  logged as a post-hoc specification, see docs/spec_table.md.
 Outputs: results/size_check_by_label.csv, figures/v3_size_by_label.png, section "size_check" of results.json.
 """
 import json

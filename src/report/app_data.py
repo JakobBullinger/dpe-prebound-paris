@@ -23,7 +23,7 @@ outputs the pipeline already has.
 
 Outputs: data/processed/app_buildings.parquet (the only data file the app reads, besides results/), results/
 app_peer_groups.csv, section "app" of results.json. The parquet is whitelisted in .gitignore so that a deployed
-app has its data (DECISIONS.md, S).
+app has its data.
 """
 import numpy as np
 import pandas as pd

@@ -4,7 +4,7 @@ Run from the project root, one stage at a time or all of them:
     python -m src.france.download dpe | enedis | weather | all
 The weather stage needs the DPE stage (it places each department's reference point at the flats).
 
-Sources and choices (details and numbers in docs/france_download_log.md at tag dev-history):
+Sources and choices:
 - DPE: ADEME "DPE Logements existants (depuis juillet 2021)" (data-fair id dpe03existant), the API, paged as in
   src/data/download.py (10k rows a page, follow `Link: rel=next`), one query per department:
   `code_departement_ban:<d> AND type_batiment:appartement`, the same 52 columns (src.data.download.DPE_COLS),

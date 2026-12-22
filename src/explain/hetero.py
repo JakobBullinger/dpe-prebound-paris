@@ -5,7 +5,7 @@ d_t = DJU_t / DJU_normal, gamma ~ 27 kWh/m2 per normal winter, and the DPE's pre
 size. H asks whether gamma varies with building features, gamma = gamma(x_b), and whether the DPE (predicted heating
 intensity, label) explains any of that variation once the other features are in.
 
-Method (option (i) of TASKS.md at tag dev-history, gradient-boosted varying coefficient, fitted in two stages):
+Method (gradient-boosted varying coefficient, fitted in two stages):
   1. Per-building weather response. y~ = two-way FE residual of kWh/home (within building x period, year dummies
      partialled out, as in R1); d^ = d_t demeaned within building x period. dev_b = sum d^ y~ / sum d^2 estimates
      beta_b - mean(beta): year effects remove shocks common to all buildings (2020 lockdown, 2022 crisis news), so

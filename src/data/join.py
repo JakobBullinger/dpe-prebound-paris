@@ -1,9 +1,9 @@
 """T1: join Paris flat DPEs to Enedis 2024 addresses and build the building table.
 
-Join key (from feasibility/join.py, tag dev-history): arrondissement INSEE code + house number with repetition index (bis/ter)
+Join key: arrondissement INSEE code + house number with repetition index (bis/ter)
 + normalised "street type + street name". Enedis has no BAN id or coordinates, so the join is on address text.
 
-Building filter (from feasibility/join2.py, tag dev-history), applied to Enedis addresses:
+Building filter, applied to Enedis addresses:
   - >= 3 electrically heated flat DPEs at the address,
   - >= 80 % of those have individual heating and electric hot water,
   - >= 90 % of all flat DPEs at the address (any energy) are electrically heated.

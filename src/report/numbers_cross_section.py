@@ -1,5 +1,5 @@
-"""T6: write report/numbers.tex, one LaTeX macro per number used in the report, read from results/results.json.
-The report text uses only these macros, so every number in it comes from the code."""
+"""T6: write report/numbers.tex, one LaTeX macro per number used in the report, read from results/results.json."""
+
 from src import results_io
 from src.config import ROOT
 

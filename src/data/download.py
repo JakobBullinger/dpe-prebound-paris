@@ -1,7 +1,7 @@
 """Download Paris DPE flats (all heating energies) and Enedis 2024 Paris addresses.
 
-The pager is the one from feasibility/dl.py at tag dev-history (data-fair `/lines` CSV export, 10k rows per page, follow the
-`Link: rel=next` header), wrapped as a function. Raw CSVs are cached in data/raw and converted to parquet;
+The pager uses the data-fair `/lines` CSV export, 10k rows per page, following the
+`Link: rel=next` header. Raw CSVs are cached in data/raw and converted to parquet;
 a second run skips the download.
 """
 import ssl
@@ -52,7 +52,7 @@ ENEDIS_COLS = [
 
 
 def fetch_csv(base: str, qs: str, select: list[str], out: Path) -> None:
-    """Page through a data-fair dataset and write one CSV (same logic as feasibility/dl.py)."""
+    """Page through a data-fair dataset and write one CSV."""
     url = base + "/lines?" + urllib.parse.urlencode(
         {"size": 10000, "qs": qs, "select": ",".join(select), "format": "csv"})
     n, first = 0, True

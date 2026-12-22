@@ -1,9 +1,9 @@
-# Python 3.12 (3.11 not available on the dev machine; see docs/DECISIONS.md)
+# Python 3.12
 numpy==2.5.5
 scipy==1.18.1
 pandas==3.1.2
 polars==2.2.0
-pyarrow==26.0.1  # streamlit 1.69 needs pyarrow<27; outputs checked identical (DECISIONS.md, S)
+pyarrow==26.0.1  # streamlit 1.69 needs pyarrow<27
 scikit-learn==1.10.0
 statsmodels==0.15.0
 lightgbm==4.7.0

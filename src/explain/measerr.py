@@ -279,7 +279,7 @@ SPECS6 = {"i_end_uses": (SPECS["i_end_uses"], False), "ii_heat_aux_surface": (SP
           "iii_end_uses_period": (SPECS["i_end_uses"], True),
           "iv_heat_aux_surface_period": (SPECS["ii_heat_aux_surface"], True)}
 MAIN_SPEC = "i_end_uses"            # fixed before seeing V6 results (= V3's spec)
-PERIOD_SPEC = "iii_end_uses_period"  # added after the coverage diagnostic (see DECISIONS.md)
+PERIOD_SPEC = "iii_end_uses_period"  # added after the coverage diagnostic (see docs/METHODS.md)
 
 
 def period_dummies(m: pd.DataFrame) -> np.ndarray:

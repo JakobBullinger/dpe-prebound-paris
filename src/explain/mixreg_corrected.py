@@ -11,7 +11,7 @@ re-run in three variants that differ by one change each, on the same buildings:
   C  B with regression calibration: xbar_b replaced by E[xi_b | xbar_b, period]   (main)
 Why spec ii and not V4's "other": summing hot water, lighting and aux forces one shared coefficient on them; since
 lighting is a function of surface, the heating slope then absorbs part of the size effect (V6 moments with period
-controls: 0.18 with heat + other vs 0.10 with spec i or ii, same sample). See DECISIONS.md.
+controls: 0.18 with heat + other vs 0.10 with spec i or ii, same sample).
 
 Regression calibration (RC). V6's latent model: xbar_b = xi_b + u_b, Cov(u_b) = Omega_b (dedup + FPC, shrunk S_b),
 xi_b | period g ~ N(mu_g, T). Then E[xi_b | xbar_b] = mu_g + T (T + Omega_b)^-1 (xbar_b - mu_g) with posterior

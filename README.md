@@ -16,10 +16,9 @@ buildings in Paris with their metered electricity (Enedis, 2018–2025) and the 
 - **Prediction:** LightGBM on raw building features has a 35% lower error than one recalibrated DPE number (spatial
   cross-validation), but only 3% lower than the same model on the DPE's own outputs.
 
-Every number comes from [`results/results.json`](results/results.json), which the code writes. What I decided and why, including
-what failed and what I chose after seeing a result: [`docs/DECISIONS.md`](docs/DECISIONS.md) and
-[`docs/spec_table.md`](docs/spec_table.md). Hypotheses written before the analysis:
-[`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md).
+Every number comes from [`results/results.json`](results/results.json), which the code writes. The main choices and what did not
+work are in [`docs/METHODS.md`](docs/METHODS.md), how the central estimates moved in [`docs/spec_table.md`](docs/spec_table.md),
+and the hypotheses, written before the analysis, in [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md).
 
 ## Run it
 
@@ -38,8 +37,8 @@ department 75 of the national files. After `run_all`:
 ```bash
 python -m src.france.download all
 python -m src.france.join
-python -m src.france.model               # tests fixed before the results
-python -m src.france.checks              # checks added afterwards
+python -m src.france.model               # zone models
+python -m src.france.checks              # additional checks
 python -m src.france.paris_year_check    # figures/v7_paris_by_label_years.png
 ```
 
@@ -57,11 +56,10 @@ python -m src.france.paris_year_check    # figures/v7_paris_by_label_years.png
 | `src/report/` | maps, LaTeX numbers, table for the app |
 | `src/france/` | national check, not part of `run_all` |
 | `figures/` | the six figures of the report; all others in `figures/additional/` |
-| `results/`, `report/`, `docs/` | numbers and tables, LaTeX report, plan and decision log |
+| `results/`, `report/`, `docs/` | numbers and tables, LaTeX report, plan and method notes |
 | `app/`, `tests/` | Streamlit app and its tests |
 
-The tag `dev-history` keeps the full development history (iteration notes, audit, feasibility study), the tag
-`v0-paris-baseline` the first version.
+The tag `v0-paris-baseline` marks the first version.
 
 ## Data and licences
 

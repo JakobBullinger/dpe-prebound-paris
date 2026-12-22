@@ -3,7 +3,7 @@
 Per department, the Paris functions run unchanged on the department's files (measerr.flats, thermo.load_panel,
 size_check.building_stats, theta_me.fe_resid / cluster_sums / solve) with its own DJU and 1991-2020 normal. Year effects are
 thus department x year. The per-building sums are additive, so a zone estimate is `solve` on the stacked sums.
-Tests, department rule and thresholds were fixed before any result: docs/DECISIONS.md, "V7 France, tests fixed".
+Tests, department rule and thresholds were fixed before any result.
 
 Regressors (x d_t = DJU_t / normal): heat, surface, surface x intensity. The intensity is centred per group by a linear
 map of the sums; the delta-method error of size_check.py is exact under it. `prepare` and `sums` are shared with the
