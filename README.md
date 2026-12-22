@@ -1,6 +1,6 @@
 # Do French energy labels predict real consumption?
 
-**[Report (PDF, 5 pages)](report/main.pdf)** · [Method notes](docs/METHODS.md) · [App](#check-a-building) · [Run the code](#run-it)
+**[Report (PDF, 5 pages)](report/main.pdf)** · [Method notes](docs/METHODS.md) · **[Live app](https://paris-dpe-check.streamlit.app/)** · [Run the code](#run-it)
 
 Individual project, Advanced Machine Learning (DSBA M2, CentraleSupélec)
 
@@ -27,16 +27,17 @@ moved. Every number comes from [`results/results.json`](results/results.json), w
 
 ## Check a building
 
-The Streamlit app compares the label of a Paris building with its metered use and with similar buildings.
-
-| All 10,571 buildings | One building |
-|---|---|
-| ![Map of Paris, one dot per building, coloured by metered divided by predicted use](docs/app_map.png) | ![311 Rue de Vaugirard, label E: 42% less electricity than the DPE predicts](docs/app_building.png) |
+The app compares the label of a Paris building with its metered use and with similar buildings.
+**[Open it in the browser](https://paris-dpe-check.streamlit.app/)**, or run it locally:
 
 ```bash
 pip install -r app/requirements.txt
 streamlit run app/streamlit_app.py    # works from a fresh clone, the app's data table is included
 ```
+
+| All 10,571 buildings | One building |
+|---|---|
+| ![Map of Paris, one dot per building, coloured by metered divided by predicted use](docs/app_map.png) | ![311 Rue de Vaugirard, label E: 42% less electricity than the DPE predicts](docs/app_building.png) |
 
 ## Run it
 
