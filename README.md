@@ -45,7 +45,7 @@ Pick an address (or an arrondissement + label, construction period and flat size
 3. metered use per home of flats of the same size by label, and the building's use 2018–2025;
 4. a map coloured by metered ÷ predicted use.
 
-Links are shareable: `?b=<building key>` opens a building directly. The app does no modelling: every number comes
+Navigation: click a dot on any map or a row in the building-type table to open that building; "All similar buildings" jumps from a building to its peer group; links are shareable (`?b=<building key>` opens a building directly). The app does no modelling: every number comes
 from `data/processed/app_buildings.parquet` and `results/app_peer_groups.csv`, written by `src/v3/app_data.py` (a
 step of `run_all`). That one parquet file (~2 MB of open-data aggregates) is committed, unlike the rest of `data/`,
 so the app also runs from a fresh clone or a deployment (e.g. Streamlit Community Cloud with entry point

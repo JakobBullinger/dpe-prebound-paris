@@ -83,9 +83,15 @@ SMALL_WORDS = {"De", "Du", "Des", "La", "Le", "Les", "Et", "Aux", "Au", "Sur", "
 
 
 def nice_address(a: str) -> str:
-    """'103 RUE DE LA ROQUETTE' -> '103 Rue de la Roquette' (Enedis addresses are upper case)."""
-    w = a.title().split(" ")
-    return " ".join(x.lower() if i > 1 and x in SMALL_WORDS else x for i, x in enumerate(w)).replace("D'", "d'")
+    """'103 RUE DE L AVRE' -> '103 Rue de l'Avre' (Enedis addresses are upper case, without apostrophes)."""
+    out, elide = [], ""
+    for i, x in enumerate(a.title().split(" ")):
+        if i > 1 and x in ("L", "D"):  # elided article/preposition: L AVRE -> l'Avre
+            elide = x.lower() + "'"
+            continue
+        out.append(elide + (x.lower() if i > 1 and x in SMALL_WORDS else x))
+        elide = ""
+    return " ".join(out).replace("D'", "d'")
 
 
 def postcode(arr: int) -> str:
@@ -126,26 +132,68 @@ def ratio_colour(x: float) -> list[int]:
     return RATIO_BINS[-1][2]
 
 
-def paris_map(points: pd.DataFrame, focus: pd.DataFrame | None = None, zoom: float = 11.3, height: int = 440):
-    pts = points[["lon", "lat", "name", "label", "ratio"]].copy()
+# ----------------------------------------------------------------------------------------------- navigation
+def go(**nav) -> None:
+    """Request a jump (b=<key>, home=True or group=(label, period, size)); applied by apply_nav() before any widget
+    is drawn on the next run. Widget values can only be changed before the widget exists, hence the indirection."""
+    st.session_state["nav"] = nav
+
+
+def go_now(**nav) -> None:
+    """Same as go(), from the middle of a run (map or table click): rerun at once."""
+    go(**nav)
+    st.rerun()
+
+
+def apply_nav() -> None:
+    st.session_state.setdefault("mode", "Address")
+    for k, v in {"g_arr": "All", "g_lab": "C", "g_per": PERIODS[0], "g_size": SIZE_BANDS[2], "nav_n": 0}.items():
+        st.session_state.setdefault(k, v)
+    nav = st.session_state.pop("nav", None)
+    if not nav:
+        return
+    st.session_state["nav_n"] += 1  # new keys for the clickable map/table, so an old selection cannot fire again
+    st.session_state["scroll_top"] = True
+    if "b" in nav:
+        st.query_params["b"] = nav["b"]
+        st.session_state["mode"] = "Address"
+        return
+    if "b" in st.query_params:
+        del st.query_params["b"]
+    if "group" in nav:
+        lab, per, size = nav["group"]
+        st.session_state.update(mode="Building type", g_arr="All", g_lab=lab, g_per=per, g_size=size)
+    else:
+        st.session_state["mode"] = "Address"
+
+
+def paris_map(points: pd.DataFrame, focus: pd.DataFrame | None = None, zoom: float = 11.3, height: int = 440,
+              name: str = "map", current: str | None = None):
+    """Clickable map: clicking a dot opens that building."""
+    pts = points[["key", "lon", "lat", "name", "label", "ratio"]].copy()
     pts["colour"] = pts.ratio.map(ratio_colour)
     pts["ratio_txt"] = pts.ratio.map(lambda x: f"{x:.2f}")
-    layers = [pdk.Layer("ScatterplotLayer", pts, get_position=["lon", "lat"], get_fill_color="colour",
+    layers = [pdk.Layer("ScatterplotLayer", pts, id="buildings", get_position=["lon", "lat"], get_fill_color="colour",
                         get_radius=20, radius_min_pixels=2.5, radius_max_pixels=9, opacity=0.8, pickable=True,
                         stroked=True, get_line_color=[255, 255, 255], line_width_min_pixels=0.5)]
     if focus is not None:
-        layers.append(pdk.Layer("ScatterplotLayer", focus[["lon", "lat"]], get_position=["lon", "lat"],
+        layers.append(pdk.Layer("ScatterplotLayer", focus[["lon", "lat"]], id="focus", get_position=["lon", "lat"],
                                 get_fill_color=[0, 0, 0, 0], get_line_color=[17, 17, 17], stroked=True,
                                 line_width_min_pixels=3, get_radius=45, radius_min_pixels=11))
         view = pdk.ViewState(longitude=float(focus.lon.iloc[0]), latitude=float(focus.lat.iloc[0]), zoom=15)
     else:
         view = pdk.ViewState(longitude=float(pts.lon.median()), latitude=float(pts.lat.median()), zoom=zoom)
-    st.pydeck_chart(pdk.Deck(layers=layers, initial_view_state=view, map_style="light",
-                             tooltip={"html": "<b>{name}</b><br/>label {label} · metered ÷ predicted {ratio_txt}",
-                                      "style": {"fontSize": "12px"}}), height=height)
+    ev = st.pydeck_chart(pdk.Deck(layers=layers, initial_view_state=view, map_style="light",
+                                  tooltip={"html": "<b>{name}</b><br/>label {label} · metered ÷ predicted {ratio_txt}"
+                                                   "<br/><i>click to open</i>", "style": {"fontSize": "12px"}}),
+                         height=height, on_select="rerun", selection_mode="single-object",
+                         key=f"{name}_{st.session_state['nav_n']}")
+    picked = ((ev.selection or {}).get("objects") or {}).get("buildings") or []
+    if picked and picked[0].get("key") != current:
+        go_now(b=picked[0]["key"])
     sw = "".join(f"<span class='sw' style='background:rgb({c[0]},{c[1]},{c[2]})'></span>{name}"
                  for _, name, c in RATIO_BINS)
-    st.markdown(f"<div class='legend'><b>Metered ÷ DPE-predicted electricity per home, 2024:</b><br/>{sw}</div>",
+    st.markdown(f"<div class='legend'><b>Metered ÷ DPE-predicted electricity per home, 2024</b> · click a dot to open the building<br/>{sw}</div>",
                 unsafe_allow_html=True)
 
 
@@ -216,6 +264,12 @@ def years_chart(row: pd.Series, dju: dict) -> alt.Chart | None:
 def building_view(row: pd.Series, groups: pd.DataFrame, info: dict) -> None:
     app = info["app"]
     g, (g_lo, g_hi), sd = app["gamma_kwh_m2"], app["gamma_ci"], app["hetero_signal_sd"]
+
+    nav = st.columns([1, 1.6, 4])
+    nav[0].button("← Back to the map", type="tertiary", on_click=go, kwargs={"home": True})
+    nav[1].button(f"All similar buildings ({int(row.peer_n)}) →", type="tertiary", on_click=go,
+                  kwargs={"group": (row.label_group, row.period_group, row.size_band)},
+                  help="Open the building-type view for this label, construction period and flat size.")
 
     chips = [f"{int(row.arrondissement)}e arrondissement", f"IRIS {row.nom_iris}", f"built {row.period_group}",
              f"{row.n_homes} homes", f"{row.n_dpe_elec} flat DPEs ({pct(row.coverage)} of homes)"]
@@ -333,10 +387,11 @@ def start_page(b: pd.DataFrame, arr) -> None:
         for col, (lab, key) in zip(cols, ex.items()):
             name = nice_address(b.adresse[b.key == key].iloc[0])
             col.button(f"{lab} · {name}", key=f"ex_{lab}", width="stretch",
-                       on_click=lambda k=key: st.query_params.update(b=k))
+                       on_click=go, kwargs={"b": key})
         st.markdown("<div class='muted'>The sample covers ~10,600 electrically heated apartment buildings with at "
                     "least 3 flat DPEs. Each dot on the map is one building.</div>", unsafe_allow_html=True)
-    paris_map(b if arr == "All" else b[b.arrondissement == arr], zoom=11.4 if arr == "All" else 13.2, height=520)
+    paris_map(b if arr == "All" else b[b.arrondissement == arr], zoom=11.4 if arr == "All" else 13.2, height=520,
+              name=f"map_start_{arr}")
 
 
 def main() -> None:
@@ -345,6 +400,11 @@ def main() -> None:
                  "just `python -m src.v3.app_data` after it.")
         st.stop()
     b, groups, info = load()
+    apply_nav()
+    if st.session_state.pop("scroll_top", False):  # after a jump, start at the top of the new page
+        st.html("<script>document.querySelectorAll('[data-testid=\"stMain\"], [data-testid=\"stAppViewContainer\"]')"
+                ".forEach(e => e.scrollTo({top: 0})); window.scrollTo({top: 0});</script>",
+                unsafe_allow_javascript=True)
 
     st.title("Check a building")
     st.markdown("<div class='lede'>Electrically heated Paris apartment buildings: the official energy label "
@@ -353,7 +413,7 @@ def main() -> None:
 
     with st.sidebar:
         st.markdown("### Look up")
-        mode = st.segmented_control("Look up", ["Address", "Building type"], default="Address",
+        mode = st.segmented_control("Look up", ["Address", "Building type"], key="mode",
                                     label_visibility="collapsed") or "Address"
         arrs = sorted(b.arrondissement.unique())
         fmt = lambda a: "All of Paris" if a == "All" else f"{a}e ({postcode(a)})"  # noqa: E731
@@ -372,10 +432,10 @@ def main() -> None:
             elif "b" in st.query_params:
                 del st.query_params["b"]
         else:
-            arr = st.selectbox("Arrondissement", ["All"] + arrs, format_func=fmt)
-            lab = st.selectbox("DPE label", LABEL_ORDER, index=2)
-            per = st.selectbox("Construction period", PERIODS)
-            size = st.selectbox("Median flat size", SIZE_BANDS, index=2)
+            arr = st.selectbox("Arrondissement", ["All"] + arrs, format_func=fmt, key="g_arr")
+            lab = st.selectbox("DPE label", LABEL_ORDER, key="g_lab")
+            per = st.selectbox("Construction period", PERIODS, key="g_per")
+            size = st.selectbox("Median flat size", SIZE_BANDS, key="g_size")
         st.divider()
         st.markdown(f"<div class='muted'>{len(b):,} buildings, Enedis 2024. Sources: ADEME DPE (since July 2021), "
                     f"Enedis annual consumption per address, Météo-France. From the AML project "
@@ -390,7 +450,8 @@ def main() -> None:
         building_view(row, groups, info)
         with st.container(border=True):
             st.markdown(f"##### Map: buildings in the {int(row.arrondissement)}e")
-            paris_map(b[b.arrondissement == row.arrondissement], focus=b.loc[[pick]])
+            paris_map(b[b.arrondissement == row.arrondissement], focus=b.loc[[pick]], name=f"map_b_{row.key}",
+                      current=row.key)
     else:
         lg, pg, sb = lab, per, size
         cand = [("label × period × size", f"{lg} | {pg} | {sb}"), ("label × size", f"{lg} | {sb}"),
@@ -418,17 +479,22 @@ def main() -> None:
         with st.container(border=True):
             st.markdown("##### Buildings of this type" + ("" if arr == "All" else f" in the {arr}e"))
             if len(sel):
-                paris_map(sel, zoom=11.4 if arr == "All" else 13.5)
-                tbl = sel[["name", "label", "period_group", "surface_m2", "n_homes", "pred_kwh", "meas_kwh", "ratio"]]
+                paris_map(sel, zoom=11.4 if arr == "All" else 13.5, name=f"map_g_{gid}_{arr}")
+                st.markdown("<div class='muted'>Click a row to open the building.</div>", unsafe_allow_html=True)
+                tbl = sel[["key", "name", "label", "period_group", "surface_m2", "n_homes", "pred_kwh", "meas_kwh",
+                           "ratio"]].sort_values("name")
                 tbl = tbl.assign(pred_kwh=tbl.pred_kwh.round(), meas_kwh=tbl.meas_kwh.round())
-                st.dataframe(tbl.sort_values("name"), hide_index=True, width="stretch",
+                ev = st.dataframe(tbl, hide_index=True, width="stretch", on_select="rerun",
+                                  selection_mode="single-row", key=f"tbl_{gid}_{arr}_{st.session_state['nav_n']}",
                              column_config={
-                                 "name": "Address", "label": "Label", "period_group": "Built",
+                                 "key": None, "name": "Address", "label": "Label", "period_group": "Built",
                                  "surface_m2": st.column_config.NumberColumn("Median flat", format="%.0f m²"),
                                  "n_homes": "Homes",
                                  "pred_kwh": st.column_config.NumberColumn("DPE kWh/home", format="localized"),
                                  "meas_kwh": st.column_config.NumberColumn("Metered kWh/home", format="localized"),
                                  "ratio": st.column_config.NumberColumn("Metered ÷ DPE", format="%.2f")})
+                if ev.selection.rows:
+                    go_now(b=tbl.key.iloc[ev.selection.rows[0]])
             else:
                 st.info("No building of this type in the selected arrondissement.")
 
