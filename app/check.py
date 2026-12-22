@@ -140,7 +140,7 @@ def ratio_hist(ratios: pd.Series, this: float) -> alt.Chart:
     marks = pd.DataFrame({"x": [1.0, min(this, 2.0)], "what": ["as predicted", "this building"]})
     rules = alt.Chart(marks).mark_rule(strokeWidth=2).encode(
         x="x:Q", color=alt.Color("what:N", scale=alt.Scale(domain=["this building", "as predicted"],
-                                                           range=["#111111", "#999999"])),
+                                                           range=["#111111", "#999999"]), legend=None),
         strokeDash=alt.condition("datum.what == 'as predicted'", alt.value([4, 3]), alt.value([1, 0])))
     return style((bars + rules).properties(height=170))
 
@@ -173,8 +173,8 @@ def building_view(row: pd.Series, b: pd.DataFrame, groups: pd.DataFrame, info: d
     ab = info["about"]
 
     nav = st.container(horizontal=True, gap="medium")
-    nav.button("← Back to the map", type="tertiary", on_click=go, kwargs={"home": True})
-    nav.button(f"All similar buildings ({int(row.peer_n)}) →", type="tertiary", on_click=go,
+    nav.button("Back to the map", icon=":material/arrow_back:", on_click=go, kwargs={"home": True})
+    nav.button(f"Compare with {int(row.peer_n)} similar buildings", icon=":material/compare_arrows:", on_click=go,
                   kwargs={"group": (row.label_group, row.period_group, row.size_band)},
                   help="Open the building-type view for this label, construction period and flat size.")
 
@@ -224,14 +224,15 @@ def building_view(row: pd.Series, b: pd.DataFrame, groups: pd.DataFrame, info: d
         peer_ratios = b.ratio[peer_mask(b, row.peer_level, lg, pg, sb)]
         left, right = st.columns([2.2, 1], vertical_alignment="center")
         with left:
-            st.altair_chart(ratio_hist(peer_ratios, row.ratio), width="stretch", height=230)
+            st.altair_chart(ratio_hist(peer_ratios, row.ratio), width="stretch", height=200)
         with right:
             pctl = row.peer_ratio_pct
             st.metric("Percentile among similar buildings", f"{100 * pctl:.0f}%",
                       help="Share of similar buildings with a lower metered ÷ predicted ratio than this one "
                            "(50% = exactly typical).")
             st.markdown(f"<div class='muted'>{(peer_ratios < 1).mean():.0%} of similar buildings use less than "
-                        f"their DPE predicts.</div>", unsafe_allow_html=True)
+                        f"their DPE predicts.<br/>Black line: this building. Dashed line: use exactly as predicted."
+                        f"</div>", unsafe_allow_html=True)
         with st.expander("What are “similar buildings”?"):
             st.markdown(f"Same **{row.peer_level}** ({row.peer_group.replace(' | ', ' · ')}), all of Paris, this "
                         f"building included. Bars are medians; the black line is the middle 50% of metered use "

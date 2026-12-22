@@ -57,7 +57,7 @@ def test_example_button_opens_building():
 
 def test_similar_and_back_buttons():
     at = run(b=KEY)
-    [x for x in at.button if x.label.startswith("All similar")][0].click().run()
+    [x for x in at.button if x.label.startswith("Compare with")][0].click().run()
     ok(at)
     assert at.session_state["mode"] == "Building type"
     assert at.session_state["g_lab"] == "E"
@@ -67,7 +67,7 @@ def test_similar_and_back_buttons():
 
 def test_back_button():
     at = run(b=KEY)
-    [x for x in at.button if x.label.startswith("←")][0].click().run()
+    [x for x in at.button if x.label.startswith("Back to")][0].click().run()
     ok(at)
     assert "b" not in at.query_params
 
