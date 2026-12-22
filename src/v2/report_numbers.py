@@ -284,6 +284,21 @@ def build() -> dict[str, str]:
     lc = ht["linear_check"]
     m["htLinInt"], m["htLinIntSe"] = f"{lc['pred_heat_kwh_m2']['coef_per_sd']:.1f}", f"{lc['pred_heat_kwh_m2']['se']:.1f}"
     m["htLinLab"], m["htLinLabSe"] = pp(lc["label_num"]["coef_per_sd"] / 100, 1), f"{lc['label_num']['se']:.1f}"
+    # v3 conformal prediction intervals (CV+ in T5's spatial CV)
+    cf = r["conformal"]
+    words = {"b": "Build", "dpe": "Dpe", "surf": "Surf"}
+    for mod, word in words.items():
+        for lvl, lw in (("90", "Ninety"), ("80", "Eighty")):
+            s = cf["summary"][f"{mod}_{lvl}"]
+            m[f"cf{word}Cov{lw}"] = pct(s["coverage"], 1)
+            m[f"cf{word}Width{lw}"] = n(s["median_width_kwh"])
+        s = cf["summary"][f"{mod}_90"]
+        m[f"cf{word}LoRatio"], m[f"cf{word}HiRatio"] = f2(s["median_lo_ratio"]), f2(s["median_hi_ratio"])
+        lo, hi = cf["label_coverage_range_90"][mod]
+        m[f"cf{word}LabMin"], m[f"cf{word}LabMax"] = pct(lo, 1), pct(hi, 1)
+    m["cfWidthCutDpe"] = pct(cf["width_reduction_b_vs_dpe_90"])
+    m["cfWidthCutSurf"] = pct(cf["width_reduction_b_vs_surf_90"])
+    m["cfDpeCovC"] = pct(cf["by_label_90"]["dpe"]["C"]["coverage"], 1)
     return m
 
 

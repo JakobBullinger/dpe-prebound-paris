@@ -677,6 +677,180 @@
       ]
     }
   },
+  "conformal": {
+    "by_label_90": {
+      "b": {
+        "C": {
+          "coverage": 0.890736,
+          "median_width_kwh": 3084.07283,
+          "n": 2526
+        },
+        "D": {
+          "coverage": 0.902121,
+          "median_width_kwh": 2088.921112,
+          "n": 3678
+        },
+        "E": {
+          "coverage": 0.914187,
+          "median_width_kwh": 2084.905418,
+          "n": 3193
+        },
+        "F": {
+          "coverage": 0.884984,
+          "median_width_kwh": 2113.112505,
+          "n": 626
+        },
+        "G": {
+          "coverage": 0.884536,
+          "median_width_kwh": 2017.74203,
+          "n": 485
+        }
+      },
+      "dpe": {
+        "C": {
+          "coverage": 0.741489,
+          "median_width_kwh": 3330.614034,
+          "n": 2526
+        },
+        "D": {
+          "coverage": 0.94807,
+          "median_width_kwh": 3367.212543,
+          "n": 3678
+        },
+        "E": {
+          "coverage": 0.96555,
+          "median_width_kwh": 3618.758908,
+          "n": 3193
+        },
+        "F": {
+          "coverage": 0.950479,
+          "median_width_kwh": 3894.458865,
+          "n": 626
+        },
+        "G": {
+          "coverage": 0.925773,
+          "median_width_kwh": 3917.160883,
+          "n": 485
+        }
+      },
+      "surf": {
+        "C": {
+          "coverage": 0.877276,
+          "median_width_kwh": 3050.337656,
+          "n": 2526
+        },
+        "D": {
+          "coverage": 0.906471,
+          "median_width_kwh": 2469.284726,
+          "n": 3678
+        },
+        "E": {
+          "coverage": 0.915127,
+          "median_width_kwh": 2491.523129,
+          "n": 3193
+        },
+        "F": {
+          "coverage": 0.904153,
+          "median_width_kwh": 2519.314256,
+          "n": 626
+        },
+        "G": {
+          "coverage": 0.882474,
+          "median_width_kwh": 2282.445941,
+          "n": 485
+        }
+      }
+    },
+    "label_coverage_range_90": {
+      "b": [
+        0.884536,
+        0.914187
+      ],
+      "dpe": [
+        0.741489,
+        0.96555
+      ],
+      "surf": [
+        0.877276,
+        0.915127
+      ]
+    },
+    "method": "CV+ inside T5 spatial outer CV; 3 blocked calibration folds; log-scale absolute residuals",
+    "n_buildings": 10571,
+    "n_cal_folds": 3,
+    "n_outer_folds": 5,
+    "summary": {
+      "b_80": {
+        "coverage": 0.803992,
+        "coverage_fold_max": 0.820621,
+        "coverage_fold_min": 0.790896,
+        "mean_width_kwh": 1792.046878,
+        "median_hi_ratio": 1.29238,
+        "median_lo_ratio": 0.773702,
+        "median_rel_width": 0.518139,
+        "median_width_kwh": 1575.21227,
+        "winkler_log": 0.763882
+      },
+      "b_90": {
+        "coverage": 0.900955,
+        "coverage_fold_max": 0.917137,
+        "coverage_fold_min": 0.890944,
+        "mean_width_kwh": 2428.967571,
+        "median_hi_ratio": 1.411359,
+        "median_lo_ratio": 0.708452,
+        "median_rel_width": 0.70217,
+        "median_width_kwh": 2135.514342,
+        "winkler_log": 0.940969
+      },
+      "dpe_80": {
+        "coverage": 0.800587,
+        "coverage_fold_max": 0.824388,
+        "coverage_fold_min": 0.772551,
+        "mean_width_kwh": 2627.43623,
+        "median_hi_ratio": 1.474789,
+        "median_lo_ratio": 0.678969,
+        "median_rel_width": 0.795811,
+        "median_width_kwh": 2581.108846,
+        "winkler_log": 1.087403
+      },
+      "dpe_90": {
+        "coverage": 0.900293,
+        "coverage_fold_max": 0.914313,
+        "coverage_fold_min": 0.882638,
+        "mean_width_kwh": 3558.407521,
+        "median_hi_ratio": 1.669781,
+        "median_lo_ratio": 0.596963,
+        "median_rel_width": 1.075122,
+        "median_width_kwh": 3498.436728,
+        "winkler_log": 1.28366
+      },
+      "surf_80": {
+        "coverage": 0.800681,
+        "coverage_fold_max": 0.827684,
+        "coverage_fold_min": 0.786615,
+        "mean_width_kwh": 1995.76742,
+        "median_hi_ratio": 1.331984,
+        "median_lo_ratio": 0.750734,
+        "median_rel_width": 0.581189,
+        "median_width_kwh": 1878.485226,
+        "winkler_log": 0.857828
+      },
+      "surf_90": {
+        "coverage": 0.900482,
+        "coverage_fold_max": 0.922316,
+        "coverage_fold_min": 0.88478,
+        "mean_width_kwh": 2702.897122,
+        "median_hi_ratio": 1.468625,
+        "median_lo_ratio": 0.681123,
+        "median_rel_width": 0.787917,
+        "median_width_kwh": 2543.732479,
+        "winkler_log": 1.058042
+      }
+    },
+    "t5_b_reproduced": true,
+    "width_reduction_b_vs_dpe_90": 0.38958,
+    "width_reduction_b_vs_surf_90": 0.16048
+  },
   "crisis_context": {
     "dju_2021": 2153.6,
     "dju_mean_2018_21": 1977.95,

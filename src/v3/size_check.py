@@ -159,9 +159,10 @@ def fig(t: pd.DataFrame) -> None:
     x = np.arange(len(t))
     ax.bar(x - 0.2, t.pred_heat_intensity_median, 0.38, color=OKABE_ITO["vermillion"], alpha=0.85,
            label="DPE: predicted heating per m²")
-    ax.bar(x + 0.2, t.coef, 0.38, color=OKABE_ITO["blue"], label="Measured: weather response per m² (95% CI)")
+    ax.bar(x + 0.2, t.coef, 0.38, color=OKABE_ITO["blue"], label="Measured: weather-driven use per m²,\nscaled to a normal winter (95% CI)")
     ax.errorbar(x + 0.2, t.coef, yerr=[t.coef - t.ci_lo, t.ci_hi - t.coef], fmt="none", ecolor="black", lw=0.8,
                 capsize=2)
+    ax.set_ylim(0, t.pred_heat_intensity_median.max() * 1.2)  # room for the legend
     ax.set_xticks(x, t.label)
     ax.set_xlabel("DPE label of the building")
     ax.set_ylabel("kWh per m² per normal winter")

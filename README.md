@@ -3,13 +3,15 @@
 Advanced Machine Learning project (DSBA M2, CentraleSupélec).
 
 **60-second pitch.** France's energy label (DPE) is used to ban F/G flats from the rental market and to size
-renovation subsidies. Does the heating it predicts actually happen? We join ~10,000 electrically heated Paris
+renovation subsidies. Does the heating it predicts actually happen? I join ~10,000 electrically heated Paris
 apartment buildings' DPEs with Enedis metered electricity (2018–2025) and daily weather. Answer: the DPE says heating
 is two thirds of electricity and rises 2.8× per m² from label C to G; in the meters, heating is about a quarter of
 electricity and follows **floor area (~27 kWh/m² per normal winter) in every label**. Once size is known, the label
 carries no information about real heating. A boosting model on raw building features beats the official prediction
-by 35% (spatial block CV). Methods: robust regression, measurement error as estimator bias (moments, own EM, SIMEX),
-mixtures fitted with our own EM, LightGBM + SHAP with spatial cross-validation.
+by 35% (spatial block CV), and its 90% conformal prediction intervals are 39% narrower than the DPE's; which buildings
+respond more to the weather, however, nothing I observe predicts at the resolution of annual data. Methods: robust
+regression, measurement error as estimator bias (moments, own EM, SIMEX), mixtures fitted with my own EM, LightGBM +
+SHAP with spatial cross-validation, conformal (CV+) prediction intervals.
 
 **Current state (v3, final numbers and report plan):** [`docs/snapshots/v3_paris.md`](docs/snapshots/v3_paris.md).
 Earlier iterations: [`v2_paris.md`](docs/snapshots/v2_paris.md), [`v6_measurement_error.md`](docs/snapshots/v6_measurement_error.md);
@@ -72,7 +74,7 @@ Raw and processed data are not committed (except the small table the app reads);
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m src.run_all          # ~13 min: download (cached after the first run) -> ... -> report/numbers.tex
+python -m src.run_all          # ~16 min: download (cached after the first run) -> ... -> report/numbers.tex
 cd report && tectonic -X compile main.tex   # or pdflatex main.tex
 ```
 
@@ -81,7 +83,7 @@ cd report && tectonic -X compile main.tex   # or pdflatex main.tex
 |---|---|
 | `src/` | pipeline modules (`download`, `join`, `descriptive`, `features`, `robust`, `mixture`, `boosting`, `maps`, `report_numbers`, `run_all`) |
 | `src/v2/` | Paris v2 modules (multi-year panel, weather, measurement-error model, mixtures, ...); v0 modules in `src/` are frozen at tag `v0-paris-baseline` |
-| `src/v3/` | Paris v3 modules (corrected panel θ, size check, heating-share routes, crisis context, heterogeneity, spec table, app table) |
+| `src/v3/` | Paris v3 modules (corrected panel θ, size check, heating-share routes, crisis context, heterogeneity, conformal intervals, spec table, app table) |
 | `app/` | Streamlit app: entry `streamlit_app.py`, pages `check.py` and `about.py`, helpers `app_common.py`, own `requirements.txt`; theme in `.streamlit/config.toml` |
 | `tests/` | smoke tests of the app (`python -m pytest tests/`) |
 | `docs/snapshots/` | one Markdown results snapshot per iteration (the log the final report is built from) |

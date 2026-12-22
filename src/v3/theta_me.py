@@ -18,7 +18,8 @@ CIs: building-cluster bootstrap on per-building sums (FE residuals and the calib
 Caveat for the label split: labels come from the same flats' DPEs, so within a label the error need not be
 independent of the true value; the by-label correction is approximate (same caveat as V6's by-label estimates).
 
-Outputs: results/theta_me.csv, figures/v3_triangulation.png, section "theta_me" of results/results.json.
+Outputs: results/theta_me.csv, figures/v3_triangulation.png (full, appendix), figures/v3_triangulation_report.png
+(report variant, P3), section "theta_me" of results/results.json.
 """
 import json
 
@@ -169,6 +170,7 @@ def main() -> None:
     xs = {"naive": mx["heat_normal_weather"]["iii_end_uses_period"]["OLS (naive)"],
           "corrected": mx["heat_normal_weather"]["iii_end_uses_period"]["MoM"]}
     fig(tab, xs, mx["heat_by_label_period"])
+    fig_report(tab, xs)
     results_io.update("theta_me", {
         "n_buildings": int(d.key.nunique()), "n_building_years": len(d), "n_boot": N_BOOT,
         "reproduced_published_theta": rep, "T_between_heat_kwh2": T,
@@ -241,6 +243,41 @@ def fig(tab: pd.DataFrame, xs: dict, xs_lab: dict) -> None:
                title_fontsize=7, alignment="left")
     f.tight_layout()
     save(f, "v3_triangulation")
+
+
+def fig_report(tab: pd.DataFrame, xs: dict) -> None:
+    """Report variant of v3_triangulation (P3): one panel, naive vs corrected for both routes, then size held fixed.
+    Over time, 'uncorrected' is step 2 (building mean, no correction), so that the only difference to 'corrected'
+    (step 3) is the measurement-error correction; the published step 1 also differs in median vs mean (full figure)."""
+    def step(s):
+        r = tab[(tab.step.str.startswith(s)) & (tab.group == "all")].iloc[0]
+        return r.theta, r.ci_lo, r.ci_hi
+    rows = [("Between buildings", None, None),
+            ("  uncorrected", (xs["naive"]["coef"], *xs["naive"]["ci"]), OKABE_ITO["grey"]),
+            ("  corrected", (xs["corrected"]["coef"], *xs["corrected"]["ci"]), OKABE_ITO["vermillion"]),
+            ("Over time (panel)", None, None),
+            ("  uncorrected", step("2"), OKABE_ITO["grey"]),
+            ("  corrected", step("3"), OKABE_ITO["blue"]),
+            ("Size held fixed", None, None),
+            ("  over time, corrected,\n  + surface × DJU", step("7"), OKABE_ITO["sky"])]
+    f, ax = plt.subplots(figsize=(3.6, 2.6))
+    yy = np.arange(len(rows))[::-1]
+    for y0, (lab, est, c) in zip(yy, rows):
+        if est is None:
+            continue
+        b, lo, hi = est
+        ax.plot([lo, hi], [y0, y0], color=c, lw=1.6)
+        ax.plot(b, y0, "o", color=c, ms=4.5)
+        ax.text(hi + 0.01, y0, f"{b:.2f}", va="center", fontsize=6.5)
+    ax.set_yticks(yy, [r[0] for r in rows])
+    for t in ax.get_yticklabels():
+        if not t.get_text().startswith("  "):
+            t.set_fontweight("bold")
+    ax.axvline(0, color="black", lw=0.5)
+    ax.set_xlim(-0.1, 0.3)
+    ax.set_xlabel("Marginal realisation of predicted heating\n(normal weather, 95% CI)")
+    f.tight_layout()
+    save(f, "v3_triangulation_report")
 
 
 if __name__ == "__main__":
