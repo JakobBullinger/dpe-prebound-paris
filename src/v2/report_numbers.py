@@ -201,6 +201,21 @@ def build() -> dict[str, str]:
     m["mrcUnstableFiveMax"] = f2(max(bf["5"]["beta_heat_normal_weather"]))
     i5 = bf["5"]["beta_heat_normal_weather"].index(max(bf["5"]["beta_heat_normal_weather"]))
     m["mrcUnstableFiveShare"] = pct(bf["5"]["share"][i5], 1)
+    # v3 R1: panel theta corrected for measurement error
+    tm = r["theta_me"]
+    st = {k[0]: v for k, v in tm["steps"].items()}
+    for key, tag in (("1", "Pub"), ("2", "Mean"), ("3", "Corr"), ("4", "Rc"), ("6", "Uses"), ("7", "Size")):
+        m[f"tme{tag}"] = f2(st[key]["all"]["theta"])
+        m[f"tme{tag}lo"], m[f"tme{tag}hi"] = f2(st[key]["all"]["ci"][0]), f2(st[key]["all"]["ci"][1])
+    for lab in LABELS:
+        m[f"tmeCorr{lab}"], m[f"tmeSize{lab}"] = f2(st["3"][lab]["theta"]), f2(st["7"][lab]["theta"])
+    m["tmeRel"] = f2(tm["reliability_eff_all"])
+    sz = [v for k, v in tm["other_coefficients"].items() if k.startswith("7")][0]["surface"]
+    m["tmeSurf"] = f"{sz['coef']:.0f}"
+    m["tmeSurflo"], m["tmeSurfhi"] = f"{sz['ci'][0]:.0f}", f"{sz['ci'][1]:.0f}"
+    m["tmeImplied"], m["tmeVtwoHeat"] = n(round(tm["implied_heating_kwh_per_home_at_median_surface"], -1)), n(
+        round(tm["v2_measured_heating_kwh_per_home"], -1))
+    m["tmeSurfMed"] = f"{tm['surface_median_panel_m2']:.0f}"
     return m
 
 

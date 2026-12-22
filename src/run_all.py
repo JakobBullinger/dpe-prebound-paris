@@ -8,7 +8,8 @@ from src.config import SEED
 # Steps are added here as their task is implemented (TASKS.md).
 V0_STEPS = ["download", "join", "descriptive", "robust", "mixture", "features", "boosting", "maps"]
 V2_STEPS = ["v2.download", "v2.panel", "v2.weather", "v2.thermo", "v2.enduse", "v2.mixreg", "v2.measerr", "v2.mixreg_corrected"]
-STEPS = V0_STEPS + V2_STEPS + ["v2.report_numbers"]
+V3_STEPS = ["v3.theta_me"]
+STEPS = V0_STEPS + V2_STEPS + V3_STEPS + ["v2.report_numbers"]
 
 
 def main() -> None:
