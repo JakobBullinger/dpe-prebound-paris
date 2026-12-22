@@ -5,8 +5,8 @@ import pydeck as pdk
 import streamlit as st
 
 from app_common import (DATA, LABEL_ORDER, MEAS, MEAS_NAME, PERIODS, PRED, PRED_NAME, RATIO_BINS, REPO, SIZE_BANDS,
-                        YEARS, dpe_badge, examples, kwh, load, nice_address, pct, peer_mask, postcode, share, style,
-                        vs_dpe)
+                        YEARS, dpe_badge, examples, kwh, load, nice_address, pct, peer_mask, postcode, reset_map, share,
+                        style, vs_dpe)
 
 
 # ----------------------------------------------------------------------------------------------- charts
@@ -83,11 +83,6 @@ def paris_map(points: pd.DataFrame, focus: pd.DataFrame | None = None, zoom: flo
                     f"open the building<br/>{sw}</div>", unsafe_allow_html=True)
     reset.button("Reset view", icon=":material/zoom_out_map:", key=f"reset_btn_{name}", width="stretch",
                  on_click=reset_map, args=(name,), help="Back to the map's starting position and zoom.")
-
-
-def reset_map(name: str) -> None:
-    """A new widget key makes Streamlit rebuild the map, so pan and zoom go back to the initial view."""
-    st.session_state[f"reset_{name}"] = st.session_state.get(f"reset_{name}", 0) + 1
 
 
 def heating_chart(pred: float, pred_lo: float, pred_hi: float, g: float, g_lo: float, g_hi: float) -> alt.Chart:

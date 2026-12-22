@@ -1,7 +1,7 @@
 """Shared constants, styling, data loading and formatting for the app (app/streamlit_app.py and its pages).
 
-Reads only data/processed/app_buildings.parquet (written by src/v3/app_data.py), results/app_peer_groups.csv and
-results/results.json. No modelling happens in the app: every number is precomputed by the pipeline.
+Reads only data/processed/app_buildings.parquet (written by src/v3/app_data.py), results/app_peer_groups.csv,
+results/results.json and, for the France page, results/france_*.csv and results/france_departments.geojson. No modelling happens in the app: every number is precomputed by the pipeline.
 """
 import json
 from pathlib import Path
@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "processed" / "app_buildings.parquet"
 GROUPS = ROOT / "results" / "app_peer_groups.csv"
 RESULTS = ROOT / "results" / "results.json"
+FRANCE_GEO = ROOT / "results" / "france_departments.geojson"  # simplified outlines (src/v3/france_outlines.py)
 REPO = "https://github.com/JakobBullinger/dpe-prebound-paris"
 
 PRED, MEAS = "#E69F00", "#0072B2"  # Okabe-Ito orange (DPE prediction) and blue (metered)
@@ -97,6 +98,23 @@ def examples(b: pd.DataFrame) -> dict[str, str]:
         if len(c):
             out[lab] = c.key.iloc[0]
     return out
+
+
+@st.cache_data
+def load_france() -> dict:
+    """Everything the France page shows: V7 tables (src/v3/france_model.py), post-hoc checks and the outlines."""
+    res = ROOT / "results"
+    r = json.loads(RESULTS.read_text())
+    return {"france": r["france"], "checks": r["france_checks"]["rows"], "paris_years": r["paris_year_check"]["rows"],
+            "deps": pd.read_csv(res / "france_departments.csv", dtype={"dep": str}),
+            "zones": pd.read_csv(res / "france_zone_table.csv"),
+            "by_label": pd.read_csv(res / "france_by_label.csv"),
+            "geo": json.loads(FRANCE_GEO.read_text(encoding="utf-8"))}
+
+
+def reset_map(name: str) -> None:
+    """A new widget key makes Streamlit rebuild the map, so pan and zoom go back to the initial view."""
+    st.session_state[f"reset_{name}"] = st.session_state.get(f"reset_{name}", 0) + 1
 
 
 # ----------------------------------------------------------------------------------------------- formatting

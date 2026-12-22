@@ -60,6 +60,12 @@ read from `results/results.json`). Navigation: click a dot on any map or a row i
 that building; "All similar buildings" jumps from a building to its peer group; links are shareable
 (`?b=<building key>` opens a building directly).
 
+A third page, *Beyond Paris*, is a short check on the Paris result: the same model in 87 French departments (V7,
+`docs/snapshots/v7_france.md`), with a department map, the climate-zone table, Paris against the north by DPE label,
+and the caveats (the west and south-west are unexplained, the level depends on the years used, Paris stays the
+headline). It reads `results/france_*.csv`, `results/results.json` and small department outlines
+(`results/france_departments.geojson`, written by `python -m src.v3.france_outlines`).
+
 The app does no modelling: every number comes from `data/processed/app_buildings.parquet`,
 `results/app_peer_groups.csv` and `results/results.json`, written by `src/v3/app_data.py` (a step of `run_all`) and
 the analysis steps. That one parquet file (~2 MB of open-data aggregates) is committed, unlike the rest of `data/`,
@@ -97,7 +103,7 @@ cd report && tectonic -X compile main.tex   # or pdflatex main.tex
 | `src/` | pipeline modules (`download`, `join`, `descriptive`, `features`, `robust`, `mixture`, `boosting`, `maps`, `report_numbers`, `run_all`) |
 | `src/v2/` | Paris v2 modules (multi-year panel, weather, measurement-error model, mixtures, ...); v0 modules in `src/` are frozen at tag `v0-paris-baseline` |
 | `src/v3/` | Paris v3 modules (corrected panel θ, size check, heating-share routes, crisis context, heterogeneity, conformal intervals, spec table, app table) |
-| `app/` | Streamlit app: entry `streamlit_app.py`, pages `check.py` and `about.py`, helpers `app_common.py`, own `requirements.txt`; theme in `.streamlit/config.toml` |
+| `app/` | Streamlit app: entry `streamlit_app.py`, pages `check.py`, `about.py` and `france.py`, helpers `app_common.py`, own `requirements.txt`; theme in `.streamlit/config.toml` |
 | `tests/` | smoke tests of the app (`python -m pytest tests/`) |
 | `docs/snapshots/` | one Markdown results snapshot per iteration (the log the final report is built from) |
 | `feasibility/` | original feasibility scripts and report (kept unchanged) |
