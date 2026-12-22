@@ -72,28 +72,22 @@ def paris_map(points: pd.DataFrame, focus: pd.DataFrame | None = None, zoom: flo
                                   tooltip={"html": "<b>{name}</b><br/>label {label} · metered ÷ predicted {ratio_txt}"
                                                    "<br/><i>click to open</i>", "style": {"fontSize": "12px"}}),
                          height=height, on_select="rerun", selection_mode="single-object",
-                         key=f"{name}_{st.session_state['nav_n']}")
+                         key=f"{name}_{st.session_state['nav_n']}_{st.session_state.get(f'reset_{name}', 0)}")
     picked = ((ev.selection or {}).get("objects") or {}).get("buildings") or []
     if picked and picked[0].get("key") != current:
         go_now(b=picked[0]["key"])
     sw = "".join(f"<span class='sw' style='background:rgb({c[0]},{c[1]},{c[2]})'></span>{name}"
                  for _, name, c in RATIO_BINS)
-    st.markdown(f"<div class='legend'><b>Metered ÷ DPE-predicted electricity per home, 2024</b> · click a dot to open the building<br/>{sw}</div>",
-                unsafe_allow_html=True)
+    legend, reset = st.columns([6, 1], vertical_alignment="center")
+    legend.markdown(f"<div class='legend'><b>Metered ÷ DPE-predicted electricity per home, 2024</b> · click a dot to "
+                    f"open the building<br/>{sw}</div>", unsafe_allow_html=True)
+    reset.button("Reset view", icon=":material/zoom_out_map:", key=f"reset_btn_{name}", width="stretch",
+                 on_click=reset_map, args=(name,), help="Back to the map's starting position and zoom.")
 
 
-def use_chart(rows: pd.DataFrame) -> alt.Chart:
-    """rows: row (axis label), what (DPE prediction / metered), value, lo, hi (middle 50%, optional)."""
-    rows = rows.assign(text_x=rows[["value", "hi"]].max(axis=1))
-    y = alt.Y("row:N", title=None, sort=list(rows.row), axis=alt.Axis(labelLimit=320, ticks=False, domain=False))
-    bars = alt.Chart(rows).mark_bar(size=22, cornerRadiusEnd=3).encode(
-        y=y, x=alt.X("value:Q", title="Electricity per home and year (kWh)"),
-        color=alt.Color("what:N", scale=alt.Scale(domain=[PRED_NAME, MEAS_NAME], range=[PRED, MEAS])),
-        tooltip=["row", alt.Tooltip("value:Q", format=",.0f")])
-    err = alt.Chart(rows.dropna(subset=["lo"])).mark_rule(color="#222", strokeWidth=2).encode(y=y, x="lo:Q", x2="hi:Q")
-    txt = alt.Chart(rows).mark_text(align="left", dx=6, fontSize=12, color="#333").encode(
-        y=y, x="text_x:Q", text=alt.Text("value:Q", format=",.0f"))
-    return style((bars + err + txt).properties(height=38 * len(rows)))
+def reset_map(name: str) -> None:
+    """A new widget key makes Streamlit rebuild the map, so pan and zoom go back to the initial view."""
+    st.session_state[f"reset_{name}"] = st.session_state.get(f"reset_{name}", 0) + 1
 
 
 def heating_chart(pred: float, pred_lo: float, pred_hi: float, g: float, g_lo: float, g_hi: float) -> alt.Chart:
@@ -155,7 +149,7 @@ def years_chart(row: pd.Series, dju: dict, peer_years: pd.Series | None) -> alt.
         d = pd.concat([d, pd.DataFrame({"year": YEARS, "kwh": [peer_years.get(f"kwh_{y}") for y in YEARS],
                                         "who": peers, "dju": [dju.get(str(y)) for y in YEARS]})])
     d = d.dropna(subset=["kwh"])
-    colour = alt.Color("who:N", scale=alt.Scale(domain=[this, peers], range=[MEAS, "#9AA5B1"]))
+    colour = alt.Color("who:N", scale=alt.Scale(domain=[this, peers], range=[MEAS, "#9AA5B1"]), legend=None)
     base = alt.Chart(d).encode(x=alt.X("year:O", title=None, axis=alt.Axis(labelAngle=0, ticks=False)),
                                y=alt.Y("kwh:Q", title="Metered kWh per home", scale=alt.Scale(zero=False)),
                                color=colour)
@@ -211,15 +205,7 @@ def building_view(row: pd.Series, b: pd.DataFrame, groups: pd.DataFrame, info: d
                 help="Median of the similar buildings (see below).")
 
     with st.container(border=True):
-        st.markdown("##### Predicted vs measured use")
-        peers = f"Similar buildings (n = {int(row.peer_n)})"
-        rows = pd.DataFrame([
-            ("This building: DPE prediction", PRED_NAME, row.pred_kwh, None, None),
-            ("This building: metered", MEAS_NAME, row.meas_kwh, None, None),
-            (f"{peers}: DPE prediction", PRED_NAME, row.peer_pred_median, None, None),
-            (f"{peers}: metered", MEAS_NAME, row.peer_meas_median, row.peer_meas_q25, row.peer_meas_q75)],
-            columns=["row", "what", "value", "lo", "hi"])
-        st.altair_chart(use_chart(rows), width="stretch", height=240)
+        st.markdown(f"##### Compared with {int(row.peer_n)} similar buildings")
         lg, pg, sb = row.label_group, row.period_group, row.size_band
         peer_ratios = b.ratio[peer_mask(b, row.peer_level, lg, pg, sb)]
         left, right = st.columns([2.2, 1], vertical_alignment="center")
@@ -235,8 +221,8 @@ def building_view(row: pd.Series, b: pd.DataFrame, groups: pd.DataFrame, info: d
                         f"</div>", unsafe_allow_html=True)
         with st.expander("What are “similar buildings”?"):
             st.markdown(f"Same **{row.peer_level}** ({row.peer_group.replace(' | ', ' · ')}), all of Paris, this "
-                        f"building included. Bars are medians; the black line is the middle 50% of metered use "
-                        f"({kwh(row.peer_meas_q25)} to {kwh(row.peer_meas_q75)}). Enedis meters all electricity "
+                        f"building included. The middle 50% of them use {kwh(row.peer_meas_q25)} to "
+                        f"{kwh(row.peer_meas_q75)} per home (median {kwh(row.peer_pred_median)} predicted). Enedis meters all electricity "
                         f"of the address (heating, hot water, appliances, cooking); the DPE predicts heating, hot "
                         f"water, lighting, auxiliaries and cooling.")
 
@@ -254,8 +240,7 @@ def building_view(row: pd.Series, b: pd.DataFrame, groups: pd.DataFrame, info: d
                           help="City-wide real heating per m² ÷ this building's DPE-predicted heating per m². An "
                                "estimate for buildings of this size and predicted heating, not a measurement of "
                                "this building.")
-                st.markdown(f"<div class='muted'>95% interval {share(row.realisation_lo)}–{share(row.realisation_hi)}: "
-                            f"uncertainty of the city-wide rate (and of this building's DPE average)"
+                st.markdown(f"<div class='muted'>95% interval {share(row.realisation_lo)}–{share(row.realisation_hi)}"
                             f"<br/>≈ {kwh(row.real_heat_home)} real vs {kwh(row.pred_heat_home)} predicted per home</div>",
                             unsafe_allow_html=True)
         with st.expander("How is this computed?"):
@@ -273,20 +258,13 @@ def building_view(row: pd.Series, b: pd.DataFrame, groups: pd.DataFrame, info: d
                         f"{ab['hetero_corr_2020']:.2f} when 2020 is left out). So the app uses the city-wide rate "
                         f"and says so.")
 
-    left, right = st.columns(2)
-    with left, st.container(border=True, height="stretch"):
-        st.markdown(f"##### Flats of {row.size_band} across labels")
-        st.altair_chart(label_chart(groups, row.size_band, row.label_group), width="stretch")
-        st.markdown("<div class='muted'>The DPE prediction rises steeply from C to G; metered use barely moves. "
-                    "Outlined dot: this building's label. Vertical line: middle 50% of metered use.</div>",
-                    unsafe_allow_html=True)
-    with right, st.container(border=True, height="stretch"):
+    with st.container(border=True):
         st.markdown("##### This building, 2018–2025")
         gi = groups.set_index("group_id")
         yc = years_chart(row, info["dju"], gi.loc[row.peer_group] if row.peer_group in gi.index else None)
         if yc is not None:
-            st.altair_chart(yc, width="stretch")
-            st.markdown("<div class='muted'>Grey: median of the similar buildings, so a cold winter or the "
+            st.altair_chart(yc, width="stretch", height=230)
+            st.markdown("<div class='muted'>Blue: this building. Grey: median of the similar buildings, so a cold winter or the "
                         "2022–25 drop (energy crisis; cause not identified) shows up in both lines. Hover a point "
                         "for the year's heating degree days.</div>",
                         unsafe_allow_html=True)
@@ -432,11 +410,6 @@ def main() -> None:
                     go_now(b=tbl.key.iloc[ev.selection.rows[0]])
             else:
                 st.info("No building of this type in the selected arrondissement.")
-
-    st.markdown(f"<div class='muted' style='margin-top:1.5rem'>Method and all numbers: "
-                f"<a href='{REPO}/blob/main/docs/snapshots/v3_paris.md'>docs/snapshots/v3_paris.md</a>. Every "
-                f"number shown is precomputed by src/v3/app_data.py from the pipeline outputs.</div>",
-                unsafe_allow_html=True)
 
 
 main()
