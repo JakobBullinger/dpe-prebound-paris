@@ -1,4 +1,490 @@
 {
+  "avg_robust": {
+    "dju": {
+      "2018": 1996.4,
+      "2019": 1982.4,
+      "2020": 1779.4,
+      "2021": 2153.6,
+      "2022": 1824.4,
+      "2023": 1826.7,
+      "2024": 1914.5,
+      "2025": 1931.3
+    },
+    "elasticity_identified_pairs_range": [
+      0.062513,
+      0.494711
+    ],
+    "elasticity_identified_range": [
+      0.172598,
+      0.38785
+    ],
+    "elasticity_loo_range": [
+      0.172598,
+      0.38785
+    ],
+    "elasticity_specs": {
+      "all 4 + trend": {
+        "elasticity": 0.243,
+        "heating_share": 0.243,
+        "identified": true,
+        "n": 38303,
+        "realisation": 0.334471,
+        "se": 0.008448
+      },
+      "all 4 pre-crisis years": {
+        "elasticity": 0.248886,
+        "heating_share": 0.248886,
+        "identified": true,
+        "n": 38303,
+        "realisation": 0.342573,
+        "se": 0.007899
+      },
+      "without 2018": {
+        "elasticity": 0.244295,
+        "heating_share": 0.244295,
+        "identified": true,
+        "n": 28830,
+        "realisation": 0.336541,
+        "se": 0.007787
+      },
+      "without 2018 + trend": {
+        "elasticity": 0.18598,
+        "heating_share": 0.18598,
+        "identified": false,
+        "n": 28830,
+        "realisation": 0.256206,
+        "se": 0.00888
+      },
+      "without 2019": {
+        "elasticity": 0.253939,
+        "heating_share": 0.253939,
+        "identified": true,
+        "n": 28716,
+        "realisation": 0.351593,
+        "se": 0.007892
+      },
+      "without 2019 + trend": {
+        "elasticity": 0.255686,
+        "heating_share": 0.255686,
+        "identified": false,
+        "n": 28716,
+        "realisation": 0.354011,
+        "se": 0.008479
+      },
+      "without 2020": {
+        "elasticity": 0.38785,
+        "heating_share": 0.38785,
+        "identified": true,
+        "n": 28678,
+        "realisation": 0.519632,
+        "se": 0.017106
+      },
+      "without 2020 + trend": {
+        "elasticity": 0.898522,
+        "heating_share": 0.898522,
+        "identified": false,
+        "n": 28678,
+        "realisation": 1.203819,
+        "se": 0.033688
+      },
+      "without 2021": {
+        "elasticity": 0.172598,
+        "heating_share": 0.172598,
+        "identified": true,
+        "n": 28685,
+        "realisation": 0.242652,
+        "se": 0.013896
+      },
+      "without 2021 + trend": {
+        "elasticity": -0.162537,
+        "heating_share": -0.162537,
+        "identified": false,
+        "n": 28685,
+        "realisation": -0.228508,
+        "se": 0.021471
+      }
+    },
+    "enedis": {
+      "2017": {
+        "dju_tn": null,
+        "dju_tr": null,
+        "median_rate_elec": 0.363066,
+        "n_iris": 882,
+        "share_elec": 0.449734,
+        "share_elec_ci": [
+          0.441309,
+          0.458011
+        ],
+        "share_elec_heating_only": 0.363292,
+        "share_elec_heating_only_ci": [
+          0.34956,
+          0.377912
+        ],
+        "share_nonelec": 0.153517,
+        "share_observed_median": 0.30478,
+        "thermo_mwh_elec_home": 1.907107,
+        "thermo_mwh_nonelec_home": 0.366559,
+        "total_mwh_elec_home": 4.240526,
+        "total_mwh_nonelec_home": 2.387743
+      },
+      "2018": {
+        "dju_tn": 1690.738083,
+        "dju_tr": 1725.307583,
+        "median_rate_elec": 0.363179,
+        "n_iris": 881,
+        "share_elec": 0.48874,
+        "share_elec_ci": [
+          0.480218,
+          0.49714
+        ],
+        "share_elec_heating_only": 0.401364,
+        "share_elec_heating_only_ci": [
+          0.386756,
+          0.416181
+        ],
+        "share_nonelec": 0.153219,
+        "share_observed_median": 0.3239,
+        "thermo_mwh_elec_home": 2.033507,
+        "thermo_mwh_nonelec_home": 0.363546,
+        "total_mwh_elec_home": 4.160717,
+        "total_mwh_nonelec_home": 2.37272
+      },
+      "2019": {
+        "dju_tn": 1694.550511,
+        "dju_tr": 1675.11638,
+        "median_rate_elec": 0.362952,
+        "n_iris": 883,
+        "share_elec": 0.367005,
+        "share_elec_ci": [
+          0.359418,
+          0.374804
+        ],
+        "share_elec_heating_only": 0.291011,
+        "share_elec_heating_only_ci": [
+          0.277948,
+          0.303361
+        ],
+        "share_nonelec": 0.134156,
+        "share_observed_median": 0.2522,
+        "thermo_mwh_elec_home": 1.48913,
+        "thermo_mwh_nonelec_home": 0.308346,
+        "total_mwh_elec_home": 4.057522,
+        "total_mwh_nonelec_home": 2.298417
+      },
+      "2020": {
+        "dju_tn": 1703.582685,
+        "dju_tr": 1505.428572,
+        "median_rate_elec": 0.363066,
+        "n_iris": 882,
+        "share_elec": 0.345365,
+        "share_elec_ci": [
+          0.338129,
+          0.35295
+        ],
+        "share_elec_heating_only": 0.282409,
+        "share_elec_heating_only_ci": [
+          0.270668,
+          0.293963
+        ],
+        "share_nonelec": 0.109006,
+        "share_observed_median": 0.22795,
+        "thermo_mwh_elec_home": 1.406156,
+        "thermo_mwh_nonelec_home": 0.256325,
+        "total_mwh_elec_home": 4.071513,
+        "total_mwh_nonelec_home": 2.351476
+      },
+      "2021": {
+        "dju_tn": 1694.542,
+        "dju_tr": 1856.869,
+        "median_rate_elec": 0.362855,
+        "n_iris": 914,
+        "share_elec": 0.392997,
+        "share_elec_ci": [
+          0.385924,
+          0.399802
+        ],
+        "share_elec_heating_only": 0.324862,
+        "share_elec_heating_only_ci": [
+          0.313938,
+          0.335235
+        ],
+        "share_nonelec": 0.126384,
+        "share_observed_median": 0.2666,
+        "thermo_mwh_elec_home": 1.675611,
+        "thermo_mwh_nonelec_home": 0.290507,
+        "total_mwh_elec_home": 4.263676,
+        "total_mwh_nonelec_home": 2.298601
+      },
+      "2022": {
+        "dju_tn": 1605.557,
+        "dju_tr": 1156.572,
+        "median_rate_elec": 0.362855,
+        "n_iris": 926,
+        "share_elec": 0.25067,
+        "share_elec_ci": [
+          0.246215,
+          0.255468
+        ],
+        "share_elec_heating_only": 0.201894,
+        "share_elec_heating_only_ci": [
+          0.195348,
+          0.20898
+        ],
+        "share_nonelec": 0.083977,
+        "share_observed_median": 0.1691,
+        "thermo_mwh_elec_home": 0.91821,
+        "thermo_mwh_nonelec_home": 0.178667,
+        "total_mwh_elec_home": 3.663022,
+        "total_mwh_nonelec_home": 2.127572
+      },
+      "2023": {
+        "dju_tn": 1694.565,
+        "dju_tr": 1545.091,
+        "median_rate_elec": 0.363179,
+        "n_iris": 927,
+        "share_elec": 0.359876,
+        "share_elec_ci": [
+          0.353486,
+          0.366439
+        ],
+        "share_elec_heating_only": 0.299923,
+        "share_elec_heating_only_ci": [
+          0.290657,
+          0.308718
+        ],
+        "share_nonelec": 0.104425,
+        "share_observed_median": 0.2373,
+        "thermo_mwh_elec_home": 1.291809,
+        "thermo_mwh_nonelec_home": 0.215206,
+        "total_mwh_elec_home": 3.589598,
+        "total_mwh_nonelec_home": 2.060867
+      },
+      "2024": {
+        "dju_tn": 1614.948,
+        "dju_tr": 1610.181,
+        "median_rate_elec": 0.362952,
+        "n_iris": 929,
+        "share_elec": 0.350007,
+        "share_elec_ci": [
+          0.343362,
+          0.356987
+        ],
+        "share_elec_heating_only": 0.289828,
+        "share_elec_heating_only_ci": [
+          0.280159,
+          0.298585
+        ],
+        "share_nonelec": 0.104526,
+        "share_observed_median": 0.231,
+        "thermo_mwh_elec_home": 1.261692,
+        "thermo_mwh_nonelec_home": 0.216929,
+        "total_mwh_elec_home": 3.604765,
+        "total_mwh_nonelec_home": 2.075347
+      },
+      "2025": {
+        "dju_tn": 1605.567,
+        "dju_tr": 1636.977,
+        "median_rate_elec": 0.363179,
+        "n_iris": 927,
+        "share_elec": 0.326346,
+        "share_elec_ci": [
+          0.320454,
+          0.332512
+        ],
+        "share_elec_heating_only": 0.269706,
+        "share_elec_heating_only_ci": [
+          0.261293,
+          0.278283
+        ],
+        "share_nonelec": 0.100657,
+        "share_observed_median": 0.2193,
+        "thermo_mwh_elec_home": 1.176658,
+        "thermo_mwh_nonelec_home": 0.204216,
+        "total_mwh_elec_home": 3.605559,
+        "total_mwh_nonelec_home": 2.028821
+      }
+    },
+    "enedis_n_iris": 929,
+    "enedis_share_elec_all_years_range": [
+      0.25067,
+      0.48874
+    ],
+    "enedis_share_elec_pre_crisis_range": [
+      0.345365,
+      0.48874
+    ],
+    "enedis_share_heating_only_pre_crisis_range": [
+      0.282409,
+      0.401364
+    ],
+    "enedis_share_nonelec_pre_crisis_range": [
+      0.109006,
+      0.153219
+    ],
+    "min_dlog_dju_pair": 0.05,
+    "pairs": {
+      "2018-2019": {
+        "dlog_dju": -0.007037,
+        "dlog_kwh": -0.022824,
+        "elasticity": 3.243316,
+        "identified": false,
+        "n": 9398,
+        "se": 0.18175
+      },
+      "2018-2020": {
+        "dlog_dju": -0.115069,
+        "dlog_kwh": -0.030047,
+        "elasticity": 0.261122,
+        "identified": true,
+        "n": 9364,
+        "se": 0.01571
+      },
+      "2018-2021": {
+        "dlog_dju": 0.075795,
+        "dlog_kwh": 0.017623,
+        "elasticity": 0.232502,
+        "identified": true,
+        "n": 9353,
+        "se": 0.021362
+      },
+      "2019-2020": {
+        "dlog_dju": -0.108032,
+        "dlog_kwh": -0.006753,
+        "elasticity": 0.062513,
+        "identified": true,
+        "n": 9490,
+        "se": 0.014127
+      },
+      "2019-2021": {
+        "dlog_dju": 0.082833,
+        "dlog_kwh": 0.040978,
+        "elasticity": 0.494711,
+        "identified": true,
+        "n": 9466,
+        "se": 0.017125
+      },
+      "2020-2021": {
+        "dlog_dju": 0.190865,
+        "dlog_kwh": 0.048425,
+        "elasticity": 0.253715,
+        "identified": true,
+        "n": 9511,
+        "se": 0.007771
+      },
+      "2022-2023": {
+        "dlog_dju": 0.00126,
+        "dlog_kwh": -0.023907,
+        "elasticity": -18.975148,
+        "identified": false,
+        "n": 7815,
+        "se": 0.83314
+      },
+      "2024-2025": {
+        "dlog_dju": 0.008737,
+        "dlog_kwh": -0.005018,
+        "elasticity": -0.574357,
+        "identified": false,
+        "n": 9301,
+        "se": 0.098482
+      }
+    },
+    "realisation_identified_range": [
+      0.242652,
+      0.519632
+    ],
+    "surface_route": {
+      "C": {
+        "gamma": 26.949474,
+        "heating_kwh_per_home": 1284.892755,
+        "heating_share": 0.253185,
+        "heating_share_ci": [
+          0.207581,
+          0.298657
+        ],
+        "n": 2331,
+        "realisation": 0.447417,
+        "realisation_ci": [
+          0.366827,
+          0.527771
+        ]
+      },
+      "D": {
+        "gamma": 28.980155,
+        "heating_kwh_per_home": 1024.279863,
+        "heating_share": 0.26539,
+        "heating_share_ci": [
+          0.212094,
+          0.323313
+        ],
+        "n": 3400,
+        "realisation": 0.303404,
+        "realisation_ci": [
+          0.242474,
+          0.369623
+        ]
+      },
+      "E": {
+        "gamma": 23.672524,
+        "heating_kwh_per_home": 779.309637,
+        "heating_share": 0.216921,
+        "heating_share_ci": [
+          0.156518,
+          0.286278
+        ],
+        "n": 2958,
+        "realisation": 0.199212,
+        "realisation_ci": [
+          0.14374,
+          0.262906
+        ]
+      },
+      "F": {
+        "gamma": 32.0125,
+        "heating_kwh_per_home": 1044.779716,
+        "heating_share": 0.279018,
+        "heating_share_ci": [
+          0.186891,
+          0.370171
+        ],
+        "n": 574,
+        "realisation": 0.23516,
+        "realisation_ci": [
+          0.157514,
+          0.311985
+        ]
+      },
+      "G": {
+        "gamma": 25.504839,
+        "heating_kwh_per_home": 759.387439,
+        "heating_share": 0.212138,
+        "heating_share_ci": [
+          0.099225,
+          0.319521
+        ],
+        "n": 429,
+        "realisation": 0.159799,
+        "realisation_ci": [
+          0.074744,
+          0.240688
+        ]
+      },
+      "all": {
+        "gamma": 27.177825,
+        "heating_kwh_per_home": 1013.474343,
+        "heating_share": 0.249569,
+        "heating_share_ci": [
+          0.1954,
+          0.296699
+        ],
+        "n": 9742,
+        "realisation": 0.286749,
+        "realisation_ci": [
+          0.224511,
+          0.340901
+        ]
+      }
+    }
+  },
   "boosting": {
     "block_sizes": {
       "50%": 479.5,

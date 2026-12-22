@@ -230,6 +230,28 @@ def build() -> dict[str, str]:
         m[f"scResp{lab}lo"], m[f"scResp{lab}hi"] = f"{v['ci_lo']:.0f}", f"{v['ci_hi']:.0f}"
         m[f"scPred{lab}"] = f"{v['pred_heat_intensity_median']:.0f}"
         m[f"scRatio{lab}"] = pct(v["ratio_response_to_predicted"])
+    # v3 R2: robustness of the average realisation / heating share, Enedis check
+    ar = r["avg_robust"]
+    m["arEpsLo"], m["arEpsHi"] = f2(ar["elasticity_identified_range"][0]), f2(ar["elasticity_identified_range"][1])
+    m["arPairLo"], m["arPairHi"] = f2(ar["elasticity_identified_pairs_range"][0]), f2(
+        ar["elasticity_identified_pairs_range"][1])
+    m["arRealLo"], m["arRealHi"] = pct(ar["realisation_identified_range"][0]), pct(ar["realisation_identified_range"][1])
+    sr = ar["surface_route"]
+    m["arSurfShare"] = pct(sr["all"]["heating_share"])
+    m["arSurfSharelo"], m["arSurfSharehi"] = pct(sr["all"]["heating_share_ci"][0]), pct(sr["all"]["heating_share_ci"][1])
+    m["arSurfReal"] = pct(sr["all"]["realisation"])
+    m["arSurfReallo"], m["arSurfRealhi"] = pct(sr["all"]["realisation_ci"][0]), pct(sr["all"]["realisation_ci"][1])
+    m["arSurfHeat"] = n(round(sr["all"]["heating_kwh_per_home"], -1))
+    for lab in LABELS:
+        m[f"arSurfReal{lab}"] = pct(sr[lab]["realisation"])
+    m["arEnLo"], m["arEnHi"] = pct(ar["enedis_share_elec_pre_crisis_range"][0]), pct(ar["enedis_share_elec_pre_crisis_range"][1])
+    m["arEnHeatLo"], m["arEnHeatHi"] = pct(ar["enedis_share_heating_only_pre_crisis_range"][0]), pct(
+        ar["enedis_share_heating_only_pre_crisis_range"][1])
+    m["arEnNonLo"], m["arEnNonHi"] = pct(ar["enedis_share_nonelec_pre_crisis_range"][0]), pct(
+        ar["enedis_share_nonelec_pre_crisis_range"][1])
+    m["arEnAllLo"], m["arEnAllHi"] = pct(ar["enedis_share_elec_all_years_range"][0]), pct(
+        ar["enedis_share_elec_all_years_range"][1])
+    m["arEnIris"] = n(ar["enedis_n_iris"])
     return m
 
 
