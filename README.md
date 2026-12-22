@@ -1,24 +1,42 @@
 # Do French energy labels predict real consumption?
 
-Individual project, Advanced Machine Learning (DSBA M2, CentraleSupélec). **[Read the report (PDF)](report/main.pdf)**
+**[Report (PDF, 5 pages)](report/main.pdf)** · [Method notes](docs/METHODS.md) · [App](#check-a-building) · [Run the code](#run-it)
+
+Individual project, Advanced Machine Learning (DSBA M2, CentraleSupélec)
 
 **Question.** The French energy label (DPE) decides which flats may still be rented out and how renovation subsidies are
 sized. Does the heating it predicts actually happen? I compared the labels of 10,571 electrically heated apartment
-buildings in Paris with their metered electricity (Enedis, 2018–2025) and the weather.
+buildings in Paris with their electricity meters (2018–2025) and the weather.
 
-**Main result.** From label C to G, the DPE predicts 2.8 times more heating per m². The meters show no sign of such a rise.
+**Answer.** Not in the way the label suggests. From label C to G, the DPE predicts 2.8 times more heating per m². The meters show
+no sign of such a rise.
 
-<img src="figures/v3_size_by_label.png" width="480" alt="Predicted heating per m² rises from 58 (C) to 164 kWh (G); measured weather-driven use stays between 24 and 32 kWh in every label">
+<p align="center"><img src="figures/v3_size_by_label.png" width="500" alt="Predicted heating per m² rises from 58 (C) to 164 kWh (G); measured weather-driven use stays between 24 and 32 kWh in every label"></p>
 
-- **Label:** the weather-driven use per m² is 27 kWh in C and 26 kWh in G. The rise the DPE predicts is ruled out, also when
-  the year is the unit of observation (slope −0.01 [−0.13, 0.11]; 1 = as predicted).
-- **Level:** roughly 27 kWh/m² per normal winter, but eight years do not pin it down (60 without 2020, −6 without 2021).
-- **Prediction:** LightGBM on raw building features has a 35% lower error than one recalibrated DPE number (spatial
-  cross-validation), but only 3% lower than the same model on the DPE's own outputs.
+| What I asked | What I found |
+|---|---|
+| **Does real heating rise with the label?** | No sign of it: 27 kWh/m² in C, 26 in G. The predicted rise is ruled out (slope −0.01 [−0.13, 0.11]; 1 = as predicted). |
+| **Can data beat the DPE?** | LightGBM on building features has a 35% lower error than the recalibrated DPE, but only 3% lower than the same model on the DPE's own outputs. |
+| **Why does the prediction fail?** | Not because of outliers, noisy DPE averages or a hidden group of buildings. The response to cold winters follows floor area. |
+| **What stays open?** | The level of heating. Roughly 27 kWh/m² per normal winter, but 60 without 2020 and −6 without 2021. |
 
-Every number comes from [`results/results.json`](results/results.json), which the code writes. The main choices and what did not
-work are in [`docs/METHODS.md`](docs/METHODS.md), how the central estimates moved in [`docs/spec_table.md`](docs/spec_table.md),
-and the hypotheses, written before the analysis, in [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md).
+**Methods.** Robust regression, measurement-error correction (method of moments, own EM), mixture of regressions (own EM), panel
+model with weather, LightGBM with spatial cross-validation, SHAP, conformal intervals. The hypotheses, written before the analysis,
+are in the [research plan](docs/RESEARCH_PLAN.md). The [specification table](docs/spec_table.md) shows how the central estimates
+moved. Every number comes from [`results/results.json`](results/results.json), which the code writes.
+
+## Check a building
+
+The Streamlit app compares the label of a Paris building with its metered use and with similar buildings.
+
+| All 10,571 buildings | One building |
+|---|---|
+| ![Map of Paris, one dot per building, coloured by metered divided by predicted use](docs/app_map.png) | ![311 Rue de Vaugirard, label E: 42% less electricity than the DPE predicts](docs/app_building.png) |
+
+```bash
+pip install -r app/requirements.txt
+streamlit run app/streamlit_app.py    # works from a fresh clone, the app's data table is included
+```
 
 ## Run it
 
@@ -30,9 +48,12 @@ python -m pytest tests/
 cd report && tectonic -X compile main.tex            # or pdflatex main.tex (twice)
 ```
 
-**France (separate).** `run_all` covers Paris only. The modules in `src/france/` need the data of all departments (about 5 h and
-3 GB to download). One figure of the report depends on them, `v7_paris_by_label_years`: it is about Paris, but it reads
-department 75 of the national files. After `run_all`:
+<details>
+<summary><b>France modules</b> (separate, needed for one figure of the report)</summary>
+
+`run_all` covers Paris only. The modules in `src/france/` need the data of all departments (about 5 h and 3 GB to download). The
+figure `v7_paris_by_label_years` depends on them: it is about Paris, but it reads department 75 of the national files. After
+`run_all`:
 
 ```bash
 python -m src.france.download all
@@ -41,11 +62,10 @@ python -m src.france.model               # zone models
 python -m src.france.checks              # additional checks
 python -m src.france.paris_year_check    # figures/v7_paris_by_label_years.png
 ```
+</details>
 
-**App.** `streamlit run app/streamlit_app.py` looks up a Paris building and compares its label with its metered use
-([screenshot](docs/app_screenshot.png)). It works from a fresh clone, because its small data table is committed.
-
-## Folders
+<details>
+<summary><b>Folders</b></summary>
 
 | Path | Content |
 |---|---|
@@ -60,6 +80,7 @@ python -m src.france.paris_year_check    # figures/v7_paris_by_label_years.png
 | `app/`, `tests/` | Streamlit app and its tests |
 
 The tag `v0-paris-baseline` marks the first version.
+</details>
 
 ## Data and licences
 
