@@ -265,7 +265,7 @@ def building_view(row: pd.Series, b: pd.DataFrame, groups: pd.DataFrame, info: d
                         f"heating per m². The interval combines the uncertainty of that average with the sampling "
                         f"error of the building's {int(row.n_flats)} flat DPEs. It is the expectation for a "
                         f"*typical* building like this one: real buildings scatter around it (SD ≈ {sd:.0f} kWh/m²), "
-                        f"and nothing we observe, including the DPE, predicts which way.\n\n"
+                        f"and nothing in the data, including the DPE, predicts which way.\n\n"
                         f"**Why no number for this building itself?** Its own weather response can be estimated "
                         f"from its 2018–2025 meter data, but with annual data such estimates are mostly noise (only "
                         f"{100 * ab['hetero']['signal_share_model']:.0f}–{100 * ab['hetero']['signal_share']:.0f}% "

@@ -39,7 +39,7 @@ def main() -> None:
     ig_txt = f"{ig['coef']:.2f}".replace("-0.00", "0.00")  # no misleading "-0.00"
 
     st.title("About the study")
-    st.markdown("<div class='lede'>Does the heating that France's energy label (DPE) predicts actually happen? We "
+    st.markdown("<div class='lede'>Does the heating that France's energy label (DPE) predicts actually happen? I "
                 f"compared the labels of {a['n_buildings']:,} electrically heated Paris apartment buildings with "
                 f"their metered electricity: one year (2024) for all of them, and 2018 to 2025 for the "
                 f"{a['n_panel']:,} buildings with a long enough meter record.</div>", unsafe_allow_html=True)
@@ -77,13 +77,13 @@ def main() -> None:
             f"DPEs. For {a['n_panel']:,} of them the meter record covers enough of 2018 to 2025 to follow them over "
             "time.")
     with approach_col, st.container(border=True, height="stretch"):
-        st.markdown("##### Our approach")
+        st.markdown("##### My approach")
         st.markdown(
-            "Real heating is the extra electricity a building uses in cold years compared with mild ones. We "
+            "Real heating is the extra electricity a building uses in cold years compared with mild ones. I "
             "measured it for each building against itself, then asked whether it grows with floor area or with "
             "the heating the DPE predicts. It grows with floor area.\n\n"
             "A building's DPE value is the average of only a few flats, which makes the label look weaker than "
-            "it is. We corrected for that in four ways (method of moments, our own EM algorithm, SIMEX and an "
+            "it is. I corrected for that in four ways (method of moments, my own EM algorithm, SIMEX and an "
             "instrumental variable). All four agree: once floor area is known, the label adds about nothing.\n\n"
             f"A LightGBM model, always tested on parts of Paris it had not seen, predicts electricity use with a "
             f"{100 * a['mae_gain']:.0f}% lower error than the DPE.")
