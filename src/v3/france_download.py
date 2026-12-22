@@ -418,13 +418,28 @@ def run_weather() -> None:
         f"{time.time() - t0:.0f}s")
 
 
+GEO_URL = ("https://etalab-datasets.geo.data.gouv.fr/contours-administratifs/2024/geojson/"
+           "departements-100m.geojson")  # Etalab administrative boundaries (from IGN Admin Express), 100 m
+
+
+def run_geo() -> None:
+    """Department outlines for the V7 map (resumable: skipped if present)."""
+    out = FRANCE / "departements-100m.geojson"
+    if out.exists():
+        log(f"geo: {out.name} exists, skipped")
+        return
+    data, _ = urlopen(GEO_URL)
+    out.write_bytes(data)
+    log(f"geo: {len(data) / 2 ** 20:.1f} MB")
+
+
 def main() -> None:
     stage = sys.argv[1] if len(sys.argv) > 1 else "all"
     free = shutil.disk_usage(RAW.parent if RAW.exists() else RAW.parents[1]).free / 2 ** 30
     log(f"free disk: {free:.0f} GiB")
     if free < 10:
         raise SystemExit("less than 10 GiB free: stopping")
-    for name, fn in [("dpe", run_dpe), ("enedis", run_enedis), ("weather", run_weather)]:
+    for name, fn in [("dpe", run_dpe), ("enedis", run_enedis), ("weather", run_weather), ("geo", run_geo)]:
         if stage in (name, "all"):
             fn()
 
