@@ -99,36 +99,9 @@ def test_share_above_one_phrased_as_multiple():
     assert "times</b>" in text and "187%" not in text
 
 
-def test_france_page():
-    """Beyond Paris: renders from committed results/ files only, numbers match the V7 tables."""
-    at = AppTest.from_file(APP, default_timeout=60).run()
-    at.switch_page("france.py").run()
-    ok(at)
-    assert any("Beyond Paris" in t.value for t in at.title)
-    table = at.dataframe[0].value
-    assert len(table) == 5 and table.Zone.iloc[0] == "Paris"
-    zones = pd.read_csv(ROOT / "results" / "france_zone_table.csv").set_index("group")
-    assert table["Real heating (kWh/m²)"].iloc[2].startswith(f"{zones.loc['H2', 'response_per_m2']:.0f} (")
-    text = " ".join(m.value for m in at.markdown)
-    for caveat in ["Paris is the headline", "unexplained", "depends on the years used"]:
-        assert caveat in text
-    assert len([b for b in at.button if b.label == "Reset view"]) == 1
-
-
-def test_france_outlines_and_departments():
-    """The committed outlines cover the 94 mainland departments (no Corsica) and every department in the results."""
-    import json
-    geo = json.loads((ROOT / "results" / "france_departments.geojson").read_text(encoding="utf-8"))
-    codes = {f["properties"]["code"] for f in geo["features"]}
-    assert len(codes) == 94 and not codes & {"2A", "2B", "20"}
-    deps = pd.read_csv(ROOT / "results" / "france_departments.csv", dtype={"dep": str})
-    assert set(deps.dep) <= codes
-    m = deps[deps.on_map]
-    assert (m.ci_lo <= m.response).all() and (m.response <= m.ci_hi).all()
-
-
 def test_paris_labels_flat_in_every_single_year_out_set():
-    """The France page says the Paris labels stay level whichever single year is left out: check it holds."""
+    """Paris headline: the weather response stays level across labels C-G whichever single year is left out
+    (post-hoc check, src/v3/paris_year_check.py). Only the level moves with the years."""
     import json
     rows = json.loads((ROOT / "results" / "results.json").read_text())["paris_year_check"]["rows"]
     single = {k: v for k, v in rows.items() if k.startswith("without 20") and " and " not in k}
